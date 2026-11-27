@@ -342,6 +342,7 @@ def _render_list_items(body, depth):
         chunks = []
         started = False
         has_label = False
+        starts_with_block = False
         for kind, val in pieces:
             if kind == 'text':
                 val = val.strip('\n')
@@ -379,24 +380,28 @@ def _render_list_items(body, depth):
                     # リスト項目から抜けてしまうため全行に indent を付与する。
                     chunks.append(_reindent_all_lines(val.strip(), content_indent))
             else:
+                if not started:
+                    starts_with_block = True
+                    started = True
                 chunks.append(val)
         text_block = '\n\n'.join(c for c in chunks if c.strip())
         if not text_block:
             continue
-        rendered.append((text_block, has_label))
+        rendered.append((text_block, has_label, starts_with_block))
 
     # 全項目が \item[(1)] や \item[$1^\circ$] のような独自ラベルを持つ場合、
     # 番号付きリストにするとラベルと自動番号が「1. 1°」のように二重に出る
     # (Issue #1304, #1305)。番号なしリストにし、行頭記号は .labeled-list の
     # CSS で消す。マーカー `-   ` は `N.  ` と同じ4桁幅なので、ネストした
     # ブロックの字下げはそのまま使える。
-    labeled = bool(rendered) and all(has_label for _, has_label in rendered)
+    labeled = bool(rendered) and all(has_label for _, has_label, _ in rendered)
     if labeled:
-        res = [f"{indent}-   {text_block}" for text_block, _ in rendered]
+        res = [f"{indent}-   {text_block}" for text_block, _, _ in rendered]
         return (f'\n\n{indent}<div class="labeled-list">\n\n'
                 + "\n\n".join(res)
                 + f'\n\n{indent}</div>\n\n')
-    res = [f"{indent}{count}.  {text_block}" for count, (text_block, _) in enumerate(rendered, 1)]
+    res = [f"{indent}{count}.  " + ('\n' if starts_with_block else '') + text_block
+           for count, (text_block, _, starts_with_block) in enumerate(rendered, 1)]
     return "\n\n" + "\n\n".join(res) + "\n\n"
 
 

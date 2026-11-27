@@ -93,6 +93,17 @@ class TestConverter(unittest.TestCase):
         self.assertIn('    \\end{align}\n    $$\n\n2.', processed)
         self.assertIn('after the list', processed)
 
+    def test_list_item_starting_with_display_math_keeps_math_and_prose_inside_item(self):
+        latex = (r'\begin{enumerate}' + '\n'
+                 r'\item' + '\n'
+                 r'\begin{align}a&=b\end{align}' + '\n'
+                 'を証明せよ．' + '\n'
+                 r'\item 次の問' + '\n'
+                 r'\end{enumerate}')
+        processed = self.convert(latex)
+        self.assertIn('1.  \n    $$\n    \\begin{align}', processed)
+        self.assertIn('    $$\n\n    を証明せよ．\n\n2.  次の問', processed)
+
     def test_bracket_display_math_keeps_following_text_in_list_item(self):
         latex = ('\\begin{enumerate}\n'
                  '  \\item 条件を示せ．\n'
