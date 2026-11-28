@@ -8,7 +8,7 @@ import { readIssueIndex, problemIssues } from '../../lib/issues.mjs';
 import { readProblemGroups, relatedProblemGroups } from '../../lib/related-problems.mjs';
 import { matchingSolutionSlug } from '../../lib/canonical-sitemap.mjs';
 import { isPostHighschoolSolution, POST_HIGHSCHOOL_LABEL } from '../../lib/solution-origins.mjs';
-import { buildBreadcrumbListJsonLd } from '../../utils/seo';
+import { buildBreadcrumbListJsonLd, buildLearningResourceJsonLd, hasSolutionContent } from '../../utils/seo';
 
 export async function getStaticPaths() {
 	const solutions = await getCollection('solutions');
@@ -88,6 +88,8 @@ const catName = CATEGORY_NAMES[entry.data.category] || entry.data.category;
 const year = entry.data.year;
 const questionNum = entry.data.question;
 const entryType = entry.data.type || (questionNum === '0' ? 'summary' : 'solution');
+const hasProblemContent = Boolean(problemEntry?.body.trim());
+const hasAnswerContent = entryType === 'solution' && hasSolutionContent(entry.body);
 const relatedGroups = entryType === 'solution'
 	? relatedProblemGroups(readProblemGroups(), `${entry.data.university}/${entry.data.category}/${year}/${questionNum}`, allSolutions)
 	: [];
@@ -225,6 +227,17 @@ jsonLdItems.push(
 		{ name: `${year}年 ${questionLabel}`, url: pageUrlForJsonLd },
 	])
 );
+if (entryType === 'solution' && !entry.data.university.startsWith('sample_') && /^\d{4}$/.test(year) && questionNum !== '0' && (hasProblemContent || hasAnswerContent)) {
+	jsonLdItems.push(buildLearningResourceJsonLd({
+		url: pageUrlForJsonLd,
+		name: `${univName} ${catName} ${year}年 数学 ${questionLabel}`,
+		description: `${univName} ${catName} ${year}年 数学 ${questionLabel}の過去問。${hasProblemContent ? '問題文を掲載。' : ''}${hasAnswerContent ? '解答解説を掲載。' : ''}`,
+		identifier: `${uniSlug}/${entry.data.category}/${year}/${questionNum}`,
+		tags: entry.data.tags,
+		hasProblem: hasProblemContent,
+		hasSolution: hasAnswerContent,
+	}));
+}
 const SHORT_UNIVERSITY_NAMES: Record<string, string> = {
 	sample_utokyo: '東大',
 	sample_titech: '東工大',
@@ -260,7 +273,7 @@ const pageDescription =
 		? `${univWithShort} ${catName} ${year}年 数学の出題テーマ・難易度・配点などの全体サマリ。`
 		: entryType === 'problem'
 			? `${univWithShort} ${catName} ${year}年 数学 ${questionLabel}の過去問問題文。${excerptPart}`
-			: `${univWithShort} ${catName} ${year}年 数学 ${questionLabel}の過去問解答解説。${excerptPart}`;
+			: `${univWithShort} ${catName} ${year}年 数学 ${questionLabel}の過去問${hasAnswerContent ? '解答解説' : ''}。${excerptPart}`;
 ---
 
 {isRedirectProblem ? (
@@ -426,7 +439,7 @@ const pageDescription =
 		</header>
 
 		{ProblemContent && (
-			<div class="problem-block">
+			<div class="problem-block" id="problem">
 				<div class="problem-block-label">📝 問題</div>
 				<div class="markdown-body">
 					<ProblemContent />
