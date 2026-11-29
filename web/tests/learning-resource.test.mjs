@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { buildLearningResourceJsonLd, hasSolutionContent } from '../src/utils/seo.ts';
+import { buildLearningResourceJsonLd, hasSolutionContent } from '../src/utils/learning-resource.mjs';
 
 const url = 'https://example.test/solutions/utokyo-zenki-2020-1-solution/';
 
