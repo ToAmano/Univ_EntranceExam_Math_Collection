@@ -1,0 +1,259 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { TOPIC_TAGS } from '../lib/tags';
+import { TOPIC_COLORS } from '../lib/topic-colors.mjs';
+import { univName, catName } from '../lib/labels';
+import { buildSearchRecords, filterSearchRecords } from '../lib/compound-search.mjs';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const records = filterSearchRecords(buildSearchRecords(await getCollection('solutions')), {
+	university: '', category: '', yearFrom: null, yearTo: null,
+	tags: [], tagMode: 'all', sort: 'newest',
+});
+const years = records.map((record) => record.year);
+const oldestYear = Math.min(...years);
+const newestYear = Math.max(...years);
+const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) => record.tags.includes(tag)).length]));
+---
+
+<Layout title="過去問の複合検索 | Math Solutions" description="大学・日程・年度・出題分野を組み合わせて、数学の過去問を探せます。">
+	<main class="search-page" id="compound-search">
+		<nav class="breadcrumb" aria-label="パンくずリスト">
+			<a href={baseUrl + '/'}>トップ</a><span aria-hidden="true">/</span><span>複合検索</span>
+		</nav>
+		<header class="page-header">
+			<h1>過去問の<span class="gradient-text">複合検索</span></h1>
+			<p>大学・日程・年度・分野を組み合わせて問題を探せます。</p>
+		</header>
+
+		<form class="filter-panel glass" id="search-filters" aria-label="検索条件">
+			<div class="basic-filters">
+				<label>大学
+					<select name="university" id="search-university">
+						<option value="">すべての大学</option>
+						<option value="utokyo">東京大学</option>
+						<option value="ukyoto">京都大学</option>
+						<option value="titech">東京工業大学</option>
+					</select>
+				</label>
+				<label>日程
+					<select name="category" id="search-category">
+						<option value="">前期・後期すべて</option>
+						<option value="zenki">前期</option>
+						<option value="kouki">後期</option>
+					</select>
+				</label>
+				<label>年度（から）
+					<input name="from" id="search-from" type="number" min={oldestYear} max={newestYear} placeholder={String(oldestYear)} />
+				</label>
+				<label>年度（まで）
+					<input name="to" id="search-to" type="number" min={oldestYear} max={newestYear} placeholder={String(newestYear)} />
+				</label>
+				<label>並び順
+					<select name="sort" id="search-sort">
+						<option value="newest">新しい年度から</option>
+						<option value="oldest">古い年度から</option>
+					</select>
+				</label>
+			</div>
+
+			<fieldset class="topic-filters">
+				<legend>出題分野 <span>複数選択できます</span></legend>
+				<div class="topic-grid">
+					{TOPIC_TAGS.map((tag) => (
+						<label class="topic-option">
+							<input type="checkbox" name="tag" value={tag} />
+							<span class="topic-swatch" style={'background:' + TOPIC_COLORS[tag].color}></span>
+							<span>{tag}</span>
+							<span class="topic-count">{tagCounts.get(tag)}問</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<div class="filter-footer">
+				<fieldset class="tag-mode">
+					<legend>複数分野の条件</legend>
+					<label><input type="radio" name="tagMode" value="all" checked />すべて含む</label>
+					<label><input type="radio" name="tagMode" value="any" />いずれかを含む</label>
+				</fieldset>
+				<button type="button" id="search-reset" class="reset-button">条件をクリア</button>
+			</div>
+		</form>
+
+		<section class="results-section" aria-labelledby="results-heading">
+			<div class="results-heading">
+				<div>
+					<h2 id="results-heading">検索結果 <span id="result-count" aria-live="polite">{records.length.toLocaleString('ja-JP')}問</span></h2>
+					<p>条件を変えると結果がすぐに更新されます。URL をコピーすると同じ条件を共有できます。</p>
+				</div>
+			</div>
+			<p id="no-results" class="no-results glass" hidden>該当する問題はありません。条件を変更してください。</p>
+			<ol class="results-list" id="search-results">
+				{records.map((record) => (
+					<li class="result-row glass" data-search-row
+						data-university={record.university} data-category={record.category}
+						data-year={record.year} data-question={record.question}
+						data-tags={JSON.stringify(record.tags)}>
+						<a href={baseUrl + '/solutions/' + record.slug + '/'} class="result-link">
+							<span class="result-main">
+								<strong>{univName(record.university)} {catName(record.category)} {record.year}年 第{record.question}問</strong>
+								<span class="result-tags">
+									{record.tags.length ? record.tags.map((tag) => <span class="result-tag">{tag}</span>) : <span class="untagged">分野未登録</span>}
+								</span>
+							</span>
+							<span class="result-arrow" aria-hidden="true">→</span>
+						</a>
+					</li>
+				))}
+			</ol>
+			<button type="button" id="show-more" class="show-more" hidden>さらに表示</button>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	import { filterSearchRecords } from '../lib/compound-search.mjs';
+
+	function setupCompoundSearch() {
+		const root = document.querySelector<HTMLElement>('#compound-search');
+		if (!root || root.dataset.ready === 'true') return;
+		root.dataset.ready = 'true';
+		const form = root.querySelector<HTMLFormElement>('#search-filters');
+		const list = root.querySelector<HTMLOListElement>('#search-results');
+		const count = root.querySelector<HTMLElement>('#result-count');
+		const empty = root.querySelector<HTMLElement>('#no-results');
+		const more = root.querySelector<HTMLButtonElement>('#show-more');
+		const reset = root.querySelector<HTMLButtonElement>('#search-reset');
+		if (!form || !list || !count || !empty || !more || !reset) return;
+
+		const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-search-row]')).map((element) => ({
+			university: element.dataset.university || '',
+			category: element.dataset.category || '',
+			year: Number(element.dataset.year),
+			question: Number(element.dataset.question),
+			tags: JSON.parse(element.dataset.tags || '[]') as string[],
+			element,
+		}));
+		let visibleLimit = 40;
+
+		function setSelect(name: string, value: string) {
+			const select = form!.elements.namedItem(name) as HTMLSelectElement;
+			if (Array.from(select.options).some((option) => option.value === value)) select.value = value;
+		}
+		function restoreUrl() {
+			const params = new URLSearchParams(location.search);
+			setSelect('university', params.get('university') || '');
+			setSelect('category', params.get('category') || '');
+			setSelect('sort', params.get('sort') || 'newest');
+			(form!.elements.namedItem('from') as HTMLInputElement).value = params.get('from') || '';
+			(form!.elements.namedItem('to') as HTMLInputElement).value = params.get('to') || '';
+			for (const checkbox of form!.querySelectorAll<HTMLInputElement>('input[name="tag"]')) {
+				checkbox.checked = params.getAll('tag').includes(checkbox.value);
+			}
+			const mode = params.get('tagMode') === 'any' ? 'any' : 'all';
+			(form!.querySelector<HTMLInputElement>('input[name="tagMode"][value="' + mode + '"]'))!.checked = true;
+		}
+		function filters() {
+			const data = new FormData(form!);
+			const parseYear = (value: FormDataEntryValue | null) => value && /^\d{4}$/.test(String(value)) ? Number(value) : null;
+			return {
+				university: String(data.get('university') || ''),
+				category: String(data.get('category') || ''),
+				yearFrom: parseYear(data.get('from')),
+				yearTo: parseYear(data.get('to')),
+				tags: data.getAll('tag').map(String),
+				tagMode: data.get('tagMode') === 'any' ? 'any' : 'all',
+				sort: data.get('sort') === 'oldest' ? 'oldest' : 'newest',
+			};
+		}
+		function updateUrl(current: ReturnType<typeof filters>) {
+			const url = new URL(location.href);
+			url.search = '';
+			if (current.university) url.searchParams.set('university', current.university);
+			if (current.category) url.searchParams.set('category', current.category);
+			if (current.yearFrom !== null) url.searchParams.set('from', String(current.yearFrom));
+			if (current.yearTo !== null) url.searchParams.set('to', String(current.yearTo));
+			for (const tag of current.tags) url.searchParams.append('tag', tag);
+			if (current.tagMode === 'any') url.searchParams.set('tagMode', 'any');
+			if (current.sort === 'oldest') url.searchParams.set('sort', 'oldest');
+			history.replaceState(history.state, '', url);
+		}
+		function render(syncUrl = true) {
+			const current = filters();
+			const matches = filterSearchRecords(rows, current);
+			rows.forEach((row) => { row.element.hidden = true; });
+			for (const row of matches.slice(0, visibleLimit)) {
+				row.element.hidden = false;
+				list!.append(row.element);
+			}
+			count!.textContent = matches.length.toLocaleString('ja-JP') + '問';
+			empty!.hidden = matches.length !== 0;
+			more!.hidden = matches.length <= visibleLimit;
+			if (syncUrl) updateUrl(current);
+		}
+		restoreUrl();
+		render(false);
+		form.addEventListener('submit', (event) => event.preventDefault());
+		form.addEventListener('input', () => { visibleLimit = 40; render(); });
+		form.addEventListener('change', () => { visibleLimit = 40; render(); });
+		more.addEventListener('click', () => { visibleLimit += 40; render(false); });
+		reset.addEventListener('click', () => { form!.reset(); visibleLimit = 40; render(); });
+	}
+
+	setupCompoundSearch();
+	document.addEventListener('astro:page-load', setupCompoundSearch);
+</script>
+
+<style>
+	.search-page { max-width: 1100px; margin: 0 auto; padding: 1.4rem 1rem 5rem; }
+	.breadcrumb { display: flex; gap: .55rem; align-items: center; margin-bottom: 2rem; color: var(--text-muted); font-size: .88rem; }
+	.breadcrumb a { color: var(--primary); text-decoration: none; }
+	.breadcrumb a:hover { text-decoration: underline; }
+	.page-header { margin-bottom: 1.5rem; }
+	.page-header h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin: 0 0 .5rem; }
+	.page-header p, .results-heading p { margin: 0; color: var(--text-muted); }
+	.filter-panel { padding: clamp(1rem, 3vw, 2rem); }
+	.basic-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
+	.basic-filters label { display: grid; gap: .4rem; font-size: .82rem; font-weight: 700; }
+	.basic-filters select, .basic-filters input { width: 100%; min-width: 0; padding: .72rem .7rem; background: #111b2e; color: var(--text-main); border: 1px solid rgba(148,163,184,.34); border-radius: .6rem; font: inherit; font-weight: 500; }
+	.basic-filters select:focus-visible, .basic-filters input:focus-visible, .topic-option:focus-within, .reset-button:focus-visible, .show-more:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+	.topic-filters, .tag-mode { border: 0; padding: 0; margin: 0; min-width: 0; }
+	.topic-filters { border-top: 1px solid rgba(148,163,184,.2); margin-top: 1.4rem; padding-top: 1.1rem; }
+	.topic-filters legend, .tag-mode legend { font-size: .9rem; font-weight: 700; padding: 0; margin-bottom: .6rem; }
+	.topic-filters legend span { color: var(--text-muted); font-size: .78rem; font-weight: 400; margin-left: .4rem; }
+	.topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+	.topic-option { display: flex; align-items: center; gap: .45rem; padding: .5rem .6rem; background: rgba(148,163,184,.07); border: 1px solid rgba(148,163,184,.18); border-radius: .55rem; font-size: .82rem; cursor: pointer; }
+	.topic-option:has(input:checked) { background: rgba(96,165,250,.15); border-color: rgba(96,165,250,.7); }
+	.topic-option input { accent-color: var(--primary); }
+	.topic-swatch { width: .7rem; height: .7rem; border-radius: .2rem; flex: none; }
+	.topic-count { margin-left: auto; color: var(--text-muted); font-size: .72rem; white-space: nowrap; }
+	.filter-footer { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-top: 1.1rem; }
+	.tag-mode { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+	.tag-mode legend { width: 100%; margin-bottom: 0; }
+	.tag-mode label { font-size: .82rem; cursor: pointer; }
+	.tag-mode input { margin-right: .35rem; accent-color: var(--primary); }
+	.reset-button, .show-more { border: 1px solid rgba(148,163,184,.35); border-radius: .6rem; padding: .65rem 1rem; background: rgba(148,163,184,.12); color: var(--text-main); font: inherit; font-weight: 700; cursor: pointer; }
+	.reset-button:hover, .show-more:hover { border-color: var(--primary); }
+	.results-section { margin-top: 2rem; }
+	.results-heading { margin-bottom: 1rem; }
+	.results-heading h2 { display: flex; align-items: baseline; gap: .75rem; margin: 0 0 .3rem; font-size: 1.35rem; }
+	.results-heading h2 span { color: var(--secondary); font-size: 1rem; }
+	.results-heading p { font-size: .82rem; }
+	.results-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+	.result-row { overflow: hidden; }
+	.result-row[hidden], .no-results[hidden], .show-more[hidden] { display: none; }
+	.result-link { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.1rem; color: var(--text-main); text-decoration: none; }
+	.result-link:hover { background: rgba(96,165,250,.09); }
+	.result-link:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+	.result-main { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+	.result-main strong { font-size: .9rem; }
+	.result-tags { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
+	.result-tag { border-radius: 99px; border: 1px solid rgba(96,165,250,.28); background: rgba(96,165,250,.1); color: #bfdbfe; padding: .1rem .45rem; font-size: .7rem; }
+	.untagged { color: var(--text-subtle); font-size: .72rem; }
+	.result-arrow { color: var(--primary); font-size: 1.2rem; }
+	.no-results { padding: 2rem; text-align: center; color: var(--text-muted); }
+	.show-more { display: block; margin: 1.2rem auto 0; }
+	@media (max-width: 900px) { .basic-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (max-width: 560px) { .basic-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .basic-filters label:last-child { grid-column: span 2; } .topic-grid { grid-template-columns: 1fr; } .search-page { padding-inline: .8rem; } }
+</style>
