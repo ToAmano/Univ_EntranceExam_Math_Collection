@@ -12,12 +12,12 @@
     every node/.style={font=\small}]
     \coordinate (O) at (0, 0);
 
-    % パラメータ a = 1.8
-    \def\a{1.8}
+    % パラメータ a = 1.65 (1 < a < 2 の例示、x1, x2, x3 と 2 の間隔を確保)
+    \def\a{1.65}
     \pgfmathsetmacro{\xOne}{\a}
-    \pgfmathsetmacro{\xTwo}{(\xOne*\xOne + 2.0)/3.0}    % 1.7467
-    \pgfmathsetmacro{\xThree}{(\xTwo*\xTwo + 2.0)/3.0}  % 1.6836
-    \pgfmathsetmacro{\xFour}{(\xThree*\xThree + 2.0)/3.0} % 1.6115
+    \pgfmathsetmacro{\xTwo}{(\xOne*\xOne + 2.0)/3.0}    % 1.5742
+    \pgfmathsetmacro{\xThree}{(\xTwo*\xTwo + 2.0)/3.0}  % 1.4927
+    \pgfmathsetmacro{\xFour}{(\xThree*\xThree + 2.0)/3.0} % 1.4093
 
     % 座標軸
     \draw[->, thick, gray!80!black] (-0.1, 0) -- (2.35, 0) node[right] {$x$};
@@ -25,7 +25,7 @@
     \node[below left=2pt] at (O) {$O$};
 
     % 直線 y = x
-    \draw[thick, gray!55, dashed] (0, 0) -- (2.25, 2.25)
+    \draw[thick, gray!70!black, dashed] (0, 0) -- (2.25, 2.25)
     node[above right, font=\footnotesize] {$y = x$};
 
     % 曲線 y = (x^2+2)/3
@@ -35,8 +35,8 @@
     {$y = \frac{x^2+2}{3}$};
 
     % 不動点 (1,1), (2,2) の補助線
-    \draw[dashed, gray!45] (1, 0) -- (1, 1) -- (0, 1);
-    \draw[dashed, gray!45] (2, 0) -- (2, 2) -- (0, 2);
+    \draw[densely dotted, thick, gray!70!black] (1, 0) -- (1, 1) -- (0, 1);
+    \draw[densely dotted, thick, gray!70!black] (2, 0) -- (2, 2) -- (0, 2);
     \node[below=2pt] at (1, 0) {$1$};
     \node[left=2pt] at (0, 1) {$1$};
     \node[below=2pt] at (2, 0) {$2$};
@@ -47,7 +47,7 @@
     \node[circle, fill=teal!75!black, inner sep=1.4pt] at (2, 2) {};
 
     % 数列の推移 (Cobweb plot)
-    \draw[dashed, gray!60] (\xOne, 0) -- (\xOne, \xTwo);
+    \draw[densely dotted, thick, gray!70!black] (\xOne, 0) -- (\xOne, \xTwo);
     \draw[line width=1.0pt, teal!85!black, ->] (\xOne, \xTwo) -- (\xTwo, \xTwo);
     \draw[line width=1.0pt, teal!85!black, ->] (\xTwo, \xTwo) -- (\xTwo, \xThree);
     \draw[line width=1.0pt, teal!85!black, ->] (\xTwo, \xThree) -- (\xThree, \xThree);
@@ -58,12 +58,15 @@
     \node[circle, fill=red!75!black, inner sep=1.3pt] at (\xTwo, \xThree) {};
     \node[circle, fill=red!75!black, inner sep=1.3pt] at (\xThree, \xFour) {};
 
-    % x軸上のラベル
-    \node[below=2pt, font=\footnotesize] at (\xOne, 0) {$x_1=a$};
-    \draw[dotted, gray!60] (\xTwo, \xTwo) -- (\xTwo, 0);
-    \node[below=11pt, font=\footnotesize] at (\xTwo, 0) {$x_2$};
-    \draw[dotted, gray!60] (\xThree, \xThree) -- (\xThree, 0);
-    \node[below=2pt, font=\footnotesize] at (\xThree, 0) {$x_3$};
+    % x軸上のラベル（左右に振って重なりを完全に解消）
+    \draw[densely dotted, thick, gray!70!black] (\xOne, \xTwo) -- (\xOne, 0);
+    \node[below right=-1pt and -2pt, font=\footnotesize] at (\xOne, 0) {$x_1=a$};
+
+    \draw[densely dotted, thick, gray!70!black] (\xTwo, \xTwo) -- (\xTwo, -0.05);
+    \node[below, font=\footnotesize] at (\xTwo, -0.05) {$x_2$};
+
+    \draw[densely dotted, thick, gray!70!black] (\xThree, \xThree) -- (\xThree, 0);
+    \node[below left=-1pt and -2pt, font=\footnotesize] at (\xThree, 0) {$x_3$};
 
     \node[right=2pt, font=\scriptsize, teal!85!black] at (\xOne, \xTwo) {$(x_1, x_2)$};
   \end{tikzpicture}
@@ -79,7 +82,7 @@
 \end{align}
 を数学的帰納法で示す．
 
-$n=2$の時\cref{eq:1}より
+$n=2$の時漸化式より
 \begin{align}
   x_2 = \dfrac{a^2+2}{3}
 \end{align}
