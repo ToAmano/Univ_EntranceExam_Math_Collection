@@ -169,9 +169,9 @@
     node[midway, below, font=\footnotesize] {$\frac{\sqrt{3}}{2}$};
 
     % 補助線
-    \draw[dashed, gray!50] (H) -- ($(H)-(0,0.52)$);
-    \draw[dashed, gray!50] (B) -- ($(B)-(0,0.52)$);
-    \draw[dashed, gray!50] (N) -- ($(N)-(0,0.28)$);
+    \draw[dashed, gray!70!black] (H) -- ($(H)-(0,0.52)$);
+    \draw[dashed, gray!70!black] (B) -- ($(B)-(0,0.52)$);
+    \draw[dashed, gray!70!black] (N) -- ($(N)-(0,0.28)$);
   \end{tikzpicture}
   \caption{正四面体の $xz$ 平面での切断面と各部の長さ}
   \label{fig:tetrahedron_xz}
@@ -271,13 +271,87 @@ $t>s$の時は$xz$平面で立体を切断すると上図のようになる．
 \end{align}
 である．
 
-% TODO: t<sの時の図2,図3に対応するものを横にならべた図
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+    % t<s の例として s=0.65, t=0.25．両パネルで同じ N を用いる．
+    \def\sSample{0.65}
+    \def\tSample{0.25}
+    \pgfmathsetmacro{\bScaled}{2.5*sqrt(3)/3}
+    \pgfmathsetmacro{\hScaled}{2.5*sqrt(6)/3}
+    \pgfmathsetmacro{\nRatio}{(1-\tSample)/(\sSample-\tSample)}
+    \pgfmathsetmacro{\nBase}{-\tSample*sqrt(3)/6+\nRatio*(\sSample*sqrt(3)/3+\tSample*sqrt(3)/6)}
+
+    \begin{scope}[xshift=0cm]
+      \begin{scope}[x=1.5cm,y=1.5cm]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (0,\hScaled);
+        \coordinate (B) at (\bScaled,0);
+        \coordinate (H) at ({-\bScaled/2},0);
+        \coordinate (E) at ($(A)!\sSample!(B)$);
+        \coordinate (M) at ($(A)!\tSample!(H)$);
+        \coordinate (N) at ($(M)!\nRatio!(E)$);
+
+        \fill[blue!8] (A)--(H)--(B)--cycle;
+        \draw[line width=1.3pt,blue!85!black] (A)--(H)--(B)--cycle;
+        \draw[line width=1.3pt,teal!85!black] (M)--(E);
+        \draw[line width=1.1pt,orange!85!black] (E)--(N);
+        \draw[->,thick,gray!80!black] ($(H)-(0.35,0)$)--($(N)+(0.35,0)$) node[right,text=black] {$x$};
+        \draw[->,thick,gray!80!black] (0,-0.18)--(0,{\hScaled+0.35}) node[above,text=black] {$z$};
+        \node[below left=2pt] at (O) {$O$};
+        \foreach \point in {A,B,H} {
+          \node[circle,fill=blue!85!black,inner sep=1.3pt] at (\point) {};
+        }
+        \node[above right=1pt] at (A) {$A$};
+        \node[below=2pt] at (B) {$B$};
+        \node[below=2pt] at (H) {$H$};
+        \node[circle,fill=teal!85!black,inner sep=1.3pt] at (E) {};
+        \node[circle,fill=teal!85!black,inner sep=1.3pt] at (M) {};
+        \node[above right=2pt] at (E) {$E$};
+        \node[above left=2pt] at (M) {$M$};
+        \node[circle,fill=orange!85!black,inner sep=1.4pt] at (N) {};
+        \node[below=2pt,orange!85!black] at (N) {$N$};
+        \node[font=\footnotesize] at (0.45,-0.65) {$xz$ 平面：$N$ は $B$ の右側};
+      \end{scope}
+    \end{scope}
+
+    \begin{scope}[xshift=6.6cm]
+      \begin{scope}[x=2.4cm,y=2.4cm]
+        \coordinate (Oxy) at (0,0);
+        \coordinate (Bxy) at ({sqrt(3)/3},0);
+        \coordinate (Cxy) at ({-sqrt(3)/6},0.5);
+        \coordinate (Dxy) at ({-sqrt(3)/6},-0.5);
+        \coordinate (Nxy) at (\nBase,0);
+
+        \draw[line width=1.1pt,gray!65!black] (Oxy) circle ({sqrt(3)/3});
+        \fill[blue!8] (Bxy)--(Cxy)--(Dxy)--cycle;
+        \draw[line width=1.3pt,blue!85!black] (Bxy)--(Cxy)--(Dxy)--cycle;
+        \draw[line width=1.4pt,orange!85!black] (\nBase,-0.7)--(\nBase,0.7);
+        \draw[->,thick,gray!80!black] (-0.8,0)--(1.12,0) node[right,text=black] {$x$};
+        \draw[->,thick,gray!80!black] (0,-0.8)--(0,0.8) node[above,text=black] {$y$};
+        \node[below left=2pt] at (Oxy) {$O$};
+        \foreach \point in {Bxy,Cxy,Dxy} {
+          \node[circle,fill=blue!85!black,inner sep=1.3pt] at (\point) {};
+        }
+        \node[below left=2pt] at (Bxy) {$B$};
+        \node[above left=2pt] at (Cxy) {$C$};
+        \node[below left=2pt] at (Dxy) {$D$};
+        \node[circle,fill=orange!85!black,inner sep=1.4pt] at (Nxy) {};
+        \node[below=2pt,orange!85!black] at (Nxy) {$N$};
+        \node[font=\footnotesize] at (0.15,-1.02) {$xy$ 平面：円との交点なし};
+      \end{scope}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{$t<s$ のときの $xz$ 平面での切断面と $xy$ 平面での交線}
+  \label{fig:tetrahedron_t_less_s}
+\end{figure}
 
 一方で$t<s$の時は$N$は必ず円の外側にくるから不適であり，$t=s$の時は平面$EFG$が$xy$平面と平行になって交わらないから不適である．
 
-従って求める領域は\cref{eq:2}と $0 < s < t < 1$ を図示して，下図（境界は $t = \dfrac{4s}{1+3s}$ のみ含む）である．
+従って求める領域は\cref{eq:2}と $0 < s < t < 1$ を図示して，下図斜線部（境界は $t = \dfrac{4s}{1+3s}$ のみ含む）である．
 
 \begin{figure}[H]
+  % TODO: 斜線部で塗る
   \centering
   \begin{tikzpicture}[x=4cm,y=4cm,>=stealth]
     \fill[teal!16] (0,1)--(1,1)
