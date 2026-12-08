@@ -16,7 +16,7 @@
 \end{align}
 とおくと
 \begin{align}
-  A_n = \sum_{k=1}^n a_k \label{eq:3}
+  A_n = \sum_{k=1}^{n^2} a_k \label{eq:3}
 \end{align}
 である．
 
@@ -44,11 +44,13 @@ $a_{k+1}$を計算すると
 である．これを\cref{eq:3}に代入して求める和$A_n$とその極限は
 \begin{align}
   A_n
-  &= \sum_{k=0}^{n-1} a_1 e^{-\frac{k}{n}\pi} \\
-  &= a_1 \dfrac{1-e^{-n \frac{\pi}{n}}}{1-e^{-\frac{\pi}{n}}} = \dfrac{n}{1+n^2} (1+e^{-\frac{\pi}{n}}) \dfrac{1-e^{-\pi}}{1-e^{-\frac{\pi}{n}}} \\
-  &= \dfrac{n}{1+n^2} \dfrac{\dfrac{\pi}{n}}{1-e^{-\frac{\pi}{n}}} \left(\dfrac{1}{\dfrac{\pi}{n}}\right) (1+e^{-\frac{\pi}{n}})(1-e^{-\pi}) \\
-  &= \dfrac{1}{1+\dfrac{1}{n^2}} \dfrac{\dfrac{\pi}{n}}{1-e^{-\frac{\pi}{n}}} (1-e^{-\pi}) \left(\dfrac{1}{\pi}\right) (1+e^{-\frac{\pi}{n}}) \\
-  &\xrightarrow{n\to\infty} 1 \cdot 1 \cdot (1-e^{-\pi}) \cdot \left(\dfrac{1}{\pi}\right) \cdot 2 = \dfrac{2}{\pi}(1-e^{-\pi})
+  &= \sum_{k=0}^{n^2-1} a_1 e^{-\frac{k}{n}\pi} \\
+  &= a_1 \dfrac{1-e^{-n^2 \frac{\pi}{n}}}{1-e^{-\frac{\pi}{n}}}
+  = \dfrac{n}{1+n^2} (1+e^{-\frac{\pi}{n}}) \dfrac{1-e^{-n\pi}}{1-e^{-\frac{\pi}{n}}} \quad (\because\text{\cref{eq:5}})\\
+  &= \dfrac{n}{1+n^2} \dfrac{\pi/n}{1-e^{-\frac{\pi}{n}}} \left(\dfrac{1}{\pi/n}\right) (1+e^{-\frac{\pi}{n}})(1-e^{-n\pi}) \\
+  &= \dfrac{1}{1+\dfrac{1}{n^2}} \dfrac{\pi/n}{1-e^{-\frac{\pi}{n}}} \left(\dfrac{1}{\pi}\right) (1+e^{-\frac{\pi}{n}}-e^{-n\pi}-e^{-\frac{\pi}{n}-n\pi}) \\
+  &\xrightarrow{n\to\infty} 1 \cdot 1 \cdot \left(\dfrac{1}{\pi}\right) \cdot 2
+  = \dfrac{2}{\pi}
 \end{align}
 である．
 
@@ -56,27 +58,30 @@ $a_{k+1}$を計算すると
 
 [解答]では直接$A_n$を求めに行ったが，この形の積分は上下で挟んで挟み撃ちの定理を使う方が定番の解法だろう．
 
-$[\dfrac{k-1}{n}\pi, \dfrac{k}{n}\pi]$ において，$e^{-\frac{k}{n}\pi} \le e^{-x} \le e^{-\frac{k-1}{n}\pi}$ だから，$|\sin nx| \ge 0$ とあわせて，
+$\left[\dfrac{k-1}{n}\pi, \dfrac{k}{n}\pi\right]$ において，$e^{-\frac{k}{n}\pi} \le e^{-x} \le e^{-\frac{k-1}{n}\pi}$ だから，$|\sin nx| \ge 0$ とあわせて，
 \begin{align}
   & e^{-\frac{k}{n}\pi} \int_{\frac{k-1}{n}\pi}^{\frac{k}{n}\pi} |\sin nx| dx \le a_k \le e^{-\frac{k-1}{n}\pi} \int_{\frac{k-1}{n}\pi}^{\frac{k}{n}\pi} |\sin nx| dx \\
+  \therefore
   & \dfrac{2}{n} e^{-\frac{k}{n}\pi} \le a_k \le \dfrac{2}{n} e^{-\frac{k-1}{n}\pi} = e^{\frac{\pi}{n}} \left( \dfrac{2}{n} e^{-\frac{k}{n}\pi} \right) \label{eq:7}
 \end{align}
 である．
-ここで，$B_n = \sum_{k=1}^n \dfrac{2}{n} e^{-\frac{k}{n}\pi}$ とすると，
+ここで，$B_n = \sum_{k=1}^{n^2} \dfrac{2}{n} e^{-\frac{k}{n}\pi}$ とすると，
 \begin{align}
-  B_n = \dfrac{2}{n} e^{-\frac{\pi}{n}} \dfrac{1-e^{-\pi}}{1-e^{-\frac{\pi}{n}}}
+  B_n = \dfrac{2}{n} e^{-\frac{\pi}{n}} \dfrac{1-e^{-n\pi}}{1-e^{-\frac{\pi}{n}}}
 \end{align}
-である．\cref{eq:7}を$k=1,2,\cdots,n$で足し合わせると
+である．\cref{eq:7}を$k=1,2,\cdots,n^2$で足し合わせると
 \begin{align}
   B_n \le A_n \le e^{\frac{\pi}{n}} B_n
 \end{align}
 である．$n\to\infty$の時
 \begin{align}
-  B_n = \dfrac{\dfrac{\pi}{n}}{1-e^{-\frac{\pi}{n}}} \dfrac{2}{\pi} e^{-\frac{\pi}{n}} (1-e^{-\pi}) \to \dfrac{2}{\pi}(1-e^{-\pi})
+  B_n
+  = \dfrac{\pi/n}{1-e^{-\frac{\pi}{n}}} \dfrac{2}{\pi} e^{-\frac{\pi}{n}} (1-e^{-n\pi})
+  \to \dfrac{2}{\pi}
 \end{align}
-だから挟み撃ちの定理より
+だから挟み撃ちの定理より求める極限値は
 \begin{align}
-  A_n \to \dfrac{2}{\pi}(1-e^{-\pi})
+  A_n \to \dfrac{2}{\pi}
 \end{align}
 である．
 
