@@ -7,7 +7,6 @@
 {\bf [解答]}
 
 \begin{figure}[htb]
-  % TODO: 交点がおかしい，塗りつぶし領域もC1,C2と微妙にあってない．
   \centering
   \begin{tikzpicture}[x=1.5cm, y=1.5cm, >=stealth,
     every node/.style={font=\small}]
@@ -16,19 +15,23 @@
     \draw[->, thick, gray!80!black] (0, -0.2) -- (0, 3.2) node[above] {$y$};
     \node[below left=2pt] at (0, 0) {$O$};
 
-    % 求める領域 S を斜線パターンで塗る
-    \fill[pattern=north east lines, pattern color=blue!30]
+    % r=2 のとき，xy=1 を満たす交点の偏角は 15 度と 75 度
+    \coordinate (A) at ({2*cos(15)}, {2*sin(15)});
+    \coordinate (B) at ({2*cos(75)}, {2*sin(75)});
+
+    % 求める領域 S を同じ交点と曲線で囲む
+    \fill[pattern=north east lines, pattern color=blue!60!black]
     ({2*cos(15)}, {2*sin(15)})
     arc[start angle=15, end angle=75, radius=2]
-    -- plot[domain={2*cos(75)}:{2*cos(15)}, samples=50] (\x, {1/\x})
+    -- plot[domain={2*cos(75)}:{2*cos(15)}, samples=100] (\x, {1/\x})
     -- cycle;
 
     % 直線 y = x (対称軸)
-    \draw[dashed, thick, gray!60!black] (0, 0) -- (2.8, 2.8) node[above right=1pt, font=\footnotesize] {$y=x$};
+    \draw[densely dotted, thick, gray!70!black] (0, 0) -- (2.8, 2.8) node[above right=1pt, font=\footnotesize] {$y=x$};
 
     % 円弧 C_2 (r=2)
     \draw[line width=1.3pt, blue!85!black]
-    (2.1, 0) arc[start angle=0, end angle=90, radius=2];
+    (2, 0) arc[start angle=0, end angle=90, radius=2];
     \node[blue!85!black, font=\footnotesize, above right=2pt] at ({2*cos(55)}, {2*sin(55)}) {$C_2$};
 
     % 双曲線 C_1: y = 1/x
@@ -36,7 +39,7 @@
     plot[domain=0.33:4.0, samples=80] (\x, {1/\x});
     \node[teal!85!black, font=\footnotesize, right=2pt] at (4.0, 0.25) {$C_1$};
 
-    % 交点 (1, 1) と座標軸への垂線
+    % C_1 と対称軸の交点 (1, 1) と座標軸への垂線
     \draw[densely dotted, thick, gray!70!black] (1, 0) -- (1, 1) -- (0, 1);
     \node[circle, fill=gray!80!black, inner sep=1.2pt] at (1, 1) {};
     \node[above left=2pt, font=\footnotesize] at (1, 1) {$(1,1)$};
@@ -44,8 +47,6 @@
     \node[left=3pt, font=\footnotesize] at (0, 1) {$1$};
 
     % 動径 OA, OB
-    \coordinate (A) at ({2*cos(15)}, {2*sin(15)});
-    \coordinate (B) at ({2*cos(75)}, {2*sin(75)});
     \draw[thick, gray!70!black] (0, 0) -- (A);
     \draw[thick, gray!70!black] (0, 0) -- (B);
 
@@ -355,16 +356,17 @@ $C_2$の半径$r$とすると，題意の二曲線は
 {\bf [別解]}
 
 \begin{figure}[htb]
-  % TODO: 図を別解に合わせて修正
   \centering
   \begin{tikzpicture}[x=2.2cm, y=2.2cm, >=stealth,
     every node/.style={font=\small}]
-    \pgfmathsetmacro{\pVal}{sqrt(2-sqrt(3))}
-    \pgfmathsetmacro{\invP}{sqrt(2+sqrt(3))}
-    \pgfmathsetmacro{\cVal}{2*\pVal}
+    \pgfmathsetmacro{\pVal}{sqrt(2+sqrt(3))}
+    \pgfmathsetmacro{\invP}{sqrt(2-sqrt(3))}
+    \pgfmathsetmacro{\cVal}{2*\invP}
 
     \coordinate (O) at (0, 0);
-    \coordinate (A) at (\invP, \pVal);
+    % 本文に従い，下側の交点を A=(p,1/p) (p>1)，接線と y 軸の交点を C とする
+    \coordinate (A) at (\pVal, \invP);
+    \coordinate (B) at (\invP, \pVal);
     \coordinate (C) at (0, \cVal);
 
     % 座標軸
@@ -373,15 +375,15 @@ $C_2$の半径$r$とすると，題意の二曲線は
     \node[below left=2pt] at (O) {$O$};
 
     % 求める領域 S を斜線で塗る
-    \fill[pattern=north east lines, pattern color=blue!30]
-    (\pVal, \invP) arc[start angle=75, end angle=15, radius=2]
-    -- plot[domain=\invP:\pVal, samples=40] (\x, {1/\x})
+    \fill[pattern=north east lines, pattern color=blue!60!black]
+    (A) arc[start angle=15, end angle=75, radius=2]
+    -- plot[domain=\invP:\pVal, samples=100] (\x, {1/\x})
     -- cycle;
 
     % 円弧 C_2
     \draw[line width=1.3pt, blue!85!black]
     (2.0, 0) arc[start angle=0, end angle=90, radius=2];
-    \node[blue!85!black, font=\footnotesize, above right=1pt] at ({2*cos(80)}, {2*sin(80)}) {$C_2$};
+    \node[blue!85!black, fill=white, inner sep=1pt, font=\footnotesize, above right=1pt] at ({2*cos(55)}, {2*sin(55)}) {$C_2$};
 
     % 双曲線 C_1
     \draw[line width=1.3pt, teal!85!black]
@@ -391,28 +393,35 @@ $C_2$の半径$r$とすると，題意の二曲線は
     % 線分 OA
     \draw[line width=1.2pt, blue!85!black] (O) -- (A);
 
-    % 接線 l (点 A を通り、y 軸上の C(0, 2p) で交わる)
+    % 接線 l は A を通り，y 軸上の C=(0,2/p) で交わる
     \draw[line width=1.2pt, orange!90!black]
-    ($(A) + (0.35, {-0.35*(2-sqrt(3))})$) -- ($(C) + (-0.25, {0.25*(2-sqrt(3))})$)
-    node[above left, font=\footnotesize] {$\ell$};
+    ($(C) + (-0.18, {0.18*\invP/\pVal})$) -- ($(A) + (0.18, {-0.18*\invP/\pVal})$);
+    \node[orange!90!black, above=2pt, font=\footnotesize] at (0.85, {\cVal-0.85*\invP/\pVal}) {$\ell$};
 
     % 二等辺三角形 OAC の辺 AC
     \draw[line width=1.1pt, orange!90!black] (A) -- (C);
 
     % 頂角 \angle OAC = \pi/6
-    \path pic [draw=red!85!black, line width=0.8pt, "$\frac{\pi}{6}$", angle eccentricity=1.7, angle radius=0.38cm] {angle = C--A--O};
+    \draw[red!85!black, line width=0.8pt]
+    ($(A) + ({0.22*cos(165)}, {0.22*sin(165)})$)
+    arc[start angle=165, end angle=195, radius=0.22];
+    \node[red!85!black, fill=white, inner sep=1pt, font=\footnotesize] at ($(A)+(-0.45,0)$) {$\frac{\pi}{6}$};
 
     % 底角 \angle AOC = 5\pi/12
-    \path pic [draw=blue!85!black, line width=0.8pt, "$\frac{5}{12}\pi$", angle eccentricity=1.6, angle radius=0.55cm] {angle = A--O--C};
+    \draw[blue!85!black, line width=0.8pt]
+    ({0.31*cos(15)}, {0.31*sin(15)}) arc[start angle=15, end angle=90, radius=0.31];
+    \node[blue!85!black, fill=white, inner sep=1pt, font=\footnotesize] at (0.22, 0.32) {$\frac{5}{12}\pi$};
 
     % 点 A から座標軸への垂線
-    \draw[densely dotted, thick, gray!70!black] (0, \pVal) -- (A) -- (\invP, 0);
-    \node[left=3pt, font=\footnotesize] at (0, \pVal) {$p$};
-    \node[below=3pt, font=\footnotesize] at (\invP, 0) {$\frac{1}{p}$};
+    \draw[densely dotted, thick, gray!70!black] (0, \invP) -- (A) -- (\pVal, 0);
+    \node[left=3pt, font=\footnotesize] at (0, \invP) {$\frac{1}{p}$};
+    \node[below=3pt, font=\footnotesize] at (\pVal, 0) {$p$};
 
-    % 点 A, C
+    % 点 A, B, C
     \node[circle, fill=red!85!black, inner sep=1.4pt] at (A) {};
-    \node[above right=1pt] at (A) {$A\left(\frac{1}{p},\, p\right)$};
+    \node[above right=1pt] at (A) {$A\left(p,\,\frac{1}{p}\right)$};
+    \node[circle, fill=red!85!black, inner sep=1.4pt] at (B) {};
+    \node[above left=2pt, red!85!black] at (B) {$B$};
     \node[circle, fill=gray!80!black, inner sep=1.2pt] at (C) {};
     \node[left=2pt, font=\footnotesize] at (C) {$C$};
   \end{tikzpicture}
@@ -422,14 +431,14 @@ $C_2$の半径$r$とすると，題意の二曲線は
 
 [解答]と同様に$A\left(p,\dfrac{1}{p}\right) \ (1<p)$とする．$A$での接線の傾きは$-\dfrac{1}{p^2}$であり，$OA$の傾きが$\dfrac{1}{p^2}$である．
 従って$\ell$と$y$軸の交点を$C$として$|OA|=|AC|$，つまり三角形$OAC$は二等辺三角形である．
-$\angle AOC<\dfrac{\pi}{4}$から題意の条件は$\angle OAC=\dfrac{\pi}{6}$である．
+$\angle AOC>\dfrac{\pi}{4}$から題意の条件は$\angle OAC=\dfrac{\pi}{6}$である．
 この時$\angle AOC=\dfrac{5}{12}\pi$となる．
 \begin{align}
-  \tan\dfrac{7}{12}\pi=2+\sqrt{3}
+  \tan\dfrac{1}{12}\pi=2+\sqrt{3}
 \end{align}
 だから，
 \begin{align}
-  \dfrac{1}{p^2}=\tan\dfrac{7}{12}\pi=2-\sqrt{3}
+  \dfrac{1}{p^2}=\tan\dfrac{1}{12}\pi=2-\sqrt{3}
   \quad\therefore\
   p=\sqrt{2+\sqrt{3}}
 \end{align}
