@@ -12,32 +12,32 @@
   \centering
   \begin{tikzpicture}[x=1.4cm, y=1.4cm, >=stealth,
     every node/.style={font=\small}]
-    % Illustrative positions for a=1.8 and theta=50 degrees.
+    % Illustrative positions for a=1.8 and theta=50 degrees (both rotating counterclockwise).
     \coordinate (A) at (0,0);
     \coordinate (B) at (1.8,0);
     \coordinate (P) at (-0.174,0.985);
-    \coordinate (Q) at (2.443,-0.766);
+    \coordinate (Q) at (2.443,0.766);
     \draw[->, thick, gray!80!black] (-1.2,0)--(3.05,0)
     node[right] {$x$};
-    \draw[->, thick, gray!80!black] (0,-1.2)--(0,1.23)
+    \draw[->, thick, gray!80!black] (0,-0.5)--(0,1.35)
     node[above] {$y$};
-    \draw[thin, blue!55] (A) circle[radius=1];
-    \draw[thin, teal!55] (B) circle[radius=1];
-    \draw[dashed, gray!65] (A)--(P) (B)--(Q);
+    \draw[line width=1.0pt, blue!80!black] (A) circle[radius=1];
+    \draw[line width=1.0pt, teal!80!black] (B) circle[radius=1];
+    \draw[dashed, gray!70!black] (A)--(P) (B)--(Q);
     \draw[line width=1.1pt, red!75!black] (P)--(Q);
 
-    % 回転角 2theta と -theta
+    % 回転角 2theta と theta（同じ向きの回転）
     \draw[->, teal!75!black, thick] (0.35, 0) arc[start angle=0, end angle=100, radius=0.35];
     \node[teal!75!black, font=\footnotesize, above right=1pt] at (50:0.35) {$2\theta$};
 
-    \draw[dashed, gray!60] (B) -- ++(0.6, 0);
-    \draw[->, teal!75!black, thick] ($(B)+(0.35,0)$) arc[start angle=0, end angle=-50, radius=0.35];
-    \node[teal!75!black, font=\footnotesize, below right=1pt] at ($(B)+(-25:0.35)$) {$-\theta$};
+    \draw[dashed, gray!70!black] (B) -- ++(0.6, 0);
+    \draw[->, teal!75!black, thick] ($(B)+(0.35,0)$) arc[start angle=0, end angle=50, radius=0.35];
+    \node[teal!75!black, font=\footnotesize, above right=1pt] at ($(B)+(25:0.35)$) {$\theta$};
 
     \node[circle, fill, inner sep=1.3pt] at (A) {}; \node[below left=2pt] at (A) {$A$};
-    \node[circle, fill, inner sep=1.3pt] at (B) {}; \node[above right=2pt] at (B) {$B$};
+    \node[circle, fill, inner sep=1.3pt] at (B) {}; \node[below right=2pt] at (B) {$B$};
     \node[circle, fill=blue!85!black, inner sep=1.5pt] at (P) {}; \node[blue!85!black, above left=2pt] at (P) {$P$};
-    \node[circle, fill=teal!75!black, inner sep=1.5pt] at (Q) {}; \node[teal!75!black, below right=2pt] at (Q) {$Q$};
+    \node[circle, fill=teal!75!black, inner sep=1.5pt] at (Q) {}; \node[teal!75!black, above right=2pt] at (Q) {$Q$};
     \node[below=3pt] at (0.9,0) {$a$};
   \end{tikzpicture}
   \caption{座標の取り方と二つの単位円上の点 $P,Q$}
@@ -54,13 +54,13 @@
   \overrightarrow{AQ} =
   \begin{pmatrix} a \\ 0
   \end{pmatrix} +
-  \begin{pmatrix} \cos(-\theta) \\ \sin(-\theta)
+  \begin{pmatrix} \cos\theta \\ \sin\theta
   \end{pmatrix}
 \end{align}
 とおけるから
 \begin{align}
   \overrightarrow{PQ} =
-  \begin{pmatrix} a + \cos\theta - \cos 2\theta \\ -\sin\theta - \sin 2\theta
+  \begin{pmatrix} a + \cos\theta - \cos 2\theta \\ \sin\theta - \sin 2\theta
   \end{pmatrix} \label{eq:1}
 \end{align}
 である．
@@ -68,8 +68,8 @@
 $|\overrightarrow{PQ}| \ge 0$ から，$|\overrightarrow{PQ}|^2$ が最大の時に$|\overrightarrow{PQ}|$ も最大になる．具体的に計算すると
 \begin{align}
   |\overrightarrow{PQ}|^2
-  &= \{ a + \cos\theta - \cos 2\theta \}^2 + (-\sin\theta - \sin 2\theta)^2 \\
-  &= \{ a + \cos\theta - (2\cos^2\theta - 1) \}^2 + (-\sin\theta - 2\cos\theta\sin\theta)^2 \\
+  &= \{ a + \cos\theta - \cos 2\theta \}^2 + (\sin\theta - \sin 2\theta)^2 \\
+  &= \{ a + \cos\theta - (2\cos^2\theta - 1) \}^2 + (\sin\theta - 2\cos\theta\sin\theta)^2 \\
   &= (-2\cos^2\theta + \cos\theta + a + 1)^2 + \sin^2\theta(1 + 2\cos\theta)^2 \\
   &= 4\cos^4\theta - 4\cos^3\theta - (4a + 3)\cos^2\theta + 2(a + 1)\cos\theta + (a + 1)^2 + (1 - \cos^2\theta)(4\cos^2\theta + 4\cos\theta + 1) \\
   &= -4a\cos^2\theta + 2(a - 1)\cos\theta + (a^2 + 2a + 2)
@@ -79,7 +79,7 @@ $|\overrightarrow{PQ}| \ge 0$ から，$|\overrightarrow{PQ}|^2$ が最大の時
   f(c) = -4ac^2 + 2(a - 1)c + (a^2 + 2a + 2)
 \end{align}
 最大値を求めれば良い．
-$a>0$より$f(c)$は下に凸な二次式だから，軸$c=\dfrac{a-1}{4a}$と両端点$c=\pm 1$の大きさで場合分けする．
+$a>0$より$f(c)$は上に凸な二次式だから，軸$c=\dfrac{a-1}{4a}$と両端点$c=\pm 1$の大きさで場合分けする．
 
 \begin{figure}[htb]
   \centering
@@ -196,10 +196,10 @@ $a>0$より$f(c)$は下に凸な二次式だから，軸$c=\dfrac{a-1}{4a}$と�
 
 以上をまとめて求める最大値は
 \begin{align}
-  \begin{cases}
+  \begin{dcases}
     0 < a \le \dfrac{1}{5} \text{の時} & 2 - a \\
     \dfrac{1}{5} \le a \text{の時} & \sqrt{a^2 + \dfrac{9}{4}a + \dfrac{3}{2} + \dfrac{1}{4a}}
-  \end{cases}
+  \end{dcases}
 \end{align}
 である．
 
