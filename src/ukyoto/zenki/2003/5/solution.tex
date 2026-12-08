@@ -4,11 +4,130 @@
   \subfile{problem}
 \end{oframed}
 
-\begin{flushright}
-  \footnotesize\textit{【自動文字起こし・要確認】}
-\end{flushright}
+{\bf [解答]}
 
-% (原稿において第5問の解答は空欄)
-\newpage
+$L(A)$の要素$B$は$r,s$を指定すれば定まるからこれを$B(r,s)$と表すと
+\begin{align}
+  B(r,s)
+  &= rE+sA \\
+  &= r
+  \begin{pmatrix}
+    1 & 0 \\
+    0 & 1
+  \end{pmatrix}
+  +s
+  \begin{pmatrix}
+    a & b \\
+    c & d
+  \end{pmatrix} \\
+  &=
+  \begin{pmatrix}
+    r+as & bs \\
+    cs & r+ds
+  \end{pmatrix} \label{eq:1}
+\end{align}
+だから，この行列式は
+\begin{align}
+  \det B(r,s)
+  &= (r+sa)(r+sd)-(sb)(sc) \\
+  &= (ad-bc)s^2+(a+d)rs+r^2 \label{eq:2}
+\end{align}
+である．$B(r,s) \neq O$の時に$\det B(r,s) \neq 0$となるような$a,b,c,d$の条件を求めれば良い．
+
+\cref{eq:1}より$B(r,s) = O$の時は
+\begin{align}
+  \begin{dcases}
+    r+as = 0 \\
+    bs = 0 \\
+    cs = 0 \\
+    r+ds = 0
+  \end{dcases}
+  \therefore
+  \begin{dcases}
+    r+as = 0 \\
+    r+ds = 0 \\
+    s = 0 \lor b=c=0
+  \end{dcases} \label{eq:3}
+\end{align}
+である．\cref{eq:3}を満たさない全ての$(r,s)$について\cref{eq:2}が非零であれば良い．\cref{eq:3}で$s=0$の時は\cref{eq:2}より$\det B(r,0)=r^2$だからこれが非零であるためには$r\neq 0$であれば良いから$a,b,c,d$にはよらない．
+
+そこで\cref{eq:3}で$s \neq 0$の場合をかんがえる．$x = \dfrac{r}{s}$とおくと
+\begin{align}
+  \det B(r,s) = s^2 \left[x^2 + (a+d)x + (ad-bc)\right] \equiv s^2f(x) \label{eq:4}
+\end{align}
+である．ただし
+\begin{align}
+  f(x) = x^2 + (a+d)x + (ad-bc) \label{eq:5}
+\end{align}
+とした．\cref{eq:3}は
+\begin{align}
+  \begin{dcases}
+    x = -a = -d \\
+    s = 0 \lor b=c=0
+  \end{dcases} \label{eq:6}
+\end{align}
+である．\cref{eq:6}を満たさないもとで\cref{eq:5}が非零であれば良い．こうなる条件は
+\begin{itemize}
+  \item $f(x)=0$が実数解を持たない．
+  \item $f(x)=0$が実数解をもち，これらが$x=-a=-d$である．
+\end{itemize}
+のいずれかである．それぞれの場合を検討する．
+
+\subparagraph{$f(x)=0$が実数解を持たない時}
+
+$f(x)=0$の判別式を$D$とするとこれが負であれば良いから
+\begin{align}
+  D = (a+d)^2 - 4(ad-bc) = (a-d)^2+4bc < 0 \label{eq:7}
+\end{align}
+が条件である．
+
+\subparagraph{$f(x)=0$が実数解をもち，これらが$x=-a=-d$である時}
+
+まず$f(x)=0$の実数解が一つだから判別式$D$が$0$つまり
+\begin{align}
+  (a-d)^2+4bc = 0
+\end{align}
+であることが必要である．$a=d$だからこれは
+\begin{align}
+  bc = 0 \quad\therefore b=0 \lor c=0
+\end{align}
+となる．このもとで\cref{eq:5}は$x=-a=-d$が解となるから十分である．
+以上より$a=d$かつ$b=0$または$c=0$ならば良い．
+\casesend
+
+以上の場合分けから，求める条件は
+\begin{align}
+  b=c=0,\ a=d
+  \quad\text{または}\quad
+  (a-d)^2+4bc<0
+\end{align}
+である．
+
+{\bf [別解]}
+
+場合分けで出てきた場合は要するに$A$が単位行列の実数倍の時である．そこでこれを先に対処してしまう解法もある．
+
+\subparagraph{$A$が単位行列の実数倍の時}
+
+この時は$b=c=0$かつ$a=d$となり，$L(A)$は実数倍の単位行列全体である．
+よって零でない要素はすべて逆行列が存在して条件(＊)は成り立つ．
+
+\subparagraph{それ以外の時}
+
+この時は\cref{eq:5}が非零であればよく，解答と同様に条件を考えれば$f(x)=0$が解を持たなければよく，
+\begin{align}
+  D=(a+d)^2-4(ad-bc)
+  =(a-d)^2+4bc<0
+\end{align}
+である．
+\casesend
+
+以上から求める条件は
+\begin{align}
+  b=c=0,\ a=d
+  \quad\text{または}\quad
+  (a-d)^2+4bc<0
+\end{align}
+である．\qed
 
 \end{document}
