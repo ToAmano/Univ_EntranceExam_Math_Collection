@@ -563,6 +563,8 @@ def test_estimate_math_visual_length_and_long_align_lines():
     # 3. Accents and vector notation
     assert lint.estimate_math_visual_length(r'\overrightarrow{AB}') == 2
     assert lint.estimate_math_visual_length(r'\vec{a}') == 1
+    assert lint.estimate_math_visual_length(r'& = \log\dfrac{\left(x+1\right)^2}{2}') == 13
+    assert lint.estimate_math_visual_length(r'\log\sqrt{2}') == 5
 
     # 4. Long code with \dfrac that has small visual width should not trigger warning
     # (116 raw characters, but ~48 visual width)

@@ -53,6 +53,9 @@ FRAC_CMD_RE = re.compile(r'\\(d?frac)(?![a-zA-Z])')
 # estimate_math_visual_length で推定表示幅に換算した上で判定する。
 ALIGN_LINE_LENGTH_LIMIT = 80
 ALIGN_LINE_MIN_EQUALS = 2
+# align/split 内の連続する連鎖行を1行にまとめたときの推定表示幅の上限。
+# この幅以下なら紙面幅・2段組幅にも十分収まり、不要な \\\\ 改行の候補になる。
+ALIGN_SHORT_PAIR_LIMIT = 25
 
 
 def line_of(text, pos):
@@ -816,7 +819,8 @@ def estimate_math_visual_length(line):
         w_num = estimate_math_visual_length(num)
         w_den = estimate_math_visual_length(den)
         w_frac = max(w_num, w_den) + 1
-        res.append('x' * w_frac)
+        # 英字 'x' を使うと直前の \log や \tan と結合して \logxxx -> x に誤置換されるため '#' を使う
+        res.append('#' * w_frac)
         i = p4
     s = ''.join(res)
 
@@ -840,12 +844,12 @@ def estimate_math_visual_length(line):
         i = p2
     s = ''.join(res)
 
-    s = MATH_VISUAL_SQRT_RE.sub(r'x\1', s)
+    s = MATH_VISUAL_SQRT_RE.sub(r'#\1', s)
     s = MATH_VISUAL_QQUAD_RE.sub('    ', s)
     s = MATH_VISUAL_QUAD_RE.sub('  ', s)
     s = MATH_VISUAL_THIN_RE.sub(' ', s)
     s = MATH_VISUAL_FN_RE.sub(r'\1', s)
-    s = MATH_VISUAL_CMD_RE.sub('x', s)
+    s = MATH_VISUAL_CMD_RE.sub('#', s)
 
     s = s.replace('{', '').replace('}', '')
     s = re.sub(r'\s+', ' ', s).strip()
@@ -2064,6 +2068,55 @@ def check_align_missing_ampersand(text):
     return warnings
 
 
+_SHORT_ALIGN_CHAIN_RE = re.compile(
+    r'^(?:&\s*)?(?:=|<(?!<)|>(?!>)|\\(?:le|ge|leqq|geqq|neq|equiv|approx|sim|simeq)(?![a-zA-Z]))'
+)
+_SHORT_ALIGN_SKIP_ENV_RE = re.compile(
+    r'\\begin\{(?:d?cases\*?|array|[pbvBV]?matrix|smallmatrix|aligned|split)\}'
+)
+_SHORT_ALIGN_FIRST_ROW_SKIP_RE = re.compile(r'\\(?:quad|qquad)\b')
+_SHORT_ALIGN_SECOND_ROW_SKIP_RE = re.compile(
+    r'\\(?:therefore|because|implies|iff|Longleftrightarrow|Longrightarrow)\b'
+)
+
+
+def _collect_short_align_break_warnings(text, body_start, body, warnings):
+    rows = _split_align_rows_with_amps(body)
+    for idx in range(len(rows) - 1):
+        off1, row1, amps1 = rows[idx]
+        _, row2, amps2 = rows[idx + 1]
+        if amps1 > 1 or amps2 > 1 or r'\label{' in row1:
+            continue
+        if _SHORT_ALIGN_SKIP_ENV_RE.search(row1) or _SHORT_ALIGN_SKIP_ENV_RE.search(row2):
+            continue
+        if _PAREN_MATRIX_MACRO_RE.search(row1) or _PAREN_MATRIX_MACRO_RE.search(row2):
+            continue
+        if _SHORT_ALIGN_FIRST_ROW_SKIP_RE.search(row1) or _SHORT_ALIGN_SECOND_ROW_SKIP_RE.search(row2):
+            continue
+        if not _SHORT_ALIGN_CHAIN_RE.match(row2):
+            continue
+        vis1 = estimate_math_visual_length(row1)
+        vis2 = estimate_math_visual_length(row2)
+        combined = vis1 + 1 + vis2
+        if vis1 > 0 and vis2 > 0 and combined <= ALIGN_SHORT_PAIR_LIMIT:
+            warnings.append((
+                line_of(text, body_start + off1),
+                f"align 内の連続行が短く（結合時の推定表示幅約{combined}文字），改行 \\\\ が不要な可能性がある",
+            ))
+
+
+def check_short_align_breaks(text):
+    """align/split 内で結合しても十分短い連鎖変形の不要な改行 \\\\ を警告する（§N5.5）。"""
+    warnings = []
+    for body_start, body in _iter_align_blocks(text):
+        _collect_short_align_break_warnings(text, body_start, body, warnings)
+    masked = _mask_non_math_regions(text)
+    for m in re.finditer(r'\\begin\{split\}(.*?)\\end\{split\}', masked, re.S):
+        _collect_short_align_break_warnings(text, m.start(1), m.group(1), warnings)
+    warnings.sort(key=lambda item: item[0])
+    return warnings
+
+
 def check_binom(text):
     """組合せは {}_nC_k で書き、\\binom 系は使わない（§N2.1）。"""
     return [(line_of(text, m.start()), f"{m.group()} は使わず，組合せは {{}}_nC_k の形で書く")
@@ -2270,6 +2323,7 @@ def lint_file(path, profile=None):
     errors += tag(check_tdplot_placement(text), 'F7.1')
     warnings = tag(check_overline_warning(text), 'N9.1')
     warnings += tag(check_long_align_lines(text), 'N5.4')
+    warnings += tag(check_short_align_breaks(text), 'N5.5')
     warnings += tag(check_align_missing_ampersand(text), 'N5.1')
     warnings += tag(check_cases_env(text), 'N1.1')
     warnings += tag(check_cases_missing_break(text), 'N1.1')

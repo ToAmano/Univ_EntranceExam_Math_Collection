@@ -269,3 +269,84 @@ def test_align_ampersand_checks():
     )
     assert lint.check_align_ampersand(allowed) == []
     assert lint.check_align_missing_ampersand(allowed) == []
+
+
+def test_short_align_breaks_detects_short_chained_breaks_and_skips_safe_cases(tmp_path):
+    flagged_src = (
+        '\\begin{align}\n'
+        '  f(x) &= 1 + 2 \\\\\n'
+        '  &= 3\n'
+        '\\end{align}\n'
+        '\\begin{align}\n'
+        '  \\begin{split}\n'
+        '    g(x) &= a + b \\\\\n'
+        '    &\\le c\n'
+        '  \\end{split}\n'
+        '\\end{align}\n'
+        '\\begin{align}\n'
+        '  x &= 1 + 2 \\\\\n'
+        '  &= 3 \\label{eq:1}\n'
+        '\\end{align}\n'
+    )
+    warns = lint.check_short_align_breaks(flagged_src)
+    assert [line for line, _ in warns] == [2, 7, 12]
+    assert all('不要な可能性がある' in msg for _, msg in warns)
+
+    # Check tagged [§N5.5] via lint_file and ensure exit code stays 0 (warning only)
+    doc = tmp_path / 'sample.tex'
+    doc.write_text(
+        '\\documentclass{article}\n\\begin{document}\n{\\bf [解答]}\n'
+        + flagged_src
+        + 'おわり．\\qed\n\\end{document}\n',
+        encoding='utf-8',
+    )
+    errs, file_warns, _ = lint.lint_file(doc)
+    assert errs == []
+    assert any('[§N5.5]' in msg for _, msg in file_warns)
+    res = run(str(doc))
+    assert res.returncode == 0
+    assert '[§N5.5]' in res.stdout
+
+    allowed_src = (
+        # Independent parallel equations
+        '\\begin{align}\n'
+        '  x &= 1 \\\\\n'
+        '  y &= 2\n'
+        '\\end{align}\n'
+        # First row has its own label
+        '\\begin{align}\n'
+        '  a &= 1 + 2 \\label{eq:1} \\\\\n'
+        '  &= 3\n'
+        '\\end{align}\n'
+        # Logical connector on second row
+        '\\begin{align}\n'
+        '  a &= 1 + 2 \\\\\n'
+        '  \\therefore &= 3\n'
+        '\\end{align}\n'
+        # Trailing condition via \quad on first row
+        '\\begin{align}\n'
+        '  a &= 1 + 2 \\quad (x>0) \\\\\n'
+        '  &= 3\n'
+        '\\end{align}\n'
+        # Multi-column annotation
+        '\\begin{align}\n'
+        '  a &= 1 + 2 & (x>0) \\\\\n'
+        '  &= 3 &\n'
+        '\\end{align}\n'
+        # Matrix macro or cases
+        '\\begin{align}\n'
+        '  \\vec{v} &= \\mqty(1 \\\\ 2) \\\\\n'
+        '  &= \\vec{w}\n'
+        '\\end{align}\n'
+        # Long enough pair (> 25 visual width)
+        '\\begin{align}\n'
+        '  f(x) &= x^3 + 3x^2 + 3x + 1 \\\\\n'
+        '  &= (x + 1)^3\n'
+        '\\end{align}\n'
+        # Source wrap without \\\\ (renders as single line)
+        '\\begin{align}\n'
+        '  f(x)\n'
+        '  &= 1\n'
+        '\\end{align}\n'
+    )
+    assert lint.check_short_align_breaks(allowed_src) == []
