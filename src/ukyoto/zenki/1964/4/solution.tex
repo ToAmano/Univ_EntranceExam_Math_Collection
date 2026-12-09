@@ -55,10 +55,10 @@ $P(a, b)$ とし，$y=x^2$に引いた接線の2接点を $Q(\alpha, \alpha^2), 
 
 $(x^2)'=2x$より $Q, R$ における接線は，
 \begin{align}
-  \begin{cases}
+  \begin{dcases}
     y = 2\alpha x - \alpha^2 \\
     y = 2\beta x - \beta^2
-  \end{cases} \label{eq:1}
+  \end{dcases} \label{eq:1}
 \end{align}
 だから，これらの交点が $P$ であり，連立して
 \begin{align}
@@ -116,53 +116,51 @@ $(x^2)'=2x$より $Q, R$ における接線は，
 \begin{align}
   3\left(b + \dfrac{1}{4}\right)^2 = a^2 - b
   \iff
-  a^2 - 3\left(b + \dfrac{5}{12}\right)^2 = \dfrac{1}{9} \label{eq:8}
+  a^2 - 3\left(b + \dfrac{5}{12}\right)^2 = -\dfrac{1}{3} \label{eq:8}
 \end{align}
 である．この時\cref{eq:7}の条件$a^2-b \geqq 0$も満たされるので，求める軌跡は
 \begin{align}
-  x^2 - 3\left(y + \dfrac{5}{12}\right)^2 = \dfrac{1}{9}
+  x^2 - 3\left(y + \dfrac{5}{12}\right)^2 = -\dfrac{1}{3}
 \end{align}
-である．
+なる双曲線である．
 
 \begin{figure}[htb]
   \centering
-  \begin{tikzpicture}[x=2.0cm, y=1.5cm, >=stealth,
+  \begin{tikzpicture}[x=1.8cm, y=2.2cm, >=stealth,
     every node/.style={font=\small}]
     % 座標軸
     \draw[->, thick, gray!80!black] (-2.2, 0) -- (2.2, 0) node[right] {$x$};
-    \draw[->, thick, gray!80!black] (0, -1.8) -- (0, 2.2) node[above] {$y$};
+    \draw[->, thick, gray!80!black] (0, -1.6) -- (0, 1.8) node[above] {$y$};
     \node[below left=2pt] at (0, 0) {$O$};
 
     % 放物線 y = x^2 (接線が2本引ける境界 y < x^2)
-    \draw[line width=1.0pt, gray!60, dashed, domain=-1.4:1.4, samples=60, smooth]
+    \draw[line width=1.0pt, gray!70!black, dashed, domain=-1.3:1.3, samples=60, smooth]
     plot (\x, {\x*\x}) node[above] {$y = x^2$};
 
     % 漸近線 y = \pm (1/\sqrt{3})x - 5/12
-    \draw[dash pattern=on 2pt off 2pt, gray!60] (-2.0, {-2.0/sqrt(3) - 5/12}) -- (2.0, {2.0/sqrt(3) - 5/12});
-    \draw[dash pattern=on 2pt off 2pt, gray!60] (-2.0, {2.0/sqrt(3) - 5/12}) -- (2.0, {-2.0/sqrt(3) - 5/12});
+    \draw[dash pattern=on 2pt off 2pt, gray!70!black] (-2.0, {-2.0/sqrt(3) - 5/12}) -- (2.0, {2.0/sqrt(3) - 5/12});
+    \draw[dash pattern=on 2pt off 2pt, gray!70!black] (-2.0, {2.0/sqrt(3) - 5/12}) -- (2.0, {-2.0/sqrt(3) - 5/12});
 
-    % 双曲線 (右分枝)
-    \draw[line width=1.4pt, blue!85!black, domain=1/3:1.9, samples=60, smooth]
-    plot (\x, {-5/12 + sqrt((\x*\x - 1/9)/3)});
-    \draw[line width=1.4pt, blue!85!black, domain=1/3:1.9, samples=60, smooth]
-    plot (\x, {-5/12 - sqrt((\x*\x - 1/9)/3)});
+    % 双曲線 (上分枝)
+    \draw[line width=1.4pt, blue!85!black, domain=-1.9:1.9, samples=80, smooth]
+    plot (\x, {-5/12 + sqrt((\x*\x + 1/3)/3)});
 
-    % 双曲線 (左分枝)
-    \draw[line width=1.4pt, blue!85!black, domain=-1.9:-1/3, samples=60, smooth]
-    plot (\x, {-5/12 + sqrt((\x*\x - 1/9)/3)});
-    \draw[line width=1.4pt, blue!85!black, domain=-1.9:-1/3, samples=60, smooth]
-    plot (\x, {-5/12 - sqrt((\x*\x - 1/9)/3)});
+    % 双曲線 (下分枝)
+    \draw[line width=1.4pt, blue!85!black, domain=-1.9:1.9, samples=80, smooth]
+    plot (\x, {-5/12 - sqrt((\x*\x + 1/3)/3)});
 
     % 頂点と中心
-    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (1/3, -5/12) {};
-    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (-1/3, -5/12) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (0, -1/12) {};
+    \node[above right=2pt, font=\footnotesize, fill=white, inner sep=1pt] at (0.05, -1/12) {$\left(0, -\frac{1}{12}\right)$};
+
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (0, -3/4) {};
+    \node[below right=2pt, font=\footnotesize, fill=white, inner sep=1pt] at (0.05, -3/4) {$\left(0, -\frac{3}{4}\right)$};
+
     \node[circle, fill=gray!70!black, inner sep=1.0pt] at (0, -5/12) {};
-    \node[left=2pt, font=\footnotesize, gray!80!black] at (0, -5/12) {$-\frac{5}{12}$};
-    \node[below right=2pt, font=\footnotesize] at (1/3, -5/12) {$\left(\frac{1}{3}, -\frac{5}{12}\right)$};
-    \node[below left=2pt, font=\footnotesize] at (-1/3, -5/12) {$\left(-\frac{1}{3}, -\frac{5}{12}\right)$};
+    \node[left=3pt, font=\footnotesize, gray!80!black] at (0, -5/12) {$-\frac{5}{12}$};
 
     % ラベル
-    \node[blue!85!black, font=\footnotesize] at (1.4, 0.9) {$x^2 - 3\left(y + \frac{5}{12}\right)^2 = \frac{1}{9}$};
+    \node[blue!85!black, font=\footnotesize, fill=white, inner sep=1.5pt] at (1.2, 0.45) {$3\left(y + \frac{5}{12}\right)^2 - x^2 = \frac{1}{3}$};
   \end{tikzpicture}
   \caption{点 $P$ の軌跡（双曲線）と放物線 $y=x^2$}
   \label{fig:1964_4_locus}
