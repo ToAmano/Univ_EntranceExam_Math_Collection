@@ -1,0 +1,305 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+    % --- 上段: 1 回の試行と追加される文字ブロック ---
+    \node[draw=gray!70!black, fill=white, rounded corners=2pt, inner sep=5pt, font=\footnotesize] (roll) at (0.0, 2.2) {さいころ $1$ 回};
+
+    % A A ブロック (1, 2, 3)
+    \draw[line width=1.2pt, blue!85!black, fill=blue!8] (4.3, 2.52) rectangle (5.8, 3.07);
+    \draw[densely dotted, thick, blue!70!black] (5.05, 2.52) -- (5.05, 3.07);
+    \node[blue!85!black] at (4.675, 2.795) {$A$};
+    \node[blue!85!black] at (5.425, 2.795) {$A$};
+    \node[right=4pt, font=\footnotesize, blue!85!black] at (5.8, 2.795) {（$2$ 文字分）};
+    \draw[->, thick, blue!85!black] (roll.east) -- (4.25, 2.795)
+    node[midway, above=5pt, font=\footnotesize] {$1,2,3$（確率 $\frac{1}{2}$）};
+
+    % B, C, D ブロック (4, 5, 6)
+    \draw[line width=1.2pt, teal!85!black, fill=teal!8] (4.3, 1.28) rectangle (4.95, 1.83);
+    \node[teal!85!black] at (4.625, 1.555) {$B$};
+    \draw[line width=1.2pt, teal!85!black, fill=teal!8] (5.10, 1.28) rectangle (5.75, 1.83);
+    \node[teal!85!black] at (5.425, 1.555) {$C$};
+    \draw[line width=1.2pt, teal!85!black, fill=teal!8] (5.90, 1.28) rectangle (6.55, 1.83);
+    \node[teal!85!black] at (6.225, 1.555) {$D$};
+    \node[right=4pt, font=\footnotesize, teal!85!black] at (6.55, 1.555) {（$1$ 文字分）};
+    \draw[->, thick, teal!85!black] (roll.east) -- (4.25, 1.555)
+    node[midway, below=5pt, font=\footnotesize] {$4,5,6$（確率各 $\frac{1}{6}$）};
+
+    % --- 下段: 問題の例 (出目 2, 5, 6, 3, 4) ---
+    \node[font=\footnotesize, gray!80!black] at (3.2, 0.82) {例：出目 $2, 5, 6, 3, 4$ で得られる文字列};
+
+    % 1, 2: AA
+    \draw[line width=1.2pt, blue!85!black, fill=blue!8] (0.0, 0.0) rectangle (1.70, 0.56);
+    \draw[densely dotted, thick, blue!70!black] (0.85, 0.0) -- (0.85, 0.56);
+    \node[blue!85!black] at (0.425, 0.28) {$A$};
+    \node[blue!85!black] at (1.275, 0.28) {$A$};
+
+    % 3: C
+    \draw[line width=1.2pt, teal!85!black, fill=teal!8] (1.70, 0.0) rectangle (2.55, 0.56);
+    \node[teal!85!black] at (2.125, 0.28) {$C$};
+
+    % 4: D
+    \draw[line width=1.2pt, teal!85!black, fill=teal!8] (2.55, 0.0) rectangle (3.40, 0.56);
+    \node[teal!85!black] at (2.975, 0.28) {$D$};
+
+    % 5, 6: AA
+    \draw[line width=1.2pt, blue!85!black, fill=blue!8] (3.40, 0.0) rectangle (5.10, 0.56);
+    \draw[densely dotted, thick, blue!70!black] (4.25, 0.0) -- (4.25, 0.56);
+    \node[blue!85!black] at (3.825, 0.28) {$A$};
+    \node[blue!85!black] at (4.675, 0.28) {$A$};
+
+    % 7: B
+    \draw[line width=1.2pt, teal!85!black, fill=teal!8] (5.10, 0.0) rectangle (5.95, 0.56);
+    \node[teal!85!black] at (5.525, 0.28) {$B$};
+
+    \node[gray!80!black] at (6.35, 0.28) {$\cdots$};
+
+    % 左からの文字番号
+    \foreach \k in {1,...,7} {
+      \node[below=2pt, font=\scriptsize, gray!80!black] at ({\k*0.85 - 0.425}, 0.0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{さいころの出目と文字列の構成（$AA$ は $2$ 文字分，$B,C,D$ は $1$ 文字分を占める）}
+  \label{fig:string_generation_overview}
+\end{figure}
+
+それぞれの文字を書く確率は
+\begin{itemize}
+  \item $AA$: 確率$\dfrac{1}{2}$
+  \item $B$: 確率$\dfrac{1}{6}$
+  \item $C$: 確率$\dfrac{1}{6}$
+  \item $D$: 確率$\dfrac{1}{6}$
+\end{itemize}
+である．
+
+\paragraph{(1)}
+
+$m$文字目に$A$が書かれる確率を$a_m$，それ以外の文字が書かれる確率を$b_m$とすると，これら二つで全ての事象が尽くされることから
+\begin{align}
+  a_m + b_m = 1 \label{eq:1}
+\end{align}
+である．$a_m$のうち，$m-1,m$に$A$が一度におかれる確率$a^{1}_m$，$m,m+1$に$A$が一度におかれる確率$a^{2}_m$とすると
+\begin{align}
+  \begin{dcases}
+    a_m = a^{1}_m + a^{2}_m \\
+    a^{1}_{m+1} = a^{2}_{m}
+  \end{dcases} \label{eq:2}
+\end{align}
+である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={font=\small},
+      state/.style={circle, line width=1.2pt, minimum size=1.15cm, inner sep=1pt},
+    edge label/.style={font=\footnotesize}]
+    \node[state, draw=teal!85!black, fill=teal!10] (B) at (0, 0) {$b$};
+    \node[state, draw=blue!85!black, fill=blue!10] (A2) at (3.6, 1.4) {$a^2$};
+    \node[state, draw=blue!85!black, fill=blue!10] (A1) at (3.6, -1.4) {$a^1$};
+
+    % 各状態の補助説明
+    \node[below=4pt, font=\scriptsize, teal!85!black, align=center] at (B.south) {$A$ 以外\\[-1pt]（$b_m$）};
+    \node[above=4pt, font=\scriptsize, blue!85!black, align=center] at (A2.north) {$m, m+1$ に $AA$\\[-1pt]（$a^2_m$）};
+    \node[below=4pt, font=\scriptsize, blue!85!black, align=center] at (A1.south) {$m-1, m$ に $AA$\\[-1pt]（$a^1_m$）};
+
+    % 遷移矢印と確率
+    \draw[->, thick, teal!85!black] (B) to[out=150, in=210, looseness=5]
+    node[edge label, left=2pt] {$\frac{1}{2}$} (B);
+    \draw[->, thick, teal!85!black] (B) to[bend left=14]
+    node[edge label, above left=1pt] {$\frac{1}{2}$} (A2);
+
+    \draw[->, thick, blue!85!black] (A2) to[bend left=22]
+    node[edge label, right=2pt] {$1$} (A1);
+    \draw[->, thick, blue!85!black] (A1) to[bend left=22]
+    node[edge label, left=2pt] {$\frac{1}{2}$} (A2);
+    \draw[->, thick, blue!85!black] (A1) to[bend left=14]
+    node[edge label, below left=1pt] {$\frac{1}{2}$} (B);
+  \end{tikzpicture}
+  \caption{$m$ 文字目から $m+1$ 文字目への状態遷移図}
+  \label{fig:state_transition}
+\end{figure}
+
+$m+1$文字目が$A$以外になる確率$b_{m+1}$を考えよう．これは$m-1,m$文字目が$A$で，$m+1$文字目に$A$以外がおかれるパターンと，$m$文字目が$A$以外で，$m+1$文字目も$A$以外なパターンで尽くされるから
+\begin{align}
+  b_{m+1} = \dfrac{1}{2}a^{1}_m+\dfrac{1}{2}b_{m} \label{eq:3}
+\end{align}
+である．
+
+同様に$m, m+1$文字目が同時に$A$になる確率$a^{1}_{m+1}=a^{2}_{m}$を考えよう．この時は$m-1$文字目までで文字の配置が終わってないと行けないから，
+\begin{align}
+  a^{1}_{m+1} = \dfrac{1}{2}\left(a^{1}_{m-1} + b_{m-1}\right) \label{eq:4}
+\end{align}
+である．
+
+\cref{eq:3}より
+\begin{align}
+  a^{1}_m = 2b_{m+1} - b_{m} \label{eq:5}
+\end{align}
+だから\cref{eq:4}に代入して
+\begin{align}
+  & 2b_{m+2} - b_{m+1} = \dfrac{1}{2}\left(2b_{m} - b_{m-1}+b_{m-1}\right) \\
+  \therefore
+  & 2b_{m+2} - b_{m+1} = b_{m}
+\end{align}
+である．ふた通りに変形して
+\begin{align}
+  \begin{dcases}
+    b_{m+2}-b_{m+1} = \dfrac{-1}{2}\left(b_{m+1}-b_{m}\right) \\
+    b_{m+2}+\dfrac{1}{2}b_{m+1} = b_{m+1}+\dfrac{1}{2}b_{m}
+  \end{dcases} \label{eq:6}
+\end{align}
+を得る．初期条件は
+\begin{align}
+  b_1 = \dfrac{1}{2}, \quad
+  b_2 = \dfrac{1}{4}
+\end{align}
+であるから\cref{eq:6}の第2式より
+\begin{align}
+  & b_{m+1}+\dfrac{1}{2}b_{m} = b_{2}+\dfrac{1}{2}b_{1} = \dfrac{1}{2} \\
+  & b_{m+1} = -\dfrac{1}{2}b_{m} + \dfrac{1}{2} \\
+  \therefore
+  & b_{m+1}-\dfrac{1}{3} = -\dfrac{1}{2}\left(b_{m}-\dfrac{1}{3}\right)
+\end{align}
+だから，繰り返し用いて
+\begin{align}
+  b_{m}
+  = \left(-\dfrac{1}{2}\right)^{m-1}\left(b_1-\dfrac{1}{3}\right) + \dfrac{1}{3}
+  = \dfrac{1}{6}\left(-\dfrac{1}{2}\right)^{m-1}+\dfrac{1}{3} \label{eq:7}
+\end{align}
+を得る．従って，求める確率$a_{m}$は\cref{eq:1}より
+\begin{align}
+  a_m = 1 - b_m = \dfrac{2}{3} + \dfrac{1}{3}\left(-\dfrac{1}{2}\right)^{m} \label{eq:8}
+\end{align}
+である．
+
+\paragraph{(2)}
+
+左から$n-1$番目の文字がAでかつ$n$番目の文字が$B$となる確率$c_n$とする．
+$n=2$の時はこのようになる確率は$0$だから，以下$n \ge 3$で考える．
+$n-2,n-1$番目がAである確率$a^{1}_{n-1}$とその後に$B$がくる確率$\dfrac{1}{6}$の積で，
+\begin{align}
+  c_n = \dfrac{1}{6}a^{1}_{n-1}
+\end{align}
+と表される．\cref{eq:5}を代入して
+\begin{align}
+  c_n
+  &= \dfrac{1}{6}\left(2b_{n} - b_{n-1}\right)
+\end{align}
+だから，\cref{eq:7}を代入して
+\begin{align}
+  c_n
+  &= \dfrac{1}{6}\left(\dfrac{1}{3}\left(-\dfrac{1}{2}\right)^{n-1}+\dfrac{2}{3}- \dfrac{1}{6}\left(-\dfrac{1}{2}\right)^{n-2}-\dfrac{1}{3}\right) \\
+  &= \dfrac{1}{6}\left(\dfrac{2}{3}\left(-\dfrac{1}{2}\right)^{n-1}+\dfrac{1}{3}\right) \\
+  &= \dfrac{1}{18}\left(1+2\left(-\dfrac{1}{2}\right)^{n-1}\right) \\
+  &= \dfrac{1}{18}\left(1-\left(-\dfrac{1}{2}\right)^{n-2}\right)
+\end{align}
+を得る．以上をまとめて
+\begin{align}
+  c_n =
+  \begin{dcases}
+    0 & (n=2) \\
+    \dfrac{1}{18}\left(1-\left(-\dfrac{1}{2}\right)^{n-2}\right) & (n \ge 3)
+  \end{dcases}
+\end{align}
+を得る．
+
+{\bf [別解]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+    % 上下 2 段で「n 文字目直後の区切り (r_n)」が生じる 2 通りを示す
+    \draw[densely dotted, thick, gray!70!black] (4.2, -0.45) -- (4.2, 2.60);
+
+    % --- 上段: n-1 文字目直後で区切り + A 以外 (1 文字) ---
+    \node[left=4pt, font=\footnotesize, teal!85!black] at (-0.1, 2.15) {(i)};
+    \node[gray!80!black] at (0.25, 2.15) {$\cdots$};
+    \draw[line width=1.0pt, gray!70!black, fill=white] (0.6, 1.85) rectangle (3.0, 2.45);
+    \draw[gray!70!black] (1.8, 1.85) -- (1.8, 2.45);
+    \node[font=\footnotesize, gray!80!black] at (1.2, 2.15) {$n-2$};
+    \node[font=\footnotesize, gray!80!black] at (2.4, 2.15) {$n-1$};
+
+    \draw[line width=1.2pt, teal!85!black, fill=teal!8] (3.0, 1.85) rectangle (4.2, 2.45);
+    \node[teal!85!black, font=\footnotesize] at (3.6, 2.15) {$B,C,D$};
+
+    % 区切り線 (n-1 直後, n 直後)
+    \draw[line width=1.8pt, red!85!black] (3.0, 1.72) -- (3.0, 2.58);
+    \node[above=2pt, font=\footnotesize, red!85!black] at (3.0, 2.58) {$r_{n-1}$};
+    \draw[line width=1.8pt, red!85!black] (4.2, 1.72) -- (4.2, 2.58);
+    \node[above=2pt, font=\footnotesize, red!85!black] at (4.2, 2.58) {$r_n$};
+
+    \node[right=6pt, font=\footnotesize, teal!85!black] at (4.2, 2.15) {確率 $r_{n-1} \times \frac{1}{2}$};
+
+    % --- 下段: n-2 文字目直後で区切り + AA (2 文字) ---
+    \node[left=4pt, font=\footnotesize, blue!85!black] at (-0.1, 0.35) {(ii)};
+    \node[gray!80!black] at (0.25, 0.35) {$\cdots$};
+    \draw[line width=1.0pt, gray!70!black, fill=white] (0.6, 0.05) rectangle (1.8, 0.65);
+    \node[font=\footnotesize, gray!80!black] at (1.2, 0.35) {$n-2$};
+
+    \draw[line width=1.2pt, blue!85!black, fill=blue!8] (1.8, 0.05) rectangle (4.2, 0.65);
+    \draw[densely dotted, thick, blue!70!black] (3.0, 0.05) -- (3.0, 0.65);
+    \node[blue!85!black] at (2.4, 0.35) {$A$};
+    \node[blue!85!black] at (3.6, 0.35) {$A$};
+
+    % 区切り線 (n-2 直後, n 直後)
+    \draw[line width=1.8pt, red!85!black] (1.8, -0.08) -- (1.8, 0.78);
+    \node[above=2pt, font=\footnotesize, red!85!black] at (1.8, 0.78) {$r_{n-2}$};
+    \draw[line width=1.8pt, red!85!black] (4.2, -0.08) -- (4.2, 0.78);
+
+    \node[right=6pt, font=\footnotesize, blue!85!black] at (4.2, 0.35) {確率 $r_{n-2} \times \frac{1}{2}$};
+
+    % 下端の位置番号・注釈
+    \node[below=4pt, font=\scriptsize, gray!80!black] at (1.2, -0.05) {$n-2$};
+    \node[below=4pt, font=\scriptsize, gray!80!black] at (2.4, -0.05) {$n-1$};
+    \node[below=4pt, font=\scriptsize, gray!80!black] at (3.6, -0.05) {$n$};
+    \node[below=2pt, font=\footnotesize, red!85!black] at (4.2, -0.45) {$n$ 文字目直後の区切り};
+  \end{tikzpicture}
+  \caption{$n$ 文字目の直後が区切りとなる $2$ 通りの配置（$r_n = \dfrac{r_{n-1}+r_{n-2}}{2}$）}
+  \label{fig:separator_overview}
+\end{figure}
+
+[解答]では，$a^{1}_m,a^{2}_m,b_m$という$3$つの確率変数を用いて漸化式を解いたが，これをもう少し簡潔に解くこともできる．こちらの方がよりポピュラーな解法だろう．$j$文字目の直後が文字列の区切りとなる確率を$r_j$とする．初期条件は
+\begin{align}
+  r_0=1, \quad r_1=\dfrac{1}{2}
+\end{align}
+である．$n \ge 2$の時，$n$文字目が区切りとなるのは，$n-1$文字目が区切りとなって$n$文字目に$A$以外がくるか，$n-2$文字目が区切りとなって$AA$がくるかのどちらかだから
+\begin{align}
+  r_{n}=\dfrac{r_{n-1}+r_{n-2}}{2}
+\end{align}
+となる．これをとくと
+\begin{align}
+  r_n=\dfrac{2}{3}+\dfrac{1}{3}\left(-\dfrac{1}{2}\right)^n \label{eq:9}
+\end{align}
+となる．
+
+\paragraph{(1)}
+
+(1) $n$文字目が$A$であるのは，$n-1$文字目に区切りがあって$AA$をおくか，$n-2$文字目に区切りがあって$AA$をおく場合であるから，
+\begin{align}
+  P(n\text{文字目が}A)
+  =\dfrac{r_{n-1}+r_{n-2}}{2}
+  =\dfrac{2}{3}+\dfrac{1}{3}\left(-\dfrac{1}{2}\right)^n
+\end{align}
+となる．
+
+\paragraph{(2)}
+
+$n=2$では該当する文字列はない．$n\geqq3$では$n-3$文字目に区切りがあって，次に$AA$，その次に$B$を書く場合に限る．したがって求める確率は
+\begin{align}
+  P(n-1\text{文字目が}A,\ n\text{文字目が}B)
+  =
+  \begin{dcases}
+    0 & (n=2),\\
+    \dfrac{r_{n-3}}{12}
+    =\dfrac{1}{18}+\dfrac{1}{36}\left(-\dfrac{1}{2}\right)^{n-3} & (n\geqq3)
+  \end{dcases}
+\end{align}
+である．
+
+\end{document}
