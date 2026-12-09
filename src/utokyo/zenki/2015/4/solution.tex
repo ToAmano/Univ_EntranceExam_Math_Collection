@@ -1,0 +1,91 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+与えられた数列
+\begin{align}
+  \begin{dcases}
+    p_1=1, p_2=2 \\
+    p_{n+2}=\dfrac{{p_{n+1}}^2+1}{p_n}
+  \end{dcases} \label{eq:1}
+\end{align}
+について考える．
+
+\paragraph{(1)}
+
+\cref{eq:1}より帰納的に$p_n>0$である．そこで
+\begin{align}
+  I_n=\dfrac{p_{n+1}^2+p_n^2+1}{p_{n+1}p_n}
+\end{align}
+とおく．\cref{eq:1}より$p_{n+2}p_n=p_{n+1}^2+1$だから，
+\begin{align}
+  I_n=\dfrac{p_{n+2}+p_n}{p_{n+1}} \label{eq:2}
+\end{align}
+である．よって$I_{n+1}$について考えると
+\begin{align}
+  I_{n+1}
+  &=\dfrac{p_{n+2}^2+p_{n+1}^2+1}{p_{n+2}p_{n+1}}
+  =\dfrac{p_{n+2}+p_n}{p_{n+1}}=I_n \quad (\because\text{\cref{eq:2}})
+\end{align}
+である．また\cref{eq:1}から$I_1=(4+1+1)/2=3$だから，$n$によらずに
+\begin{align}
+  I_n = 3 \label{eq:3}
+\end{align}
+である．よって題意は示された．
+
+\paragraph{(2)}
+\cref{eq:2}で$n\to n-1$として\cref{eq:3}より
+\begin{align}
+  & I_{n-1} = \dfrac{p_{n+1}+p_{n-1}}{p_{n}} = 3 \\
+  \therefore
+  & p_{n+1}+p_{n-1}=3p_n \label{eq:4}
+\end{align}
+である．
+
+\paragraph{(3)}
+
+与えられた漸化式
+\begin{align}
+  \begin{dcases}
+    q_1=1, q_2=1 \\
+    q_{n+2}=q_{n+1}+q_n
+  \end{dcases} \label{eq:5}
+\end{align}
+について考える．$p_n=q_{2n-1}$を数学的帰納法で示す．
+まず$n=1,2$では
+\begin{align}
+  \begin{dcases}
+    p_1 = q_1 = 1 \\
+    p_2 = q_3 = 2
+  \end{dcases}
+\end{align}
+より成立する．そこで自然数$k$に対して$n=k,k+1$で題意が成立すると仮定する：
+\begin{align}
+  \begin{dcases}
+    p_k=q_{2k-1} \\
+    p_{k+1}=q_{2k+1}
+  \end{dcases} \label{eq:6}
+\end{align}
+とする．\cref{eq:4,eq:5}から$p_{k+2},q_{2k+3}$について考えると
+\begin{align}
+  p_{k+2} = 3p_{k}-p_{k+1}
+\end{align}
+および
+\begin{align}
+  q_{2k+3}
+  = q_{2k+2}+q_{2k+1}
+  = 2q_{2k+1}+q_{2k}
+  = 3q_{2k+1}-q_{2k-1}
+\end{align}
+だから，\cref{eq:6}を代入して
+\begin{align}
+  p_{k+2} = 3q_{2k-1}-q_{2k+1} = q_{2k+3}
+\end{align}
+であり，$n=k+2$でも題意は成立する．
+以上より任意の自然数に対して$p_n=q_{2n-1}$であり，題意は示された．\qed
+
+\end{document}
