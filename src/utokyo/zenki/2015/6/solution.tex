@@ -1,0 +1,121 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\subparagraph{(1)}
+
+% TODO: g(x)のグラフ
+
+与えられた関数
+\begin{align}
+  g(x)=
+  \begin{dcases}
+    \dfrac{\cos(\pi x)+1}{2} & (|x|\leqq1\text{のとき}) \\
+    0 & (|x|>1\text{のとき})
+  \end{dcases} \label{eq:1}
+\end{align}
+について考える．題意のように連続関数$f(x)$が
+\begin{align}
+  p \le f(x) \le q \quad \left(-\dfrac{1}{n} \le x \le \dfrac{1}{n} \right) \label{eq:2}
+\end{align}
+を満たす場合を考える．\cref{eq:1}より$g(nx) \ge 0$だから両辺に$g(nx)$をかけて
+\begin{align}
+  pg(nx) \le g(nx)f(x) \le qg(nx) \quad \left(-\dfrac{1}{n} \le x \le \dfrac{1}{n} \right)
+\end{align}
+を得る．これを$\left[-\dfrac{1}{n},\dfrac{1}{n}\right]$で積分すると
+\begin{align}
+  p \int_{-1/n}^{1/n}g(nx)dx \le \int_{-1/n}^{1/n}g(nx)f(x)dx
+  \le q \int_{-1/n}^{1/n}g(nx)dx \label{eq:3}
+\end{align}
+である．左辺，右辺の積分は
+\begin{align}
+  \int_{-1/n}^{1/n}g(nx)dx
+  = \dfrac{1}{n}\int_{-1}^{1} g(x)dx
+  = \dfrac{1}{2n} \left[x+\dfrac{1}{\pi}\sin(\pi x)\right]_{-1}^{1}
+  = \dfrac{1}{n}
+\end{align}
+だから\cref{eq:3}に代入して
+\begin{align}
+  p \le n\int_{-1/n}^{1/n}g(nx)f(x)dx \le q
+\end{align}
+である．\cref{eq:1}より$g(nx)$は$|x|>1/n$の時は$0$なので積分範囲を拡張して
+\begin{align}
+  p \le n\int_{-1}^{1}g(nx)f(x)dx \le q \label{eq:4}
+\end{align}
+である．よって題意は示された．\qed
+
+\subparagraph{(2)}
+
+% TODO: h(x)のグラフ
+
+与えられた関数
+\begin{align}
+  h(x)=
+  \begin{dcases}
+    -\dfrac{\pi}{2}\sin(\pi x) & (|x|\leqq1\text{のとき}) \\
+    0 & (|x|>1\text{のとき})
+  \end{dcases} \label{eq:5}
+\end{align}
+について考える．
+$F(x)=\log(1+e^{x+1})$とおき，与えられた積分$I_n$を
+\begin{align}
+  I_n = n^2\int_{-1}^{1}h(nx)F(x)\,dx \label{eq:6}
+\end{align}
+とおく．$g'(x)=h(x)$より置換積分から
+\begin{align}
+  I_n
+  & = n^2\left[\dfrac{1}{n}g(nx)F(x)\right]_{-1}^{1}
+  - n\int_{-1}^{1}g(nx)F'(x)\,dx \\
+  & = n\left[g(n)F(1)-g(-n)F(-1)\right]
+  - n\int_{-1}^{1}g(nx)F'(x)\,dx \\
+  & = - n\int_{-1}^{1}g(nx)F'(x)\,dx \label{eq:7}
+\end{align}
+である．ただし最後の行で$|x|>1$の時$g(x)=0$であることから第1項が$0$になることを用いた．
+
+ここで$|x|\le \dfrac{1}{n}$での$F'(x)$の最大・最小値を与える$x$を$x_M,x_m$とすると，
+\begin{align}
+  F'(x_m) \le F'(x) \le F'(x_M) \quad \left(|x| \le \dfrac{1}{n}\right)
+\end{align}
+であり，(1)から
+\begin{align}
+  & F'(x_m) \le n\int_{-1}^{1}g(nx)F'(x)\,dx \le F'(x_M) \\
+  \therefore
+  & -F'(x_M) \le I_n \le -F'(x_m) \quad (\because\text{\cref{eq:7}})
+\end{align}
+を得る．$n\to\infty$の時$x_m,x_M\to 0$だから挟み撃ちの定理より
+\begin{align}
+  \lim_{n\to\infty}I_n = -F'(0)
+\end{align}
+であり，具体的に計算すると
+\begin{align}
+  F'(x) = \dfrac{e^{x+1}}{1+e^{x+1}}
+  \quad\therefore
+  F'(0) = \dfrac{e}{1+e}
+\end{align}
+だから求める極限値は
+\begin{align}
+  \lim_{n\to\infty}I_n = -\dfrac{e}{1+e}
+\end{align}
+である．
+
+% く．$h$は奇関数で，置換$u=nx$を行うと
+% \begin{align}
+%   n^2\int_{-1}^{1}h(nx)F(x)\,dx
+%   &=n\int_{-1}^{1}h(u)\{F(u/n)-F(0)\}\,du.
+% \end{align}
+% $F$は$0$の近くで微分可能なので，$n\{F(u/n)-F(0)\}\to uF'(0)$は$-1\leqq u\leqq1$で一様に成り立つ．また
+% \begin{align}
+%   F'(0)=\dfrac{e}{1+e},\qquad
+%   \int_{-1}^{1}u h(u)\,du
+%   =-\pi\int_0^1u\sin(\pi u)\,du=-1.
+% \end{align}
+% ゆえに求める極限は
+% \begin{align}
+%   \boxed{-\dfrac{e}{1+e}}.
+% \end{align}
+
+\end{document}
