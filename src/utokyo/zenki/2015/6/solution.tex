@@ -8,7 +8,36 @@
 
 \subparagraph{(1)}
 
-% TODO: g(x)のグラフ
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.2cm, y=2.5cm, >=stealth, every node/.style={font=\small}]
+    \coordinate (O) at (0, 0);
+    \coordinate (Lm) at (-1, 0);
+    \coordinate (Lp) at (1, 0);
+    \coordinate (Pk) at (0, 1);
+
+    % 座標軸
+    \draw[->, thick, gray!80!black] (-2.1, 0) -- (2.1, 0) node[right] {$x$};
+    \draw[->, thick, gray!80!black] (0, -0.25) -- (0, 1.35) node[above] {$y$};
+
+    % y = g(x)
+    \draw[line width=1.4pt, blue!85!black] (-1.9, 0) -- (Lm);
+    \draw[line width=1.4pt, blue!85!black] plot[domain=-1:1, samples=120] (\x, {(cos(180*\x)+1)/2});
+    \draw[line width=1.4pt, blue!85!black] (Lp) -- (1.9, 0);
+    \node[above right=4pt, blue!85!black, font=\footnotesize] at (0.5, 0.5) {$y=g(x)$};
+
+    % 点とラベル
+    \node[below left=2pt, font=\footnotesize] at (O) {$O$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (Lm) {};
+    \node[below=3pt, font=\footnotesize] at (Lm) {$-1$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (Lp) {};
+    \node[below=3pt, font=\footnotesize] at (Lp) {$1$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (Pk) {};
+    \node[above left=2pt, font=\footnotesize] at (Pk) {$1$};
+  \end{tikzpicture}
+  \caption{関数 $y=g(x)$ のグラフ}
+  \label{fig:graph_g}
+\end{figure}
 
 与えられた関数
 \begin{align}
@@ -50,7 +79,48 @@
 
 \subparagraph{(2)}
 
-% TODO: h(x)のグラフ
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.2cm, y=1.35cm, >=stealth, every node/.style={font=\small}]
+    \pgfmathsetmacro{\yMax}{pi/2}
+    \coordinate (O) at (0, 0);
+    \coordinate (Lm) at (-1, 0);
+    \coordinate (Lp) at (1, 0);
+    \coordinate (Emax) at (-0.5, {\yMax});
+    \coordinate (Emin) at (0.5, {-\yMax});
+
+    % 座標軸
+    \draw[->, thick, gray!80!black] (-2.1, 0) -- (2.1, 0) node[right] {$x$};
+    \draw[->, thick, gray!80!black] (0, -2.0) -- (0, 2.05) node[above] {$y$};
+
+    % 補助線（極値点から座標軸への垂線）
+    \draw[densely dotted, thick, gray!70!black] (-0.5, 0) -- (Emax) -- (0, {\yMax});
+    \draw[densely dotted, thick, gray!70!black] (0.5, 0) -- (Emin) -- (0, {-\yMax});
+
+    % y = h(x)
+    \draw[line width=1.4pt, blue!85!black] (-1.9, 0) -- (Lm);
+    \draw[line width=1.4pt, blue!85!black] plot[domain=-1:1, samples=120] (\x, {-\yMax*sin(180*\x)});
+    \draw[line width=1.4pt, blue!85!black] (Lp) -- (1.9, 0);
+    \node[above left=2pt, blue!85!black, font=\footnotesize] at (-0.75, {\yMax*0.7071}) {$y=h(x)$};
+
+    % 点とラベル
+    \node[below left=2pt, font=\footnotesize] at (O) {$O$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (Lm) {};
+    \node[below=3pt, font=\footnotesize] at (Lm) {$-1$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (Lp) {};
+    \node[above=3pt, font=\footnotesize] at (Lp) {$1$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (O) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (Emax) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (Emin) {};
+
+    \node[below=2pt, font=\footnotesize] at (-0.5, 0) {$-\frac{1}{2}$};
+    \node[above=2pt, font=\footnotesize] at (0.5, 0) {$\frac{1}{2}$};
+    \node[right=3pt, font=\footnotesize] at (0, {\yMax}) {$\frac{\pi}{2}$};
+    \node[left=3pt, font=\footnotesize] at (0, {-\yMax}) {$-\frac{\pi}{2}$};
+  \end{tikzpicture}
+  \caption{関数 $y=h(x)$ のグラフ}
+  \label{fig:graph_h}
+\end{figure}
 
 与えられた関数
 \begin{align}
@@ -65,7 +135,7 @@ $F(x)=\log(1+e^{x+1})$とおき，与えられた積分$I_n$を
 \begin{align}
   I_n = n^2\int_{-1}^{1}h(nx)F(x)\,dx \label{eq:6}
 \end{align}
-とおく．$g'(x)=h(x)$より置換積分から
+とおく．$g'(x)=h(x)$より部分積分から
 \begin{align}
   I_n
   & = n^2\left[\dfrac{1}{n}g(nx)F(x)\right]_{-1}^{1}
