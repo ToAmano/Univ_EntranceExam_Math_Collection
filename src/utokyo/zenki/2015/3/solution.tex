@@ -6,7 +6,174 @@
 
 {\bf [解答]}
 
-% TODO: 概要図，\thetaを入れる
+\begin{figure}[htb]
+  \centering
+  % 具体的な整合値として t = tan(theta/2) = 1/2 (tan theta = 4/3) を使用:
+  % theta = 2*atan(1/2) ≈ 53.1301°, H = (0.6, 0.8), O_1 = (1, 0.5), r_1 = 0.5, O_2 = (1/3, 1), r_2 = 1/3
+  \begin{tikzpicture}[scale=3.4, >=stealth, every node/.style={font=\small}]
+    \pgfmathsetmacro{\thetaDeg}{2*atan(0.5)}
+    \coordinate (O) at (0, 0);
+    \coordinate (T1) at (1, 0);
+    \coordinate (T2) at (0, 1);
+    \coordinate (H) at (0.6, 0.8);
+    \coordinate (O1) at (1, 0.5);
+    \coordinate (O2) at ({1/3}, 1);
+
+    % 座標軸
+    \draw[->, thick, gray!80!black] (-0.22, 0) -- (1.72, 0) node[right] {$x$};
+    \draw[->, thick, gray!80!black] (0, -0.22) -- (0, 1.58) node[above] {$y$};
+
+    % 直線 l: y = (tan theta) x
+    \draw[line width=1.3pt, orange!90!black] (-0.15, -0.2) -- (1.12, {4/3*1.12})
+    node[above right=1pt, font=\small] {$\ell$};
+
+    % 円 C_1, C_2
+    \draw[line width=1.4pt, blue!85!black] (O1) circle (0.5);
+    \node[blue!85!black, right=2pt] at ($(O1)+(35:0.5)$) {$C_1$};
+    \draw[line width=1.4pt, teal!85!black] (O2) circle ({1/3});
+    \node[teal!85!black, above right=1pt] at ($(O2)+(70:{1/3})$) {$C_2$};
+
+    % 補助線（半径・角の二等分線）
+    \draw[densely dotted, thick, gray!70!black] (O) -- (O1);
+    \draw[densely dotted, thick, gray!70!black] (O) -- (O2);
+    \draw[densely dotted, thick, blue!70!black] (T1) -- (O1) -- (H);
+    \draw[densely dotted, thick, teal!70!black] (T2) -- (O2) -- (H);
+
+    % 垂直記号（T1, T2, H）
+    \draw[gray!70!black, thin] ($(T1)+(0,0.06)$) -- ($(T1)+(-0.06,0.06)$) -- ($(T1)+(-0.06,0)$);
+    \draw[gray!70!black, thin] ($(T2)+(0.06,0)$) -- ($(T2)+(0.06,-0.06)$) -- ($(T2)+(0,-0.06)$);
+    \draw[gray!70!black, thin] ($(H)+(0.048,-0.036)$) -- ($(H)+(0.012,-0.084)$) -- ($(H)+(-0.036,-0.048)$);
+
+    % 角 theta の表示
+    \draw[->, thick, orange!90!black] (0.34, 0) arc[start angle=0, end angle=\thetaDeg, radius=0.34];
+    \node[orange!90!black, font=\footnotesize, fill=white, inner sep=0.8pt] at ({\thetaDeg*0.62}:0.45) {$\theta$};
+
+    % 点とラベル
+    \node[below left=2pt, font=\footnotesize] at (O) {$O$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (T1) {};
+    \node[below=3pt, font=\footnotesize] at (T1) {$1$};
+    \node[circle, fill=teal!85!black, inner sep=1.2pt] at (T2) {};
+    \node[left=3pt, font=\footnotesize] at (T2) {$h$};
+    \node[circle, fill=blue!85!black, inner sep=1.3pt] at (O1) {};
+    \node[right=2pt, blue!85!black, font=\footnotesize] at (O1) {$O_1$};
+    \node[circle, fill=teal!85!black, inner sep=1.3pt] at (O2) {};
+    \node[above=2pt, teal!85!black, font=\footnotesize] at (O2) {$O_2$};
+    \node[circle, fill=red!85!black, inner sep=1.4pt] at (H) {};
+    \node[above left=1pt, red!85!black, font=\footnotesize, fill=white, inner sep=0.8pt] at (H) {$H$};
+
+    % 半径ラベル r_1, r_2
+    \node[right=1pt, blue!85!black, font=\footnotesize] at ($(O1)!0.5!(T1)$) {$r_1$};
+    \node[below=2pt, teal!85!black, font=\footnotesize] at ($(O2)!0.5!(T2)$) {$r_2$};
+  \end{tikzpicture}
+  \caption{直線 $\ell$（$x$ 軸となす角 $\theta$）と 2 つの円 $C_1$，$C_2$ の配置}
+  \label{fig:circles_and_line}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  % 具体的な整合値として t = tan(theta/2) = 1/2 (tan theta = 4/3) を使用:
+  % theta = 2*atan(1/2) ≈ 53.1301°, theta/2 ≈ 26.5651°, pi/4 - theta/2 ≈ 18.4349°
+  \begin{tikzpicture}[scale=3.8, >=stealth, every node/.style={font=\small}]
+    \pgfmathsetmacro{\thetaDeg}{2*atan(0.5)}
+    \pgfmathsetmacro{\halfTheta}{\thetaDeg/2}
+    \pgfmathsetmacro{\compHalf}{45 - \halfTheta}
+    \pgfmathsetmacro{\angleTwo}{45 + \halfTheta}
+
+    % ========================================================
+    % 左パネル: O_1 に関する直角三角形（角 theta/2）
+    % ========================================================
+    \begin{scope}[shift={(0, 0)}]
+      \coordinate (O) at (0, 0);
+      \coordinate (T1) at (1, 0);
+      \coordinate (O1) at (1, 0.5);
+      \coordinate (H) at (0.6, 0.8);
+
+      % 座標軸・直線 l
+      \draw[->, thick, gray!80!black] (-0.15, 0) -- (1.28, 0) node[right] {$x$};
+      \draw[->, thick, gray!80!black] (0, -0.15) -- (0, 1.15) node[above] {$y$};
+      \draw[line width=1.1pt, orange!90!black] (O) -- (0.90, {4/3*0.90})
+      node[above right=1pt, font=\small] {$\ell$};
+
+      % 注目する直角三角形
+      \draw[line width=1.4pt, blue!85!black] (O) -- (T1) -- (O1) -- cycle;
+
+      % 補助線（H への垂線）
+      \draw[densely dotted, thick, blue!70!black] (O1) -- (H);
+
+      % 直角記号（T1, H）
+      \draw[gray!70!black, thin] ($(T1)+(0,0.055)$) -- ($(T1)+(-0.055,0.055)$) -- ($(T1)+(-0.055,0)$);
+      \draw[gray!70!black, thin] ($(H)+(0.044,-0.033)$) -- ($(H)+(0.011,-0.077)$) -- ($(H)+(-0.033,-0.044)$);
+
+      % 角 theta/2 の表示（二等分線）
+      \draw[thick, blue!85!black] (0.36, 0) arc[start angle=0, end angle=\halfTheta, radius=0.36];
+      \draw[densely dotted, thick, blue!70!black] (\halfTheta:0.36) arc[start angle=\halfTheta, end angle=\thetaDeg, radius=0.36];
+      \node[blue!85!black, font=\footnotesize, inner sep=0.5pt] at ({\halfTheta*0.5}:0.62) {$\frac{\theta}{2}$};
+
+      % 点とラベル
+      \node[below left=2pt, font=\footnotesize] at (O) {$O$};
+      \node[circle, fill=blue!85!black, inner sep=1.2pt] at (T1) {};
+      \node[below=3pt, font=\footnotesize] at (T1) {$1$};
+      \node[circle, fill=blue!85!black, inner sep=1.3pt] at (O1) {};
+      \node[right=2pt, blue!85!black, font=\footnotesize] at (O1) {$O_1$};
+      \node[circle, fill=red!85!black, inner sep=1.3pt] at (H) {};
+      \node[above left=1pt, red!85!black, font=\footnotesize, fill=white, inner sep=0.8pt] at (H) {$H$};
+      \node[right=2pt, blue!85!black, font=\footnotesize] at ($(O1)!0.5!(T1)$) {$r_1$};
+
+      % パネル見出し
+      \node[below=14pt, font=\footnotesize, blue!85!black] at (0.55, 0) {$O_1$ に注目（$\frac{\theta}{2}$）};
+    \end{scope}
+
+    % ========================================================
+    % 右パネル: O_2 に関する直角三角形（角 pi/4 - theta/2）
+    % ========================================================
+    \begin{scope}[shift={(2.15, 0)}]
+      \coordinate (O) at (0, 0);
+      \coordinate (T2) at (0, 1);
+      \coordinate (O2) at ({1/3}, 1);
+      \coordinate (H) at (0.6, 0.8);
+
+      % 座標軸・直線 l
+      \draw[->, thick, gray!80!black] (-0.15, 0) -- (1.02, 0) node[right] {$x$};
+      \draw[->, thick, gray!80!black] (0, -0.15) -- (0, 1.25) node[above] {$y$};
+      \draw[line width=1.1pt, orange!90!black] (O) -- (0.88, {4/3*0.88})
+      node[above right=1pt, font=\small] {$\ell$};
+
+      % 注目する直角三角形
+      \draw[line width=1.4pt, teal!85!black] (O) -- (T2) -- (O2) -- cycle;
+
+      % 補助線（H への垂線）
+      \draw[densely dotted, thick, teal!70!black] (O2) -- (H);
+
+      % 直角記号（T2, H）
+      \draw[gray!70!black, thin] ($(T2)+(0.055,0)$) -- ($(T2)+(0.055,-0.055)$) -- ($(T2)+(0,-0.055)$);
+      \draw[gray!70!black, thin] ($(H)+(-0.044,0.033)$) -- ($(H)+(-0.077,-0.011)$) -- ($(H)+(-0.033,-0.044)$);
+
+      % 角 theta（参考）と pi/4 - theta/2 の表示
+      \draw[thick, orange!90!black] (0.24, 0) arc[start angle=0, end angle=\thetaDeg, radius=0.24];
+      \node[orange!90!black, font=\scriptsize, inner sep=0.5pt] at ({\thetaDeg*0.5}:0.33) {$\theta$};
+
+      \draw[thick, teal!85!black] (\angleTwo:0.50) arc[start angle=\angleTwo, end angle=90, radius=0.50];
+      \draw[densely dotted, thick, teal!70!black] (\thetaDeg:0.46) arc[start angle=\thetaDeg, end angle=\angleTwo, radius=0.46];
+      \draw[<-, thin, teal!85!black] ({(\angleTwo+90)/2}:0.50) -- (-0.12, 0.68)
+      node[left=1pt, teal!85!black, font=\footnotesize] {$\frac{\pi}{4}-\frac{\theta}{2}$};
+
+      % 点とラベル
+      \node[below left=2pt, font=\footnotesize] at (O) {$O$};
+      \node[circle, fill=teal!85!black, inner sep=1.2pt] at (T2) {};
+      \node[left=3pt, font=\footnotesize] at (T2) {$h$};
+      \node[circle, fill=teal!85!black, inner sep=1.3pt] at (O2) {};
+      \node[right=2pt, teal!85!black, font=\footnotesize] at (O2) {$O_2$};
+      \node[circle, fill=red!85!black, inner sep=1.3pt] at (H) {};
+      \node[below right=1pt, red!85!black, font=\footnotesize] at (H) {$H$};
+      \node[above=2pt, teal!85!black, font=\footnotesize] at ($(O2)!0.5!(T2)$) {$r_2$};
+
+      % パネル見出し
+      \node[below=14pt, font=\footnotesize, teal!85!black] at (0.35, 0) {$O_2$ に注目（$\frac{\pi}{4}-\frac{\theta}{2}$）};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{$O_1$（左）と $O_2$（右）の座標・半径を求める直角三角形}
+  \label{fig:triangles_O1_O2}
+\end{figure}
 
 直線$\ell$が$x$軸となす角を$\theta \ (0<\theta<\pi/2)$とすると$\ell$の方程式は
 \begin{align}
@@ -49,7 +216,7 @@
 である．さらに$p=1+t$とおくと
 \begin{align}
   f(\theta)
-  & = 8(p-1)+\dfrac{9(2-p)}{p}
+  & = 8(p-1)+\dfrac{9(2-p)}{p} \\
   & = 8p + \dfrac{18}{p} - 17
 \end{align}
 である．$0<\theta<\dfrac{\pi}{2}$より$0<t<1$だから$1<p<2$である．
