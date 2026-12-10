@@ -134,6 +134,16 @@ jobs:
             install_from_current_mirror
           fi
 
+      - name: Restore generated TikZ SVG cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            web/public/images/tikz
+            scratch/.tikz_cache
+          key: tikz-svg-${{ runner.os }}-${{ hashFiles('src/**/*.tex', 'scratch/tex_to_md.py') }}
+          restore-keys: |
+            tikz-svg-${{ runner.os }}-
+
       - name: Run Tex to MD conversion
         timeout-minutes: 40
         run: |

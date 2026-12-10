@@ -46,8 +46,11 @@ tests/scratch/               # scratch 配下スクリプトの unit test
 
 ### 実行方法
 ```bash
-# 全件変換
+# 全件変換（変更のない TikZ 図は scratch/.tikz_cache/ のハッシュ照合で再コンパイルをスキップ）
 python3 scratch/tex_to_md.py
+
+# キャッシュを無視して全 TikZ 図を強制再生成
+python3 scratch/tex_to_md.py --force-tikz
 
 # 単一ファイルのみ変換（ピンポイント）
 python3 scratch/tex_to_md.py src/titech/zenki/2000/1/problem.tex

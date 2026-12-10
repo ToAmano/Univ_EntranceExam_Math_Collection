@@ -1,9 +1,12 @@
+import argparse
+import hashlib
 import os
 import sys
 import re
 import subprocess
 import shutil
 import tempfile
+import time
 from html import escape
 from xml.etree import ElementTree
 import pypandoc
@@ -13,6 +16,9 @@ from TexSoup import TexSoup
 
 TOPIC_TAGS_PATH = "data/topic_tags.yaml"
 SVG_DVISVGM_THRESHOLD_BYTES = 5_000_000
+TIKZ_CACHE_VERSION = "1"
+TIKZ_SVG_ROOT = os.path.join("web", "public", "images", "tikz")
+TIKZ_CACHE_ROOT = os.path.join("scratch", ".tikz_cache")
 
 UNIV_JA = {"titech": "東京工業大学", "utokyo": "東京大学", "ukyoto": "京都大学"}
 CATEGORY_JA = {"zenki": "前期", "kouki": "後期"}
@@ -873,10 +879,130 @@ def _replace_oversized_svg_with_dvisvgm(pdf_path, svg_path):
         return False
 
 
-def compile_tikz_to_svg(tikz_code, output_svg_path, macro_defs="", figure_layout=False):
+def _tikz_cache_root():
+    return os.environ.get("TEX_TO_MD_TIKZ_CACHE_DIR") or TIKZ_CACHE_ROOT
+
+
+def _tikz_cache_path(output_svg_path):
+    """Return the sidecar .sha256 path for a compiled TikZ SVG.
+
+    Outputs under web/public/images/tikz keep metadata in scratch/.tikz_cache so
+    Astro never copies .sha256 files into web/dist. Outputs elsewhere (such as
+    temporary directories in unit tests) store sidecars beside the SVG.
+    """
+    abs_svg = os.path.abspath(output_svg_path)
+    abs_svg_root = os.path.abspath(TIKZ_SVG_ROOT)
+    if abs_svg == abs_svg_root or abs_svg.startswith(abs_svg_root + os.sep):
+        rel = os.path.relpath(abs_svg, abs_svg_root)
+        return os.path.join(_tikz_cache_root(), rel + ".sha256")
+    return f"{output_svg_path}.sha256"
+
+
+def _tikz_cache_digest(full_tex):
+    payload = f"v{TIKZ_CACHE_VERSION}:dvisvgm={SVG_DVISVGM_THRESHOLD_BYTES}\0{full_tex}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _is_tikz_cache_hit(output_svg_path, cache_path, digest):
+    if not (os.path.isfile(output_svg_path) and os.path.getsize(output_svg_path) > 0):
+        return False
+    if not os.path.isfile(cache_path):
+        return False
+    try:
+        with open(cache_path, "r", encoding="utf-8") as f:
+            return f.read().strip() == digest
+    except OSError:
+        return False
+
+
+def _write_tikz_cache(cache_path, digest):
+    parent = os.path.dirname(cache_path) or "."
+    os.makedirs(parent, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix=".sha_", dir=parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(digest + "\n")
+        os.chmod(tmp_path, 0o644)
+        os.replace(tmp_path, cache_path)
+    except Exception:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        raise
+
+
+def _remove_tikz_cache(cache_path):
+    try:
+        os.remove(cache_path)
+    except OSError:
+        pass
+
+
+def _cleanup_stale_svgs(output_svg_dir, fig_prefix, inline_prefix, produced_svg_names):
+    """Remove stale generated TikZ SVGs owned by this .tex file and their cache entries."""
+    if not os.path.isdir(output_svg_dir):
+        return
+    owned_re = re.compile(rf"^(?:{re.escape(fig_prefix)}|{re.escape(inline_prefix)})\d+\.svg$")
+    for fname in os.listdir(output_svg_dir):
+        if owned_re.match(fname) and fname not in produced_svg_names:
+            svg_path = os.path.join(output_svg_dir, fname)
+            try:
+                os.remove(svg_path)
+            except OSError:
+                pass
+            _remove_tikz_cache(_tikz_cache_path(svg_path))
+
+
+def _prune_orphan_tikz_outputs(expected_svg_dirs):
+    """Remove SVG directories for deleted questions and orphaned .sha256 sidecars."""
+    abs_svg_root = os.path.abspath(TIKZ_SVG_ROOT)
+    expected_abs = {os.path.abspath(p) for p in expected_svg_dirs}
+    if os.path.isdir(abs_svg_root):
+        for uni in os.listdir(abs_svg_root):
+            uni_dir = os.path.join(abs_svg_root, uni)
+            if not os.path.isdir(uni_dir):
+                continue
+            for cat in os.listdir(uni_dir):
+                cat_dir = os.path.join(uni_dir, cat)
+                if not os.path.isdir(cat_dir):
+                    continue
+                for year in os.listdir(cat_dir):
+                    year_dir = os.path.join(cat_dir, year)
+                    if not os.path.isdir(year_dir):
+                        continue
+                    for q_num in os.listdir(year_dir):
+                        q_dir = os.path.join(year_dir, q_num)
+                        if os.path.isdir(q_dir) and q_dir not in expected_abs:
+                            shutil.rmtree(q_dir, ignore_errors=True)
+
+    abs_cache_root = os.path.abspath(_tikz_cache_root())
+    if os.path.isdir(abs_cache_root):
+        for root, _, files in os.walk(abs_cache_root, topdown=False):
+            for fname in files:
+                if not fname.endswith(".sha256"):
+                    _remove_tikz_cache(os.path.join(root, fname))
+                    continue
+                cache_file = os.path.join(root, fname)
+                rel_svg = os.path.relpath(cache_file[:-len(".sha256")], abs_cache_root)
+                svg_file = os.path.join(abs_svg_root, rel_svg)
+                if not (os.path.isfile(svg_file) and os.path.getsize(svg_file) > 0):
+                    _remove_tikz_cache(cache_file)
+            if root != abs_cache_root:
+                try:
+                    if not os.listdir(root):
+                        os.rmdir(root)
+                except OSError:
+                    pass
+
+
+def compile_tikz_to_svg(tikz_code, output_svg_path, macro_defs="", figure_layout=False, force=None):
     """
     TikZコードと大問レベルのマクロ定義を組み合わせてスタンドアロンSVG画像を生成する
     pdftocairo (Poppler) を優先し、5 MB を超えた場合だけ dvisvgm で小さくする
+    入力となる完全なTeXソース（プリアンブル・マクロ・図コード）のハッシュが一致し、
+    既存のSVGファイルが存在する場合はコンパイルをスキップする（force=True または
+    環境変数 TEX_TO_MD_FORCE_TIKZ=1 で強制再生成可能）。
 
     図ごとに独立した一時ディレクトリを使い、コンパイラの終了コードを必ず確認する。
     以前は固定パス scratch/tikz_build/fig.pdf を使い回し、かつ os.path.exists() のみで
@@ -884,12 +1010,6 @@ def compile_tikz_to_svg(tikz_code, output_svg_path, macro_defs="", figure_layout
     残っていれば「成功」と誤判定され、その古い画像が使い回されてしまう不具合があった
     （CI環境で全ての図が同一画像になる原因になっていた）。
     """
-    os.makedirs("scratch", exist_ok=True)
-    temp_dir = tempfile.mkdtemp(prefix="tikz_build_", dir="scratch")
-    tex_filename = os.path.join(temp_dir, "fig.tex")
-    pdf_filename = os.path.join(temp_dir, "fig.pdf")
-    log_filename = os.path.join(temp_dir, "fig.log")
-
     # The master document has a 180mm text area. A single boxed figure preserves
     # minipage widths, hfill, paragraph breaks and subcaption layout at that width.
     # Leave room for ink outside minipage boxes (negative caption margins and
@@ -936,6 +1056,19 @@ def compile_tikz_to_svg(tikz_code, output_svg_path, macro_defs="", figure_layout
 {tikz_code}
 \\end{{document}}
 """
+
+    cache_path = _tikz_cache_path(output_svg_path)
+    digest = _tikz_cache_digest(full_tex)
+    use_force = (os.environ.get("TEX_TO_MD_FORCE_TIKZ") == "1") if force is None else bool(force)
+    if not use_force and _is_tikz_cache_hit(output_svg_path, cache_path, digest):
+        return True
+
+    os.makedirs("scratch", exist_ok=True)
+    temp_dir = tempfile.mkdtemp(prefix="tikz_build_", dir="scratch")
+    tex_filename = os.path.join(temp_dir, "fig.tex")
+    pdf_filename = os.path.join(temp_dir, "fig.pdf")
+    log_filename = os.path.join(temp_dir, "fig.log")
+    wrote_cache = False
 
     with open(tex_filename, 'w', encoding='utf-8') as f:
         f.write(full_tex)
@@ -1015,11 +1148,17 @@ def compile_tikz_to_svg(tikz_code, output_svg_path, macro_defs="", figure_layout
             print(f"[tex_to_md] Failed to convert PDF to SVG for {output_svg_path} "
                   f"(no SVG backend succeeded)")
 
+        if svg_ok and os.path.isfile(output_svg_path) and os.path.getsize(output_svg_path) > 0:
+            _write_tikz_cache(cache_path, digest)
+            wrote_cache = True
+
         return svg_ok
     except Exception as e:
         print(f"[tex_to_md] Error compiling TikZ to SVG for {output_svg_path}: {e}")
         return False
     finally:
+        if not wrote_cache:
+            _remove_tikz_cache(cache_path)
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 
@@ -1184,6 +1323,7 @@ def convert_tex_clean(tex_path, output_md_path, frontmatter, public_img_dir_rel,
     inline_prefix = 'inline_problem_' if frontmatter.get('type') == 'problem' else 'inline_'
     inline_cache = {}
     inline_count = 1
+    produced_svg_names = set()
 
     def _replace_inline_tikz(match):
         nonlocal inline_count
@@ -1199,6 +1339,7 @@ def convert_tex_clean(tex_path, output_md_path, frontmatter, public_img_dir_rel,
             os.makedirs(output_svg_dir, exist_ok=True)
             if not compile_tikz_to_svg(tikz_code, svg_dest_path, macro_defs):
                 raise FigureCompilationError(f'Inline TikZ compilation failed: {svg_dest_path}')
+            produced_svg_names.add(svg_filename)
             w_em, h_em = _svg_dimensions_em(svg_dest_path)
             web_img_src = f"{public_img_dir_rel}/{svg_filename}"
             inline_cache[tikz_code] = (web_img_src, w_em, h_em)
@@ -1455,6 +1596,7 @@ def convert_tex_clean(tex_path, output_md_path, frontmatter, public_img_dir_rel,
                         raise FigureCompilationError(f'Composite figure compilation failed: {svg_dest_path}')
                 else:
                     compile_tikz_to_svg(tikz_code, svg_dest_path, fig_macro_defs)
+                produced_svg_names.add(svg_filename)
 
                 web_img_src = f"{public_img_dir_rel}/{svg_filename}"
                 caption_label = f"図 {fig_count}" + (f": {caption_text}" if caption_text else "")
@@ -1543,6 +1685,7 @@ def convert_tex_clean(tex_path, output_md_path, frontmatter, public_img_dir_rel,
                         raise FigureCompilationError(f'Composite figure compilation failed: {svg_dest_path}')
                 else:
                     compile_tikz_to_svg(tikz_code, svg_dest_path, fig_macro_defs)
+                produced_svg_names.add(svg_filename)
 
                 web_img_src = f"{public_img_dir_rel}/{svg_filename}"
                 caption_label = f"図 {fig_count}" + (f": {cap_text}" if cap_text else "")
@@ -1872,6 +2015,7 @@ def convert_tex_clean(tex_path, output_md_path, frontmatter, public_img_dir_rel,
     os.makedirs(os.path.dirname(output_md_path), exist_ok=True)
     with open(output_md_path, 'w', encoding='utf-8') as f:
         f.write(fm_str + md_content)
+    _cleanup_stale_svgs(output_svg_dir, fig_prefix, inline_prefix, produced_svg_names)
 
 def _convert_one_task(task):
     """process_all_src の各ファイル1件分の変換を実行するワーカー関数。
@@ -1930,15 +2074,36 @@ def process_all_src():
     # as_completed でループしつつ future.result() を呼ぶことで、逐次版と同じ
     # 「どれか1件でも例外が出たら即座に全体を失敗させる」挙動を保つ
     # （例外を握りつぶして変換漏れに気づけなくなることを避ける）。
+    start_time = time.monotonic()
     max_workers = os.cpu_count() or 4
     with ProcessPoolExecutor(max_workers=max_workers) as executor:
         futures = [executor.submit(_convert_one_task, t) for t in tasks]
         for future in as_completed(futures):
             future.result()
 
+    _prune_orphan_tikz_outputs([t[4] for t in tasks])
+    elapsed = time.monotonic() - start_time
+    print(f"[tex_to_md] Completed {len(tasks)} files in {elapsed:.1f}s.")
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Convert TeX problem/solution files to Markdown and TikZ SVGs.")
+    parser.add_argument("target", nargs="?", help="Optional single .tex file path to convert.")
+    parser.add_argument(
+        "--force-tikz", "--force",
+        action="store_true",
+        dest="force_tikz",
+        help="Bypass the TikZ SVG hash cache and recompile all figures.",
+    )
+    return parser.parse_args(argv)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        target_path = sys.argv[1]
+    args = parse_args()
+    if args.force_tikz:
+        os.environ["TEX_TO_MD_FORCE_TIKZ"] = "1"
+    if args.target:
+        target_path = args.target
         parts = os.path.normpath(target_path).split(os.sep)
         if len(parts) >= 6:
             # src/titech/zenki/2000/1/problem.tex
