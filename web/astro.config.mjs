@@ -5,13 +5,14 @@ import { fileURLToPath } from 'node:url';
 import { includeInSitemap, solutionSlugsFromMarkdown, createSitemapSerializer } from './src/lib/canonical-sitemap.mjs';
 import rehypeMathjaxChtml, { syncMathjaxFonts } from './src/lib/rehype-mathjax-chtml.mjs';
 
-const BASE_PATH = '/Univ_EntranceExam_Math_Collection';
+const SITE_ORIGIN = process.env.SITE_ORIGIN ?? 'https://math.toamano.jp';
+const BASE_PATH = process.env.SITE_BASE_PATH ?? '/';
 syncMathjaxFonts();
 const solutionSlugs = solutionSlugsFromMarkdown(fileURLToPath(new URL('./src/content/solutions/', import.meta.url)));
 const serializeItem = createSitemapSerializer();
 
 export default defineConfig({
-  site: 'https://toamano.github.io',
+  site: SITE_ORIGIN,
   base: BASE_PATH,
   trailingSlash: 'always',
   integrations: [
@@ -36,7 +37,7 @@ export default defineConfig({
           },
         },
         chtml: {
-          fontURL: `${BASE_PATH}/fonts/mathjax`,
+          fontURL: `${BASE_PATH.replace(/\/$/, '')}/fonts/mathjax`,
           displayOverflow: 'overflow',
           linebreaks: {
             inline: true,

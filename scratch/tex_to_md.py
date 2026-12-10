@@ -2060,7 +2060,8 @@ def process_all_src():
                     filename = f"{uni}-{category}-{year}-{q_num}-{type_str}.md"
                     output_md_path = os.path.join(dest_root, filename)
 
-                    public_img_dir_rel = f"/Univ_EntranceExam_Math_Collection/images/tikz/{uni}/{category}/{year}/{q_num}"
+                    base_path = os.environ.get("SITE_BASE_PATH", "/").rstrip("/")
+                    public_img_dir_rel = f"{base_path}/images/tikz/{uni}/{category}/{year}/{q_num}"
                     output_svg_dir = os.path.join("web", "public", "images", "tikz", uni, category, year, q_num)
 
                     tex_path = os.path.join(root, file)
@@ -2126,7 +2127,8 @@ if __name__ == '__main__':
             dest_root = "web/src/content/solutions"
             filename = f"{uni}-{category}-{year}-{q_num}-{type_str}.md"
             output_md_path = os.path.join(dest_root, filename)
-            public_img_dir_rel = f"/Univ_EntranceExam_Math_Collection/images/tikz/{uni}/{category}/{year}/{q_num}"
+            base_path = os.environ.get("SITE_BASE_PATH", "/").rstrip("/")
+            public_img_dir_rel = f"{base_path}/images/tikz/{uni}/{category}/{year}/{q_num}"
             output_svg_dir = os.path.join("web", "public", "images", "tikz", uni, category, year, q_num)
             print(f"Pinpoint Converting: {target_path} -> {output_md_path}")
             convert_tex_clean(target_path, output_md_path, frontmatter, public_img_dir_rel, output_svg_dir)

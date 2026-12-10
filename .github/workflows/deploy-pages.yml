@@ -146,11 +146,14 @@ jobs:
 
       - name: Run Tex to MD conversion
         timeout-minutes: 40
+        env:
+          SITE_BASE_PATH: '/'
         run: |
           if [ "${{ steps.ci_image.outputs.available }}" = "true" ]; then
             docker run --rm \
               -u "$(id -u):$(id -g)" \
               -e HOME=/tmp \
+              -e SITE_BASE_PATH \
               -v "$PWD:/work" \
               -w /work \
               "${{ steps.ci_image.outputs.image }}" \
@@ -164,7 +167,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: web/public/ogp/problems
-          key: problem-ogp-${{ runner.os }}-${{ hashFiles('src/**/problem.tex', 'scratch/generate_problem_ogp.py') }}
+          key: problem-ogp-${{ runner.os }}-root-${{ hashFiles('src/**/problem.tex', 'scratch/generate_problem_ogp.py') }}
           restore-keys: problem-ogp-${{ runner.os }}-
 
       - name: Generate changed problem OGP cards
@@ -216,15 +219,57 @@ jobs:
         # （2026-08-30 に発生、再実行では成功した一時的な事象）。
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+          SITE_ORIGIN: 'https://math.toamano.jp'
+          SITE_BASE_PATH: '/'
         run: cd web && npm run build
 
       - name: Check Pages artifact size
+        if: vars.CF_MIGRATION_ENABLED != 'true'
         run: python3 scratch/check_site_size.py web/dist
 
-      - name: Upload Pages Artifact
+      - name: Test legacy redirects
+        if: vars.CF_MIGRATION_ENABLED == 'true'
+        run: python3 -m unittest tests.scratch.test_build_legacy_redirects
+
+      - name: Setup Node.js for Wrangler
+        if: vars.CF_MIGRATION_ENABLED == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Deploy full site to Cloudflare Pages
+        if: vars.CF_MIGRATION_ENABLED == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4.172.0 pages deploy web/dist --project-name math-solutions --branch main
+
+      - name: Check new site before replacing GitHub Pages
+        if: vars.CF_MIGRATION_ENABLED == 'true'
+        run: |
+          curl --fail --show-error --location --retry 10 --retry-delay 6 --retry-all-errors \
+            https://math.toamano.jp/ --output /dev/null
+          curl --fail --show-error --location --retry 10 --retry-delay 6 --retry-all-errors \
+            https://math.toamano.jp/sitemap-index.xml --output /dev/null
+
+      - name: Build small legacy redirect site
+        if: vars.CF_MIGRATION_ENABLED == 'true'
+        run: python3 scratch/build_legacy_redirects.py web/dist "$RUNNER_TEMP/legacy-pages"
+
+      - name: Upload full GitHub Pages artifact before migration
+        if: vars.CF_MIGRATION_ENABLED != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
+
+      - name: Upload legacy redirects to GitHub Pages after migration
+        if: vars.CF_MIGRATION_ENABLED == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/legacy-pages
 
       - name: Wait for Pages artifact visibility
         env:
