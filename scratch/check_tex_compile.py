@@ -16,6 +16,12 @@ from pathlib import Path
 from typing import List, Optional, Tuple, Union
 
 TARGET_PATTERN = re.compile(r"(?:^|/)src/.+/(solution|problem)\.tex$")
+DEFAULT_DOCKER_IMAGE = "paperist/texlive-ja:latest"
+
+
+def get_docker_image() -> str:
+    """Return the configured Docker image for LaTeX compilation."""
+    return os.environ.get("TEX_DOCKER_IMAGE") or DEFAULT_DOCKER_IMAGE
 
 
 def is_target_tex_file(path: Union[str, Path]) -> bool:
@@ -157,6 +163,7 @@ def compile_single_tex(
     repo_root: Path,
     use_docker: bool = False,
     engine_cmd: Optional[List[str]] = None,
+    docker_image: Optional[str] = None,
 ) -> Tuple[bool, str, float]:
     """Compile a single TeX file in an isolated temporary directory.
 
@@ -175,11 +182,12 @@ def compile_single_tex(
         if use_docker:
             # Mount repository root as /work
             container_outdir = f"/tmp/{outdir.name}"
+            image = docker_image or get_docker_image()
             cmd = [
                 "docker", "run", "--rm",
                 "-v", f"{repo_root.resolve()}:/work",
                 "-w", f"/work/{rel_path.parent.as_posix()}",
-                "paperist/texlive-ja:latest",
+                image,
                 "latexmk", "-lualatex",
                 "-interaction=nonstopmode",
                 "-halt-on-error",
@@ -248,7 +256,13 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument(
         "--docker",
         action="store_true",
-        help="Force using Docker image paperist/texlive-ja:latest for compilation.",
+        help="Force using Docker image for compilation.",
+    )
+    parser.add_argument(
+        "--docker-image",
+        type=str,
+        default=None,
+        help=f"Docker image to use with --docker (default: $TEX_DOCKER_IMAGE or {DEFAULT_DOCKER_IMAGE}).",
     )
     return parser.parse_args(argv)
 
@@ -296,10 +310,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             rel = target.relative_to(repo_root)
         except ValueError:
             rel = target
+        compile_kwargs = {"use_docker": use_docker}
+        if args.docker_image:
+            compile_kwargs["docker_image"] = args.docker_image
         success, error_snippet, elapsed = compile_single_tex(
             target,
             repo_root=repo_root,
-            use_docker=use_docker,
+            **compile_kwargs,
         )
         if success:
             print(f"[PASS] {rel} ({elapsed:.1f}s)")

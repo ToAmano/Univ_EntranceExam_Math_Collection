@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   check-compile:
@@ -28,12 +29,20 @@ jobs:
           python-version: '3.10'
 
       - name: Pull Docker TeX Image
+        id: tex_image
         run: |
-          docker pull paperist/texlive-ja:latest
-          docker build -t paperist/texlive-ja:latest - <<'EOF' || true
-          FROM paperist/texlive-ja:latest
-          RUN tlmgr install physics || true
-          EOF
+          CI_IMAGE="ghcr.io/$(printf '%s' '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/math-solutions-ci:latest"
+          if echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null 2>&1 \
+             && docker pull "$CI_IMAGE"; then
+            echo "image=${CI_IMAGE}" >> "$GITHUB_OUTPUT"
+          else
+            docker pull paperist/texlive-ja:latest
+            docker build -t paperist/texlive-ja:latest - <<'EOF' || true
+            FROM paperist/texlive-ja:latest
+            RUN tlmgr install physics || true
+            EOF
+            echo "image=paperist/texlive-ja:latest" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Generate main.tex Files
         run: python3 scratch/generate_main_tex.py
@@ -53,4 +62,4 @@ jobs:
             BASE=$(git rev-parse "$HEAD^" 2>/dev/null || echo "$HEAD")
           fi
 
-          python3 scratch/check_tex_compile.py --base "$BASE" --head "$HEAD" --docker
+          python3 scratch/check_tex_compile.py --base "$BASE" --head "$HEAD" --docker --docker-image "${{ steps.tex_image.outputs.image }}"

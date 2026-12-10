@@ -412,5 +412,46 @@ def test_ensure_main_tex_files(tmp_path, monkeypatch):
     assert main_tex.read_text(encoding="utf-8") == "% generated main.tex"
 
 
+def test_compile_single_tex_custom_docker_image(tmp_path, monkeypatch):
+    repo_root = tmp_path
+    tex_dir = repo_root / "src" / "test_univ" / "zenki" / "1990" / "1"
+    tex_dir.mkdir(parents=True)
+    tex_file = tex_dir / "solution.tex"
+    tex_file.write_text("% tex", encoding="utf-8")
+
+    executed_cmd = []
+
+    def mock_run(cmd, *args, **kwargs):
+        nonlocal executed_cmd
+        executed_cmd = cmd
+        class Result:
+            returncode = 0
+            stdout = ""
+            stderr = ""
+        return Result()
+
+    monkeypatch.setattr(subprocess, "run", mock_run)
+
+    custom_image = "ghcr.io/toamano/math-solutions-ci:latest"
+    success, _, _ = checker.compile_single_tex(
+        tex_file=tex_file,
+        repo_root=repo_root,
+        use_docker=True,
+        docker_image=custom_image,
+    )
+    assert success is True
+    assert custom_image in executed_cmd
+
+    monkeypatch.setenv("TEX_DOCKER_IMAGE", "ghcr.io/toamano/math-solutions-ci:sha-abc")
+    success_env, _, _ = checker.compile_single_tex(
+        tex_file=tex_file,
+        repo_root=repo_root,
+        use_docker=True,
+    )
+    assert success_env is True
+    assert "ghcr.io/toamano/math-solutions-ci:sha-abc" in executed_cmd
+
+
+
 
 

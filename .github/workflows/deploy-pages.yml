@@ -12,6 +12,7 @@ on:
 permissions:
   contents: read
   issues: read
+  packages: read
   pages: write
   id-token: write
 
@@ -36,7 +37,20 @@ jobs:
         with:
           python-version: '3.10'
 
+      - name: Check CI Docker image
+        id: ci_image
+        run: |
+          IMAGE="ghcr.io/$(printf '%s' '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/math-solutions-ci:latest"
+          echo "image=${IMAGE}" >> "$GITHUB_OUTPUT"
+          if echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null 2>&1 \
+             && docker pull "$IMAGE"; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install Pandoc and TikZ dependencies
+        if: steps.ci_image.outputs.available != 'true'
         # Avoid slow ec2.archive.ubuntu.com mirrors and unneeded TeX/JRE recommends.
         timeout-minutes: 30
         run: |
@@ -123,8 +137,18 @@ jobs:
       - name: Run Tex to MD conversion
         timeout-minutes: 40
         run: |
-          python3 -m pip install TexSoup pypandoc pyyaml Pillow
-          python3 scratch/tex_to_md.py
+          if [ "${{ steps.ci_image.outputs.available }}" = "true" ]; then
+            docker run --rm \
+              -u "$(id -u):$(id -g)" \
+              -e HOME=/tmp \
+              -v "$PWD:/work" \
+              -w /work \
+              "${{ steps.ci_image.outputs.image }}" \
+              python3 scratch/tex_to_md.py
+          else
+            python3 -m pip install TexSoup pypandoc pyyaml Pillow
+            python3 scratch/tex_to_md.py
+          fi
 
       - name: Restore generated problem OGP cards
         uses: actions/cache@v4
@@ -134,7 +158,18 @@ jobs:
           restore-keys: problem-ogp-${{ runner.os }}-
 
       - name: Generate changed problem OGP cards
-        run: python3 scratch/generate_problem_ogp.py
+        run: |
+          if [ "${{ steps.ci_image.outputs.available }}" = "true" ]; then
+            docker run --rm \
+              -u "$(id -u):$(id -g)" \
+              -e HOME=/tmp \
+              -v "$PWD:/work" \
+              -w /work \
+              "${{ steps.ci_image.outputs.image }}" \
+              python3 scratch/generate_problem_ogp.py
+          else
+            python3 scratch/generate_problem_ogp.py
+          fi
 
       - name: Generate news feed from git history
         run: python3 scratch/generate_news.py

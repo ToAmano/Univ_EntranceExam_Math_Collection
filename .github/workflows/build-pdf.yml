@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 jobs:
   build-pdf:
@@ -27,7 +28,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check CI Docker image
+        id: ci_image
+        run: |
+          IMAGE="ghcr.io/$(printf '%s' '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/math-solutions-ci:latest"
+          echo "image=${IMAGE}" >> "$GITHUB_OUTPUT"
+          if echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null 2>&1 \
+             && docker pull "$IMAGE"; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install TeX Live
+        if: steps.ci_image.outputs.available != 'true'
         timeout-minutes: 15
         run: |
           sudo apt-get update -o Acquire::Retries=3
@@ -37,14 +51,26 @@ jobs:
             -o Acquire::https::Timeout=30 \
             texlive-lang-japanese texlive-luatex \
             texlive-latex-extra texlive-latex-recommended \
-            texlive-pictures texlive-science texlive-fonts-extra \
+            texlive-pictures texlive-pstricks texlive-science texlive-fonts-extra \
             latexmk
 
       - name: Build namespaced PDF
-        run: >-
-          python3 scratch/build_pdf_book.py
-          ${{ matrix.target.univ }}/${{ matrix.target.cat }}
-          --output dist-pdf/${{ matrix.target.univ }}_${{ matrix.target.cat }}.pdf
+        run: |
+          if [ "${{ steps.ci_image.outputs.available }}" = "true" ]; then
+            docker run --rm \
+              -u "$(id -u):$(id -g)" \
+              -e HOME=/tmp \
+              -v "$PWD:/work" \
+              -w /work \
+              "${{ steps.ci_image.outputs.image }}" \
+              python3 scratch/build_pdf_book.py \
+              ${{ matrix.target.univ }}/${{ matrix.target.cat }} \
+              --output dist-pdf/${{ matrix.target.univ }}_${{ matrix.target.cat }}.pdf
+          else
+            python3 scratch/build_pdf_book.py \
+              ${{ matrix.target.univ }}/${{ matrix.target.cat }} \
+              --output dist-pdf/${{ matrix.target.univ }}_${{ matrix.target.cat }}.pdf
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
