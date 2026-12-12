@@ -1,4 +1,4 @@
-"""証明・解答の終わりの記号（\\qed に統一）の lint のテスト。"""
+"""証明の終わりの記号（\\qed に統一）の lint のテスト。"""
 from scratch import lint_latex_style as lint
 
 DOC = '\\documentclass[../../main.tex]{subfiles}\n\\begin{document}\n%s\n\\end{document}\n'

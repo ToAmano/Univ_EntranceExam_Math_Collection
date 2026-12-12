@@ -1761,7 +1761,8 @@ QED_SYMBOL_RE = re.compile(r'\\(?:blacksquare|Box)(?![A-Za-z])|\$\s*\\square\s*\
 
 
 def check_qed_mark(text):
-    """証明・解答の終わりは、数式の外の文末に \\qed と書く（記号はプリアンブルで ■ に統一）。
+    """証明を締めくくるときは、数式の外の文末に \\qed と書く（記号はプリアンブルで ■ に統一）。
+    証明を求めない解答では不要。欠落は検査せず、使用時の書式を検査する。
     \\qed は行の右端へ自動で寄せるので \\hfill は要らない。$\\blacksquare$・$\\Box$・
     文末の $\\square$ や、数式の中の \\qed（右に寄らない）は使わない。
     proof 環境は末尾に自動で \\qed を付けるので、\\end{proof} の直前にも書かない。
