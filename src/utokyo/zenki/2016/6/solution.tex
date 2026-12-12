@@ -6,116 +6,173 @@
 
 {\bf [解答]}
 
-% TODO: 3d-tikzで状況の概要
+\begin{figure}[htb]
+  \centering
+  \tdplotsetmaincoords{65}{115}
+  \begin{tikzpicture}[tdplot_main_coords, scale=1.9, >=stealth, every node/.style={font=\small}]
+    % t=1 の配置．A=(1,0,0)，C=(0,0,1)，B=(1-\sqrt2,0,\sqrt2)．
+    \pgfmathsetmacro{\bp}{1-sqrt(2)}
+    \pgfmathsetmacro{\bz}{sqrt(2)}
+    \coordinate (O) at (0,0,0);
+    \coordinate (A) at (1,0,0);
+    \coordinate (C) at (0,0,1);
+    \coordinate (B) at (\bp,0,\bz);
+    \draw[->, thick, gray!80!black] (-0.8,0,0) -- (1.6,0,0) node[below] {$x$};
+    \draw[->, thick, gray!80!black] (0,-0.3,0) -- (0,1.5,0) node[right] {$y$};
+    \draw[->, thick, gray!80!black] (0,0,0) -- (0,0,1.9) node[above] {$z$};
+    \draw[line width=1.4pt, blue!85!black] (A) -- (B);
+    \draw[->, thick, orange!90!black]
+    plot[domain=20:200, samples=60] ({1.3*cos(\x)},{1.3*sin(\x)},0);
+    \node[above right=4pt, fill=white, inner sep=1pt, text=orange!90!black] at (0,1.3,0) {回転};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (A) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (B) {};
+    \node[circle, fill=red!85!black, inner sep=1.4pt] at (C) {};
+    \node[above left=2pt] at (A) {$A$};
+    \node[above right=2pt] at (B) {$B$};
+    \node[right=3pt] at (C) {$C(0,0,1)$};
+    \node[below right=2pt] at (O) {$O$};
+  \end{tikzpicture}
+  \caption{線分$AB$と定点$C$の配置}
+  \label{fig:segment_rotation}
+\end{figure}
 
 対称性から，点$A$が$x$軸上の$x \ge 0$の領域にある場合を考えてその領域を$z$軸周りに回転すれば$K$が求まる．そこで$A(t,0,0) \ (t \ge 0)$とおく．
+また原点$O(0,0,0)$として$\angle OAB=\theta \ (0 \le \theta \le \dfrac{\pi}{2})$とおく．
 
-% TODO: xz平面でA,B,Cの様子
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.4cm, y=2.4cm, >=stealth, every node/.style={font=\small}]
+    % t=1 のとき p=1-\sqrt2，B=(p,\sqrt2)．
+    \pgfmathsetmacro{\bp}{1-sqrt(2)}
+    \pgfmathsetmacro{\bz}{sqrt(2)}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1,0);
+    \coordinate (C) at (0,1);
+    \coordinate (B) at (\bp,\bz);
+    \draw[->, thick, gray!80!black] (-0.85,0) -- (1.45,0) node[right] {$x$};
+    \draw[->, thick, gray!80!black] (0,-0.15) -- (0,1.8) node[above] {$z$};
+    \draw[densely dotted, thick, gray!70!black] (B) -- (\bp,0);
+    \draw[densely dotted, thick, gray!70!black] (B) -- (0,\bz);
+    \draw[line width=1.4pt, blue!85!black] (A) -- (B);
+    \draw[thick, red!85!black] (0.73,0) arc[start angle=180,end angle=135,radius=0.65cm];
+    \node[text=red!85!black] at (0.61,0.17) {$\theta$};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (A) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (B) {};
+    \node[circle, fill=red!85!black, inner sep=1.4pt] at (C) {};
+    \node[below right=2pt] at (A) {$A$};
+    \node[above left=2pt] at (B) {$B$};
+    \node[below left=2pt] at (C) {$C$};
+    \node[below left=2pt] at (O) {$O$};
+    \node[below left=4pt] at (\bp,0) {$t-2\cos\theta$};
+    \node[right=3pt] at (0,\bz) {$2\sin\theta$};
+  \end{tikzpicture}
+  \caption{$xz$平面での$A,B,C$の位置関係}
+  \label{fig:segment_xz}
+\end{figure}
 
 この時長さ$2$の線分$AB$が$C(0,0,1)$を通る．
-$t=0$の時は$B(0,0,2)$である．そこで以下$t>0$の場合を考える．直線$AC$の方程式は
+$t=0$の時は$B(0,0,2)$である．そこで以下$t>0$の場合を考える．
+$\angle OAC=\theta$から
 \begin{align}
-  z = \dfrac{-1}{t}x+1 \quad (y=0) \label{eq:1}
+  \tan \angle OAC = \tan \theta = \dfrac{|OC|}{|OA|} = \dfrac{1}{t} \label{eq:1}
 \end{align}
-であり，$B$はこの直線上の点で$B(p,0,-p/t+1)$とおける．ただし$C$が線分$AC$の上にあるから
+である．このもとで$|AB|=2$より$B(X,0,Z)$の座標は
 \begin{align}
-  p \le 0 \label{eq:2}
+  B(t-|AB|\cos\theta,0,|AB|\sin\theta) = B(t-2\cos\theta,0,2\sin\theta) \label{eq:2}
 \end{align}
-である．線分$AB$の長さが$2$だから
+である．この時$C$が線分$AC$の上にくるから$B$の$x$座標が$0$以下である必要があるから
 \begin{align}
-  & 4 = |AB|^2 = (p-t)^2+\left(-\dfrac{p}{t}+1\right)^2 \\
-  & 4 = \left(1+\dfrac{1}{t^2}\right)p^2 -2\left(t+\dfrac{1}{t}\right)p + (t^2+1) \\
-  & \left(1+\dfrac{1}{t^2}\right)p^2 -2\left(t+\dfrac{1}{t}\right)p + (t^2-3) = 0 \\
-  & \dfrac{1+t^2}{t^2}p^2 -2\left(\dfrac{1+t^2}{t}\right)p + (t^2-3) = 0 \\
-  & (1+t^2)p^2 -2(1+t^2)tp + t^2(t^2-3) = 0
+  t-2\cos\theta \le 0 \label{eq:3}
 \end{align}
-を得る．これを$p$について解くと
+である．以上\cref{eq:1,eq:2,eq:3}をまとめて
 \begin{align}
-  p
-  &= \dfrac{1}{1+t^2}\left[(1+t^2)t\pm\sqrt{(1+t^2)^2t^2-(1+t^2)t^2(t^2-3)}\right] \\
-  &= \dfrac{1}{1+t^2}\left[(1+t^2)t\pm\sqrt{(1+t^2)t^2\left[(1+t^2)-(t^2-3)\right]}\right] \\
-  &= \dfrac{1}{1+t^2}\left[(1+t^2)t\pm\sqrt{4(1+t^2)t^2}\right]
-\end{align}
-となる．\cref{eq:2}を満たしうるのは複号負の方だから
-\begin{align}
-  p = \dfrac{1}{1+t^2}\left[(1+t^2)t-\sqrt{4(1+t^2)t^2}\right]
-\end{align}
-$t>0$だから$t$を平方根から括り出して
-\begin{align}
-  p = \dfrac{t}{1+t^2}\left[(1+t^2)-2\sqrt{1+t^2}\right] \label{eq:3}
-\end{align}
-を得る．これが\cref{eq:2}を満たすには
-\begin{align}
-  & (1+t^2)-2\sqrt{1+t^2}\le 0 \\
-  & \sqrt{1+t^2} \le 2 \\
-  & 1+t^2 \le 4 \\
-  & t^2 \le 3 \\
-  & 0 < t \le \sqrt{3}
-\end{align}
-である．以上から$xz$平面での$K$の領域は
-\begin{align}
+  &
   \begin{dcases}
-    z = f(x,t) = \dfrac{-1}{t}x+1 & (p \le x \le t,0 < t \le \sqrt{3}) \\
-    x = 0 & (0 \le z \le 2)
+    X = \dfrac{1}{\tan\theta}-2\cos\theta \\
+    Z = 2\sin\theta \\
+    1 \le 2\cos\theta\tan\theta = 2\sin\theta
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    X = \dfrac{\cos\theta}{\sin\theta}-2\cos\theta \\
+    Z = 2\sin\theta \\
+    \dfrac{\pi}{6} \le \theta \le \dfrac{\pi}{2}
   \end{dcases} \label{eq:4}
 \end{align}
+を得る．$\theta$を動かした時に$B$がどのような軌跡を動くかを考える．
+$Z$を固定すると第二式から$\sin\theta = \dfrac{Z}{2}$だから第三式から
+\begin{align}
+  \cos\theta = \sqrt{1-\sin^2\theta} = \sqrt{1-\dfrac{Z^2}{4}}
+\end{align}
+なので第一式を$Z$で書き直すと
+\begin{align}
+  X
+  & = \sqrt{1-\dfrac{Z^2}{4}}\left[\dfrac{1}{Z/2}-2\right] \\
+  & = \sqrt{4-Z^2}\dfrac{1-Z}{Z}
+\end{align}
+である．この右辺を$f(Z)$とおくと
+\begin{align}
+  f(z) = \dfrac{1}{z}\sqrt{4-z^2}-\sqrt{4-z^2}
+\end{align}
+で，2階微分までを計算して関数の概形を把握する．
+$p=\sqrt{4-z^2}$とおくと$p'=-z/p$出会って
+\begin{align}
+  f'(z)
+  &= \dfrac{p'-p}{z^2}-p' \\
+  &= \dfrac{(1-z^2)p'-p}{z^2} \\
+  &= \dfrac{p^2p'-p}{z^2} \\
+  &= \dfrac{-zp-p}{z^2} \\
+  &= \dfrac{-(z+1)p}{z^2}
+\end{align}
+および
+\begin{align}
+  f''(z)
+  &= \dfrac{z^2(-p-(z+1)p')+2z(z+1)p}{z^4} \\
+  &= \dfrac{z(z+2)p-z^2(z+1)p'}{z^4} \\
+  &= \dfrac{(z+2)p-z(z+1)p'}{z^3} \\
+  &= \dfrac{(z+2)p+z(z+1)z/p}{z^3} > 0
+\end{align}
+より，$zx$平面上での$f(z)$は上に凸である．
+従ってこれを図示すると下図のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=5cm, y=2.2cm, >=stealth, every node/.style={font=\small}]
+    % 1\le Z\le2 で X(Z)=\sqrt{4-Z^2}(1-Z)/Z\le0．
+    \coordinate (C) at (0,1);
+    \coordinate (D) at (0,2);
+    \fill[pattern=north east lines, pattern color=blue!60!black]
+    plot[domain=1:2, samples=200] ({sqrt(4-\x*\x)*(1-\x)/\x},{\x}) -- cycle;
+    \draw[->, thick, gray!80!black] (-0.75,0) -- (0.45,0) node[right] {$X$};
+    \draw[->, thick, gray!80!black] (0,-0.1) -- (0,2.3) node[above] {$Z$};
+    \draw[line width=1.4pt, blue!85!black]
+    plot[domain=1:2, samples=200] ({sqrt(4-\x*\x)*(1-\x)/\x},{\x});
+    \node[circle, fill=red!85!black, inner sep=1.4pt] at (C) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (D) {};
+    \node[right=3pt] at (C) {$C\ (Z=1)$};
+    \node[right=3pt] at (D) {$Z=2$};
+    \node[left=4pt, text=blue!85!black] at (-0.43,1.6) {$X=f(Z)$};
+    \node[below right=2pt] at (0,0) {$O$};
+  \end{tikzpicture}
+  \caption{$B$の軌跡$X=f(Z)$と線分$CB$の通過領域（$1\le Z\le2$）}
+  \label{fig:B_locus_xz}
+\end{figure}
+
+$z \ge 1$での線分$CB$の領域が従って$K$となるから，これを$z$軸周りに一回転した部分の体積$V$は$f(z)$が上に凸であることにより，
+\begin{align}
+  \dfrac{V}{\pi}
+  & = \int_{1}^{2}\left(f(z)\right)^2dz \\
+  & = \int_{1}^{2}\left[\sqrt{4-z^2}\dfrac{1-z}{z}\right]^2dz \\
+  & = \int_{1}^{2}(4-z^2)\dfrac{(1-z)^2}{z^2} dz \\
+  & = -\int_{1}^{2}\left[z^2-2z-3+\dfrac{8}{z}-\dfrac{4}{z^2}\right] dz \\
+  & = -\left[\dfrac{z^3}{3}-z^2-3z+8\log z + \dfrac{4}{z}\right]_{1}^{2} \\
+  & = -\left[\dfrac{2^3-1}{3}-(2^2-1)-3(2-1)+8\log 2 + \dfrac{4}{2}-\dfrac{4}{1}\right] \\
+  & = \dfrac{17}{3}-8\log 2
+\end{align}
+よって
+\begin{align}
+  V = \pi\left(\dfrac{17}{3}-8\log2\right)
+\end{align}
 である．
-
-% TODO: tを固定した時のz=f(x,t)の様子の図
-
-これと$z \ge 1$の共通領域を求めれば良いから，$p(t) \le x \le 0$で考えれば良い．まずこの領域を求めよう．$x<0$を固定すると$f(x,t)$は$t$について単調減少だから
-\begin{align}
-  f(x,\sqrt{3}) \le z < f(x,0) \\
-  \dfrac{-1}{\sqrt{3}}x+1 \le z
-\end{align}
-
-{\bf [別解]}
-
-線分$BC$の動く領域を求めれば良い，$C$は定点だから線分$BC$全体を考えなくても点$B$の軌跡だけ考えれば良い．
-
-$B(\alpha,0, \beta)$は直線$AC$上にあるからパラメータ$\lambda$を用いて
-\begin{align}
-  \overrightarrow{AB} =
-  \begin{pmatrix}
-    \alpha-t \\ 0 \\ \beta
-  \end{pmatrix}
-  =  \lambda
-  \begin{pmatrix}
-    -t \\ 0 \\ 1
-  \end{pmatrix} \quad (\lambda \ge 1)
-\end{align}
-と書ける．$\lambda \ge 1$は$C$が線分$AB$上にあることから従う．
-この長さが$2$だから
-\begin{align}
-  2 = |\overrightarrow{AB}| = \lambda\sqrt{t^2+1}
-  \quad\therefore
-  \lambda = \dfrac{2}{\sqrt{t^2+1}}
-\end{align}
-となって，$B$の座標は
-\begin{align}
-  B(-t\lambda+t,0,\lambda)=\left(t\left(1-\dfrac{2}{\sqrt{t^2+1}}\right),\dfrac{2}{\sqrt{t^2+1}}\right)
-\end{align}
-である．
-
-$C$から$B$への単位方向ベクトルを$\vec{v}$とし，その$z$成分を$u>0$とする．$A$は$z=0$上にあるから$AC=1/u$であり，$AB=2$かつ$C$が線分上にある条件は$1/2\leqq u\leqq1$である．$B$の高さは$2u$となる．
-
-$1\leqq z\leqq2$での通過点は，$u\geqq z/2$を満たし，$C$からの水平距離は
-\begin{align}
-  \rho=(z-1)\dfrac{\sqrt{1-u^2}}{u}.
-\end{align}
-方位角は自由であり，$u$が$z/2$から1まで動くと，$\rho$は0から
-\begin{align}
-  R(z)=\dfrac{(z-1)\sqrt{4-z^2}}{z}
-\end{align}
-まで連続に動く．よって高さ$z$の断面は半径$R(z)$の円板である．求める体積は
-\begin{align}
-  \pi\int_1^2R(z)^2\,dz
-  &=\pi\int_1^2\dfrac{(z-1)^2(4-z^2)}{z^2}\,dz\notag\\
-  &=\pi\left[
-    3z+z^2-\dfrac{z^3}{3}-8\log z-\dfrac{4}{z}
-  \right]_1^2\notag\\
-  &=\boxed{\pi\left(\dfrac{17}{3}-8\log2\right)}.
-\end{align}
-である．\qed
 
 \end{document}
