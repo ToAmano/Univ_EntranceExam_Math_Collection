@@ -1,0 +1,121 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+% TODO: 3d-tikzで状況の概要
+
+対称性から，点$A$が$x$軸上の$x \ge 0$の領域にある場合を考えてその領域を$z$軸周りに回転すれば$K$が求まる．そこで$A(t,0,0) \ (t \ge 0)$とおく．
+
+% TODO: xz平面でA,B,Cの様子
+
+この時長さ$2$の線分$AB$が$C(0,0,1)$を通る．
+$t=0$の時は$B(0,0,2)$である．そこで以下$t>0$の場合を考える．直線$AC$の方程式は
+\begin{align}
+  z = \dfrac{-1}{t}x+1 \quad (y=0) \label{eq:1}
+\end{align}
+であり，$B$はこの直線上の点で$B(p,0,-p/t+1)$とおける．ただし$C$が線分$AC$の上にあるから
+\begin{align}
+  p \le 0 \label{eq:2}
+\end{align}
+である．線分$AB$の長さが$2$だから
+\begin{align}
+  & 4 = |AB|^2 = (p-t)^2+\left(-\dfrac{p}{t}+1\right)^2 \\
+  & 4 = \left(1+\dfrac{1}{t^2}\right)p^2 -2\left(t+\dfrac{1}{t}\right)p + (t^2+1) \\
+  & \left(1+\dfrac{1}{t^2}\right)p^2 -2\left(t+\dfrac{1}{t}\right)p + (t^2-3) = 0 \\
+  & \dfrac{1+t^2}{t^2}p^2 -2\left(\dfrac{1+t^2}{t}\right)p + (t^2-3) = 0 \\
+  & (1+t^2)p^2 -2(1+t^2)tp + t^2(t^2-3) = 0
+\end{align}
+を得る．これを$p$について解くと
+\begin{align}
+  p
+  &= \dfrac{1}{1+t^2}\left[(1+t^2)t\pm\sqrt{(1+t^2)^2t^2-(1+t^2)t^2(t^2-3)}\right] \\
+  &= \dfrac{1}{1+t^2}\left[(1+t^2)t\pm\sqrt{(1+t^2)t^2\left[(1+t^2)-(t^2-3)\right]}\right] \\
+  &= \dfrac{1}{1+t^2}\left[(1+t^2)t\pm\sqrt{4(1+t^2)t^2}\right]
+\end{align}
+となる．\cref{eq:2}を満たしうるのは複号負の方だから
+\begin{align}
+  p = \dfrac{1}{1+t^2}\left[(1+t^2)t-\sqrt{4(1+t^2)t^2}\right]
+\end{align}
+$t>0$だから$t$を平方根から括り出して
+\begin{align}
+  p = \dfrac{t}{1+t^2}\left[(1+t^2)-2\sqrt{1+t^2}\right] \label{eq:3}
+\end{align}
+を得る．これが\cref{eq:2}を満たすには
+\begin{align}
+  & (1+t^2)-2\sqrt{1+t^2}\le 0 \\
+  & \sqrt{1+t^2} \le 2 \\
+  & 1+t^2 \le 4 \\
+  & t^2 \le 3 \\
+  & 0 < t \le \sqrt{3}
+\end{align}
+である．以上から$xz$平面での$K$の領域は
+\begin{align}
+  \begin{dcases}
+    z = f(x,t) = \dfrac{-1}{t}x+1 & (p \le x \le t,0 < t \le \sqrt{3}) \\
+    x = 0 & (0 \le z \le 2)
+  \end{dcases} \label{eq:4}
+\end{align}
+である．
+
+% TODO: tを固定した時のz=f(x,t)の様子の図
+
+これと$z \ge 1$の共通領域を求めれば良いから，$p(t) \le x \le 0$で考えれば良い．まずこの領域を求めよう．$x<0$を固定すると$f(x,t)$は$t$について単調減少だから
+\begin{align}
+  f(x,\sqrt{3}) \le z < f(x,0) \\
+  \dfrac{-1}{\sqrt{3}}x+1 \le z
+\end{align}
+
+{\bf [別解]}
+
+線分$BC$の動く領域を求めれば良い，$C$は定点だから線分$BC$全体を考えなくても点$B$の軌跡だけ考えれば良い．
+
+$B(\alpha,0, \beta)$は直線$AC$上にあるからパラメータ$\lambda$を用いて
+\begin{align}
+  \overrightarrow{AB} =
+  \begin{pmatrix}
+    \alpha-t \\ 0 \\ \beta
+  \end{pmatrix}
+  =  \lambda
+  \begin{pmatrix}
+    -t \\ 0 \\ 1
+  \end{pmatrix} \quad (\lambda \ge 1)
+\end{align}
+と書ける．$\lambda \ge 1$は$C$が線分$AB$上にあることから従う．
+この長さが$2$だから
+\begin{align}
+  2 = |\overrightarrow{AB}| = \lambda\sqrt{t^2+1}
+  \quad\therefore
+  \lambda = \dfrac{2}{\sqrt{t^2+1}}
+\end{align}
+となって，$B$の座標は
+\begin{align}
+  B(-t\lambda+t,0,\lambda)=\left(t\left(1-\dfrac{2}{\sqrt{t^2+1}}\right),\dfrac{2}{\sqrt{t^2+1}}\right)
+\end{align}
+である．
+
+$C$から$B$への単位方向ベクトルを$\vec{v}$とし，その$z$成分を$u>0$とする．$A$は$z=0$上にあるから$AC=1/u$であり，$AB=2$かつ$C$が線分上にある条件は$1/2\leqq u\leqq1$である．$B$の高さは$2u$となる．
+
+$1\leqq z\leqq2$での通過点は，$u\geqq z/2$を満たし，$C$からの水平距離は
+\begin{align}
+  \rho=(z-1)\dfrac{\sqrt{1-u^2}}{u}.
+\end{align}
+方位角は自由であり，$u$が$z/2$から1まで動くと，$\rho$は0から
+\begin{align}
+  R(z)=\dfrac{(z-1)\sqrt{4-z^2}}{z}
+\end{align}
+まで連続に動く．よって高さ$z$の断面は半径$R(z)$の円板である．求める体積は
+\begin{align}
+  \pi\int_1^2R(z)^2\,dz
+  &=\pi\int_1^2\dfrac{(z-1)^2(4-z^2)}{z^2}\,dz\notag\\
+  &=\pi\left[
+    3z+z^2-\dfrac{z^3}{3}-8\log z-\dfrac{4}{z}
+  \right]_1^2\notag\\
+  &=\boxed{\pi\left(\dfrac{17}{3}-8\log2\right)}.
+\end{align}
+である．\qed
+
+\end{document}
