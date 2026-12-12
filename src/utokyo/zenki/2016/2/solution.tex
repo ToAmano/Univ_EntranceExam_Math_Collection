@@ -1,0 +1,109 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.55cm, y=1.2cm, >=stealth, every node/.style={font=\small}]
+    % 優勝がまだ決まらない場合だけをたどる．
+    \tikzset{
+      team A/.style={circle, draw=blue!85!black, line width=1.2pt, fill=white, minimum size=7mm, inner sep=0pt},
+      team B/.style={circle, draw=teal!85!black, line width=1.2pt, fill=white, minimum size=7mm, inner sep=0pt},
+      team C/.style={circle, draw=orange!90!black, line width=1.2pt, fill=white, minimum size=7mm, inner sep=0pt}
+    }
+    \foreach \n/\x in {1/0,2/1.4,3/2.8,4/4.2}
+    \node[font=\footnotesize] at (\x,1.55) {第\n 試合};
+    \node[left, font=\footnotesize] at (-0.35,0.8) {$A$が先勝};
+    \node[left, font=\footnotesize] at (-0.35,-0.55) {$B$が先勝};
+    \node[team A] (a1) at (0,0.8) {$A$};
+    \node[team C] (c2a) at (1.4,0.8) {$C$};
+    \node[team B] (b3a) at (2.8,0.8) {$B$};
+    \node[team A] (a4) at (4.2,0.8) {$A$};
+    \node[team B] (b1) at (0,-0.55) {$B$};
+    \node[team C] (c2b) at (1.4,-0.55) {$C$};
+    \node[team A] (a3b) at (2.8,-0.55) {$A$};
+    \node[team B] (b4) at (4.2,-0.55) {$B$};
+    \node (morea) at (5.3,0.8) {$\cdots$};
+    \node (moreb) at (5.3,-0.55) {$\cdots$};
+    \draw[->, thick, gray!80!black] (a1) -- (c2a);
+    \draw[->, thick, gray!80!black] (c2a) -- (b3a);
+    \draw[->, thick, gray!80!black] (b3a) -- (a4);
+    \draw[->, thick, gray!80!black] (a4) -- (morea);
+    \draw[->, thick, gray!80!black] (b1) -- (c2b);
+    \draw[->, thick, gray!80!black] (c2b) -- (a3b);
+    \draw[->, thick, gray!80!black] (a3b) -- (b4);
+    \draw[->, thick, gray!80!black] (b4) -- (moreb);
+    \node[font=\footnotesize] at (2.1,-1.35) {いずれも同じチームが次戦も勝てば優勝};
+  \end{tikzpicture}
+  \caption{優勝が決まらない場合の勝者の並び}
+  \label{fig:game_winners}
+\end{figure}
+
+優勝が決まらない間は前試合の勝者が次の試合で負けることが繰り返される．
+従って，$1$試合目の勝者がAかBかに応じて以下のいずれかとなる．
+
+\begin{itemize}
+  \item 1試合目の勝者がA: 勝者の列は$A,C,B,A,C,B,\ldots$
+  \item 1試合目の勝者がB: 勝者の列は$B,C,A,B,C,A,\ldots$
+\end{itemize}
+
+\paragraph{(1)}
+
+Aが$n$試合目に優勝するには$n-1,n$試合目で連続で$A$が勝利すれば良い．
+勝者の列を考えるとこうなるのは$1$試合目にAが買った場合は$n\equiv 2\pmod{3}$，$2$試合目にAが買った場合は$n\equiv 1\pmod{3}$である．
+
+すなわち$n \equiv 1,2 \pmod{3}$の時であり，それぞれの確率は$\left(\dfrac{1}{2}\right)^n$である．以上より求める確率$P_n$は
+\begin{align}
+  P_n
+  =
+  \begin{dcases}
+    2^{-n}&(n\equiv1,2\pmod3),\\
+    0&(n\equiv0\pmod3)
+  \end{dcases} \quad (n \ge 2)
+\end{align}
+である．
+
+\paragraph{(2)}
+
+$3m$試合までにAが優勝し，かつ最後にB,Cに勝つ確率をそれぞれ$b_m,c_m$とすると，求める条件付き確率は$\dfrac{b_m}{b_m+c_m}$である．
+
+$A$が優勝する時の最後の対戦相手は，
+
+\begin{itemize}
+  \item 試合数が$n=3j+1$の時B: 確率$1/2^{3j+1}$
+  \item 試合数が$n=3j+2$の時C: 確率$1/2^{3j+2}$
+\end{itemize}
+
+となるから，$b_m,c_m$は$j$の下限に気をつけて
+\begin{align}
+  b_m
+  & = \sum_{j=1}^{m-1}\left(\dfrac{1}{2}\right)^{3j+1} \\
+  & = \dfrac{1}{16}\left[\dfrac{1-(1/8)^{m-1}}{1-1/8}\right] \\
+  & = \dfrac{1}{14}\left[1-(1/8)^{m-1}\right]
+\end{align}
+および
+\begin{align}
+  c_m
+  & = \sum_{j=0}^{m-1}\left(\dfrac{1}{2}\right)^{3j+2} \\
+  & = \dfrac{1}{4}\left[\dfrac{1-(1/8)^{m}}{1-1/8}\right] \\
+  & = \dfrac{2}{7}\left[1-(1/8)^{m}\right]
+\end{align}
+である．よってこれらの和は
+\begin{align}
+  b_m + c_m
+  &= \dfrac{1}{14}\left[1-(1/8)^{m-1}\right] + \dfrac{2}{7}\left[1-(1/8)^{m}\right] \\
+  &= \dfrac{1}{14}\left[5-12(1/8)^{m}\right]
+\end{align}
+となり，求める条件付き確率は
+\begin{align}
+  \dfrac{b_m}{b_m+c_m}
+  &= \dfrac{\left[1-(1/8)^{m-1}\right]}{5-12(1/8)^{m}} \\
+  &= \dfrac{8^{m}-8}{5\cdot8^m-12}
+\end{align}
+である．
+
+\end{document}
