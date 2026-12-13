@@ -1,0 +1,145 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.5cm,y=1.5cm,>=stealth,every node/.style={font=\small}]
+    % m=1, t=1/2 の例．f(P)=(3/2,1/2)，Q=(1,2)，f(Q)=(1/2,3/2)．
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (1,0);
+    \coordinate (FP) at (1.5,0.5);
+    \coordinate (Q) at (1,2);
+    \coordinate (FQ) at (0.5,1.5);
+    \draw[->,thick,gray!80!black] (-0.5,0)--(2.8,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.5)--(0,2.8) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black] (-0.4,-0.4)--(2.5,2.5) node[above right] {$l$};
+    \draw[densely dotted,thick,teal!85!black] (0.6,-0.4)--(2.7,1.7);
+    \draw[densely dotted,thick,red!85!black] (-0.4,0.6)--(1.7,2.7);
+    \draw[->,line width=1.3pt,teal!85!black] (P)--(FP);
+    \draw[->,line width=1.3pt,red!85!black] (Q)--(FQ);
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (O) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (FP) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (Q) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (FQ) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[below=2pt,text=teal!85!black] at (P) {$P(1,0)$};
+    \node[below right=2pt,text=teal!85!black] at (FP) {$f(P)$};
+    \node[above right=2pt,text=red!85!black] at (Q) {$Q$};
+    \node[above left=2pt,text=red!85!black] at (FQ) {$f(Q)$};
+  \end{tikzpicture}
+  \caption{直線$l$と点$P,Q$およびその像の位置関係}
+\end{figure}
+
+$x$をパラメータとして$f$は直線$l$上の各点$(x,mx)$の恒等写像だから，
+\begin{align}
+  A
+  \begin{pmatrix}x\\mx
+  \end{pmatrix}
+  =
+  \begin{pmatrix}x\\mx
+  \end{pmatrix}
+  \quad\therefore
+  A
+  \begin{pmatrix}1\\m
+  \end{pmatrix}
+  =
+  \begin{pmatrix}1\\m
+  \end{pmatrix} \label{eq:1}
+\end{align}
+である．
+また，$f(P)$は$P(1,0)$を通り$l$に平行な傾き$m$の直線上にあるから，ある実数$t$について
+\begin{align}
+  A
+  \begin{pmatrix}1\\0
+  \end{pmatrix}
+  =
+  \begin{pmatrix}1\\0
+  \end{pmatrix}
+  +t
+  \begin{pmatrix}1\\m
+  \end{pmatrix} \label{eq:2}
+\end{align}
+と書ける．\cref{eq:1,eq:2}に$A$の定義を代入して
+\begin{align}
+  \begin{dcases}
+    a+bm = 1 \\
+    c+dm = m \\
+    a = 1+t \\
+    c = tm
+  \end{dcases}
+  \quad\therefore
+  \begin{dcases}
+    a = 1+t \\
+    b = -\dfrac{t}{m} \\
+    c = tm \\
+    d = 1-t
+  \end{dcases}
+\end{align}
+である．従って
+\begin{align}
+  A=
+  \begin{pmatrix}
+    1+t&-\dfrac{t}{m}\\
+    mt&1-t
+  \end{pmatrix} \label{eq:3}
+\end{align}
+を得る．
+
+\paragraph{(1)}
+
+\cref{eq:3}より求める値は
+\begin{align}
+  ad-bc
+  &=(1+t)(1-t)-\left(-\dfrac{t}{m}\right)mt
+  =1
+\end{align}
+である．
+
+\paragraph{(2)}
+
+平面上の任意の点$Q(x,y)$に対して$R=f(Q)$とおいて$\overrightarrow{QR}$を計算する．
+まず
+\begin{align}
+  f(Q)
+  = A
+  \begin{pmatrix}
+    x\\y
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    ax+by \\
+    cx+dy
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    (1+t)x-\dfrac{t}{m}y \\
+    mtx+(1-t)y
+  \end{pmatrix}
+\end{align}
+だから$\overrightarrow{QR}$は
+\begin{align}
+  \overrightarrow{QR}
+  &=
+  \begin{pmatrix}
+    (1+t)x-\dfrac{t}{m}y -x \\
+    mtx+(1-t)y - y
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    t\left(x-y/m\right) \\
+    tm\left(x-y/m\right)
+  \end{pmatrix}
+  = t\left(x-y/m\right)
+  \begin{pmatrix}
+    1\\m
+  \end{pmatrix}
+\end{align}
+よりこれは$y=mx$と平行である．以上より$R=f(Q)$は$Q$を通り$\ell$に平行な直線上にうつる．
+よって題意は示された．\qed
+\end{document}
