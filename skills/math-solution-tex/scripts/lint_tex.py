@@ -1096,6 +1096,19 @@ def check_math_fullwidth(text):
     return errors
 
 
+def _find_math_punctuation_edits(raw):
+    """数式に直接書かれた全角の句読点だけを半角にする候補を返す。"""
+    protected = _mask_protected_regions(raw)
+    replacements = {'，': ',', '．': '.'}
+    edits = []
+    for pos, body in _iter_math_blocks(protected):
+        cleaned = _strip_math_text_commands(body)
+        for offset, ch in enumerate(cleaned):
+            if ch in replacements:
+                edits.append((pos + offset, pos + offset + 1, replacements[ch]))
+    return edits
+
+
 MISSING_MATH_COMMAND_RE = re.compile(
     r'(?<![A-Za-z\\])'
     r'(arcsin|arccos|arctan|limsup|liminf|sin|cos|tan|cot|sec|csc|'
@@ -1456,7 +1469,7 @@ def _mask_protected_regions(raw):
 
 
 def fix_text(raw, extra_edit_finders=()):
-    """Apply punctuation, bare-argument wrapping, fraction-style, vector-notation, reference-command, and equation-label fixes; preserve opaque TeX regions.
+    """Apply punctuation (including fullwidth punctuation in math), bare-argument wrapping, fraction-style, vector-notation, reference-command, and equation-label fixes; preserve opaque TeX regions.
 
     extra_edit_finders: 利用先固有の機械的な修正（関数 (masked, raw) -> [(start, end, replacement)]）。
     汎用の修正のあと、参照・ラベルの正規化の前に順に適用する。"""
@@ -1488,6 +1501,9 @@ def fix_text(raw, extra_edit_finders=()):
             end += 1
         punct_edits.append((m.start(), end, {',': '，', '.': '．'}[m.group()]))
     for start, end, replacement in sorted(punct_edits, reverse=True):
+        raw = raw[:start] + replacement + raw[end:]
+
+    for start, end, replacement in sorted(_find_math_punctuation_edits(raw), reverse=True):
         raw = raw[:start] + replacement + raw[end:]
 
     vec_edits = _find_vector_edits(_mask_protected_regions(raw))

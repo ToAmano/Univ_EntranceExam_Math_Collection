@@ -82,6 +82,36 @@ def test_cli_diff_and_fix(tmp_path):
     assert '\\begin{align}' in source.read_text(encoding='utf-8')
 
 
+def test_fix_math_fullwidth_punctuation_only_outside_text_regions():
+    source = r'''\begin{document}
+本文，説明． $x，y．+\text{注記，説明．}+\mathrm{名前，説明．}$
+\begin{align}
+  a，b． &= 1 % コメント，句点．
+  \begin{dcases*}x = 1 & 条件，説明．\end{dcases*}
+\end{align}
+\begin{tikzpicture}\node {$x，y．$};\end{tikzpicture}
+\begin{verbatim}$x，y．$\end{verbatim}
+\newcommand{\foo}{$x，y．$}
+\end{document}
+'''
+    expected = source.replace('$x，y．+\\text', '$x,y.+\\text').replace('  a，b． &=', '  a,b. &=')
+    assert lint.fix_text(source) == expected
+    assert lint.fix_text(expected) == expected
+
+
+def test_cli_diff_and_fix_math_fullwidth_punctuation(tmp_path):
+    source = tmp_path / 'a.tex'
+    original = '\\begin{document}\n$x，y．+\\text{注，記．}$\n\\end{document}\n'
+    source.write_text(original, encoding='utf-8')
+    preview = run('--diff', str(source), cwd=tmp_path)
+    assert preview.returncode == 1
+    assert '+$x,y.+\\text{注，記．}$' in preview.stdout
+    assert source.read_text(encoding='utf-8') == original
+    fixed = run('--fix', str(source), cwd=tmp_path)
+    assert fixed.returncode == 0
+    assert source.read_text(encoding='utf-8') == original.replace('x，y．', 'x,y.')
+
+
 def test_cli_rules_option(tmp_path):
     source = tmp_path / 'solution.tex'
     source.write_text(DOC, encoding='utf-8')
