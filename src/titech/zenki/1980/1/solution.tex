@@ -1,0 +1,205 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.5cm,y=1.5cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (Qminus) at (-1,-1);
+    \coordinate (Qzero) at (0,0);
+    \coordinate (P) at (1,1);
+    \draw[->,thick,gray!80!black] (-1.6,0)--(1.65,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-2.15)--(0,2.2) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (Qminus)--(-1,0);
+    \draw[densely dotted,thick,gray!70!black] (Qminus)--(0,-1);
+    \draw[densely dotted,thick,gray!70!black] (P)--(1,0);
+    \draw[densely dotted,thick,gray!70!black] (P)--(0,1);
+    \draw[line width=1.3pt,blue!85!black] (-1.5,-1.5)--(1.5,1.5)
+    node[below right] {$y=x$};
+    \draw[line width=1.3pt,teal!85!black,domain=-1.25:1.25,samples=100]
+    plot (\x,{\x*\x*\x}) node[above right] {$y=x^3$};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (Qminus) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (Qzero) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (P) {};
+    \node[above left=2pt,text=red!85!black] at (Qminus) {$Q_{-1}(-1,-1)$};
+    \node[above left=2pt,text=red!85!black] at (Qzero) {$Q_0(0,0)$};
+    \node[below right=2pt,text=blue!85!black] at (P) {$P(1,1)$};
+  \end{tikzpicture}
+  \caption{直線$y=x$と曲線$y=x^3$の交点．}
+\end{figure}
+
+大文字で表される点$X$に対して小文字$\vec{x}$でその位置ベクトルを表す．
+すると題意より
+\begin{align}
+  B\vec{p} = \vec{q}
+  \quad
+  B
+  \begin{pmatrix}
+    1\\1
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    t\\t^3
+  \end{pmatrix} \quad (t \neq 1) \label{eq:1}
+\end{align}
+である．$AB=BA$の右から$\vec{p}$を作用させると
+\begin{align}
+  AB\vec{p}=BA\vec{p} \label{eq:2}
+\end{align}
+であり，右辺に$A$を具体的に代入すると
+\begin{align}
+  A\vec{p}
+  =
+  \begin{pmatrix}
+    3 & -2 \\
+    -2 & 3
+  \end{pmatrix}
+  \begin{pmatrix}
+    1\\1
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    1\\1
+  \end{pmatrix}
+  = \vec{p}\label{eq:3}
+\end{align}
+となり$\vec{p}$は$A$の固有ベクトルの一つである．
+よって\cref{eq:1,eq:3}を\cref{eq:2}に代入して
+\begin{align}
+  A
+  \begin{pmatrix}
+    t\\t^3
+  \end{pmatrix}
+  =B
+  \begin{pmatrix}
+    1\\1
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    t\\t^3
+  \end{pmatrix}
+\end{align}
+である．すなわち$
+\begin{pmatrix}t\\t^3
+\end{pmatrix}$は零ベクトルか固有値$1$の$A$の固有ベクトル（の定数倍）である．前者は$t=0$の時で，後者は$t=t^3$および$t\neq1$より$t=-1$の時である．以上から求める$t$は
+\begin{align}
+  t = 0, -1
+\end{align}
+の時である．
+
+\paragraph{(2)}
+
+平面上の点を$R(X,Y)$として，
+題意より$\vec{r}=B\vec{r}$なる$R$の集合が直線になるケースを考える．
+この時$\vec{r}$は零ベクトルまたは$B$の固有値$1$の固有ベクトル（の定数倍）である．
+まず後者の場合を考える．$AB=BA$より$A$と$B$は固有ベクトルを共有する．
+具体的に$A$を対角化すると固有値は
+\begin{align}
+  \lambda_1 = 1, \quad
+  \lambda_2 = 5
+\end{align}
+である．対応する固有ベクトルは
+\begin{align}
+  \vec{v}_1 =
+  \begin{pmatrix}1\\1
+  \end{pmatrix},
+  \quad
+  \vec{v}_2 =
+  \begin{pmatrix}1\\-1
+  \end{pmatrix}
+\end{align}
+である．(1)より$\vec{v}_1$は$B$の固有値$1$のベクトルではないから$\vec{v}_2$が固有値$1$で
+\begin{align}
+  B\vec{v}_2 = \vec{v}_2
+\end{align}
+となる．この時パラメータ$p$として$\vec{r}=p\vec{v}_2$となるがこれは零ベクトルも含んで全ての場合を含みかつ直線$y=-x$を表して十分である．以上から，(1)で$t=-1,0$の場合を考えてそれぞれ
+\begin{align}
+  \begin{dcases}
+    B\vec{v}_1 = -\vec{v}_1 \\
+    B\vec{v}_2 = \vec{v}_2
+  \end{dcases}
+  \lor
+  \begin{dcases}
+    B\vec{v}_1 = 0\vec{v}_1 \\
+    B\vec{v}_2 = \vec{v}_2
+  \end{dcases}
+\end{align}
+である．それぞれの場合を考える．
+
+\subparagraph{$t=-1$の時}
+
+この時は$B$の固有値は$1,-1$でそれぞれの固有値は$\vec{v}_2,\vec{v}_1$だから$P=(\vec{v}_2,\vec{v}_1)$として
+\begin{align}
+  P^{-1}BP =
+  \begin{pmatrix}1&0\\0&-1
+  \end{pmatrix}
+\end{align}
+となる．よって右から$P^{-1}$，左から$P$をかけると
+\begin{align}
+  B
+  &= P
+  \begin{pmatrix}1&0\\0&-1
+  \end{pmatrix}P^{-1} \\
+  &=
+  \begin{pmatrix}1&1\\-1&1
+  \end{pmatrix}
+  \begin{pmatrix}1&0\\0&-1
+  \end{pmatrix}\dfrac{1}{2}
+  \begin{pmatrix}1&-1\\1&1
+  \end{pmatrix} \\
+  &=
+  \begin{pmatrix}0&-1\\-1&0
+  \end{pmatrix}
+\end{align}
+となる．
+
+\subparagraph{$t=0$の時}
+
+この時は$B$の固有値は$1,0$でそれぞれの固有値は$\vec{v}_2,\vec{v}_1$だから
+\begin{align}
+  P^{-1}BP =
+  \begin{pmatrix}1&0\\0&0
+  \end{pmatrix}
+\end{align}
+となる．よって右から$P^{-1}$，左から$P$をかけると
+\begin{align}
+  B
+  &= P
+  \begin{pmatrix}1&0\\0&-1
+  \end{pmatrix}P^{-1} \\
+  &=
+  \begin{pmatrix}1&1\\-1&1
+  \end{pmatrix}
+  \begin{pmatrix}1&0\\0&0
+  \end{pmatrix}\dfrac{1}{2}
+  \begin{pmatrix}1&-1\\1&1
+  \end{pmatrix} \\
+  &=\dfrac{1}{2}
+  \begin{pmatrix}1&-1\\-1&1
+  \end{pmatrix}
+\end{align}
+となる．
+\casesend
+
+以上より求める$B$は
+\begin{align}
+  B
+  =
+  \begin{dcases}
+    \dfrac{1}{2}
+    \begin{pmatrix}
+      1&-1\\
+      -1&1
+    \end{pmatrix} \ (t=0),\quad
+    \begin{pmatrix}0&-1\\-1&0
+    \end{pmatrix} \ (t=-1)
+  \end{dcases}
+\end{align}
+である．いずれも固定点全体は直線$y=-x$である．\qed
+\end{document}
