@@ -5,37 +5,149 @@
 \end{oframed}
 
 {\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm, every node/.style={font=\small}]
+    % 図示用に a=6/5 とし，AB=AC=1 を長さ3cmで表す．
+    \coordinate (A) at (0,2.4);
+    \coordinate (B) at (-1.8,0);
+    \coordinate (C) at (1.8,0);
+    \draw[blue!85!black, line width=1.3pt] (A) -- (B) -- (C) -- cycle;
+    \pic[draw=gray!80!black, angle radius=7mm] {angle=B--A--C};
+    \pic[draw=gray!80!black, angle radius=7mm] {angle=C--B--A};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (A) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (B) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (C) {};
+    \node[above=3pt] at (A) {$A$};
+    \node[below left=3pt] at (B) {$B$};
+    \node[below right=3pt] at (C) {$C$};
+    \node[fill=white, inner sep=1pt] at (-1.06,1.31) {$1$};
+    \node[fill=white, inner sep=1pt] at (1.06,1.31) {$1$};
+    \node[below=5pt] at (0,0) {$a$};
+    \node[fill=white, inner sep=1pt] at (0,1.85) {$\alpha$};
+    \node[fill=white, inner sep=1pt] at (-1.20,0.24) {$\beta$};
+  \end{tikzpicture}
+  \caption{$AB=AC=1,\ BC=a$の三角形}
+\end{figure}
+
 $\triangle ABC$を$AB=AC=1$，$BC=a$（$0<a<2$），$\angle CAB=\alpha$，$\angle ABC=\beta$とする．周上の2点$P,Q$を結ぶ線分が$\triangle ABC$の面積を2等分するとき，$P,Q$の位置は対称性から次の2通りに帰着できる．
 
 \subparagraph{$1^\circ$ $P,Q$が辺$AB,AC$上にある場合}
 
-$AP=x,\ AQ=y$（$0<x,y\le1$）とおく．$\triangle APQ$が$\triangle ABC$の面積の半分の時，
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm, every node/.style={font=\small}]
+    % a=6/5，AP/AB=4/5，AQ/AC=5/8 とし，AP\cdot AQ=1/2 とする．
+    \coordinate (A) at (0,2.4);
+    \coordinate (B) at (-1.8,0);
+    \coordinate (C) at (1.8,0);
+    \coordinate (P) at ($(A)!0.8!(B)$);
+    \coordinate (Q) at ($(A)!0.625!(C)$);
+    \fill[pattern=north east lines, pattern color=blue!60!black] (A) -- (P) -- (Q) -- cycle;
+    \draw[blue!85!black, line width=1.3pt] (A) -- (B) -- (C) -- cycle;
+    \draw[red!85!black, line width=1.4pt] (P) -- (Q);
+    \pic[draw=gray!80!black, angle radius=7mm] {angle=B--A--C};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (A) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (B) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (C) {};
+    \node[circle, fill=red!85!black, inner sep=1.2pt] at (P) {};
+    \node[circle, fill=red!85!black, inner sep=1.2pt] at (Q) {};
+    \node[above=3pt] at (A) {$A$};
+    \node[below left=3pt] at (B) {$B$};
+    \node[below right=3pt] at (C) {$C$};
+    \node[left=4pt] at (P) {$P$};
+    \node[right=4pt] at (Q) {$Q$};
+    \node[fill=white, inner sep=1pt] at (-0.96,1.26) {$x$};
+    \node[fill=white, inner sep=1pt] at (0.78,1.48) {$y$};
+    \node[fill=white, inner sep=1pt] at (0,1.85) {$\alpha$};
+  \end{tikzpicture}
+  \caption{$P,Q$が辺$AB,AC$上にある場合（斜線部が面積の半分）}
+\end{figure}
+
+上図のように$AP=x,\ AQ=y$（$0<x,y\le1$）とおく．$\triangle APQ$が$\triangle ABC$の面積の半分の時，
 \begin{align}
-  xy=\dfrac{1}{2} \quad\cdots\text{①}
+  xy=\dfrac{1}{2} \label{eq:1}
 \end{align}
-$\triangle APQ,\ \triangle ABC$に余弦定理を用いて
+が成り立つ．$\triangle APQ,\ \triangle ABC$に余弦定理を用いて
 \begin{align}
-  PQ^2=x^2+y^2-2xy\cos\alpha,\qquad a^2=1+1-2\cos\alpha
+  &
+  \begin{dcases}
+    |PQ|^2 = |AP|^2+|AQ|^2-2|AP||AQ|\cos\angle BAC \\
+    |BC|^2 = |AB|^2+|AC|^2-2|AB||AC|\cos\angle BAC
+  \end{dcases} \\
+  \therefore
+  &
+  \begin{dcases}
+    PQ^2=x^2+y^2-2xy\cos\alpha \\
+    a^2=1+1-2\cos\alpha
+  \end{dcases} \label{eq:2}
 \end{align}
-後者から$\cos\alpha=\dfrac{2-a^2}{2}$，これと①を前者に代入して
+を得る．第二式から
 \begin{align}
-  PQ^2=x^2+y^2-2xy\cdot\dfrac{2-a^2}{2}=x^2+y^2-\dfrac{2-a^2}{2} \quad\cdots\text{②}
+  \cos\alpha=\dfrac{2-a^2}{2}
 \end{align}
-（①より$2xy=1$を用いた．）①，$0<x,y\le1$のもとで$x^2+y^2$を最小化する．相加相乗平均から$x^2+y^2\ge2xy=1$，等号は$x=y$の時．①とあわせて$x=y=1/\sqrt{2}$（$\le1$をみたす）で最小値$x^2+y^2=1$をとる．②より
+だから，\cref{eq:1}と合わせて\cref{eq:2}の第一式に代入すると
 \begin{align}
-  \min PQ^2=1-\dfrac{2-a^2}{2}=\dfrac{a^2}{2}
+  |PQ|^2=x^2+y^2-\dfrac{2-a^2}{2}
 \end{align}
+となる．この$0<x,y\le1$のもとでの最小値を求めれば良い．
+AM-GM不等式および\cref{eq:1}から
+\begin{align}
+  x^2+y^2\ge2xy=1
+\end{align}
+で等号成立は$x=y$つまり\cref{eq:1}と合わせて$x=y=1/\sqrt{2}$の時である．
+これは$0<x,y\le1$を満たして十分だから，この時$x^2+y^2$は最小値$1$をとり，$|PQ|^2$の最小値は
+\begin{align}
+  \min |PQ|^2=1-\dfrac{2-a^2}{2}=\dfrac{a^2}{2} \label{eq:3}
+\end{align}
+である．
 
 \subparagraph{$2^\circ$ $P,Q$が辺$AB,BC$上にある場合}（$AC,BC$上の場合も対称性から同じ結論になる）
 
-$BP=x$（$0<x\le1$），$BQ=y$（$0<y\le a$）とおく．$\triangle BPQ$が半分の面積の時，$\triangle ABC$の面積が$\dfrac{1}{2}\cdot1\cdot a\sin\beta$であることから
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm, every node/.style={font=\small}]
+    % a=6/5，BP/BA=4/5，BQ/BC=5/8 とし，BP\cdot BQ=a/2 とする．
+    \coordinate (A) at (0,2.4);
+    \coordinate (B) at (-1.8,0);
+    \coordinate (C) at (1.8,0);
+    \coordinate (P) at ($(B)!0.8!(A)$);
+    \coordinate (Q) at ($(B)!0.625!(C)$);
+    \fill[pattern=north east lines, pattern color=blue!60!black] (B) -- (P) -- (Q) -- cycle;
+    \draw[blue!85!black, line width=1.3pt] (A) -- (B) -- (C) -- cycle;
+    \draw[red!85!black, line width=1.4pt] (P) -- (Q);
+    \pic[draw=gray!80!black, angle radius=7mm] {angle=C--B--A};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (A) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (B) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (C) {};
+    \node[circle, fill=red!85!black, inner sep=1.2pt] at (P) {};
+    \node[circle, fill=red!85!black, inner sep=1.2pt] at (Q) {};
+    \node[right=5pt] at (A) {$A$};
+    \node[below left=3pt] at (B) {$B$};
+    \node[below right=3pt] at (C) {$C$};
+    \node[above left=3pt] at (P) {$P$};
+    \node[above right=3pt] at (Q) {$Q$};
+    \node[fill=white, inner sep=1pt] at (-1.08,1.04) {$x$};
+    \node[fill=white, inner sep=1pt] at (-0.68,-0.10) {$y$};
+    \node[fill=white, inner sep=1pt] at (-1.22,0.22) {$\beta$};
+  \end{tikzpicture}
+  \caption{$P,Q$が辺$AB,BC$上にある場合（斜線部が面積の半分）}
+\end{figure}
+
+図のように$BP=x$（$0<x\le1$），$BQ=y$（$0<y\le a$）とおく．$\triangle BPQ$が半分の面積の時，$\triangle ABC$の面積が$\dfrac{1}{2}\cdot1\cdot a\sin\beta$であることから
 \begin{align}
-  xy=\dfrac{a}{2} \quad\cdots\text{④}
+  xy=\dfrac{a}{2} \label{eq:4}
 \end{align}
-$\triangle BPQ,\ \triangle ABC$に余弦定理を用いて
+である．$\triangle BPQ,\ \triangle ABC$に余弦定理を用いて
 \begin{align}
-  PQ^2=x^2+y^2-2xy\cos\beta,\qquad 1=1+a^2-2a\cos\beta
+  \begin{dcases}
+    |PQ|^2=x^2+y^2-2xy\cos\beta \\
+    1=1+a^2-2a\cos\beta
+  \end{dcases}
 \end{align}
+である．
+
 後者から$\cos\beta=\dfrac{a}{2}$，④とあわせて
 \begin{align}
   PQ^2=x^2+y^2-2xy\cdot\dfrac{a}{2}=x^2+y^2-\dfrac{a^2}{2} \quad\cdots\text{⑤}
@@ -49,24 +161,24 @@ $\triangle BPQ,\ \triangle ABC$に余弦定理を用いて
 ⑤とあわせて
 \begin{align}
   \min PQ^2=
-  \begin{cases}\displaystyle
+  \begin{dcases}\displaystyle
     \dfrac{1}{2}a^2+\dfrac{1}{4} & \left(0<a\le\dfrac{1}{2}\right)\\[2mm]
     -\dfrac{1}{2}a^2+a & \left(\dfrac{1}{2}\le a<2\right)
-  \end{cases}
+  \end{dcases}
 \end{align}
 \casesend
 
-\textbf{比較} $1^\circ$の$a^2/2$と$2^\circ$を比較する．$0<a\le1/2$では$2^\circ=a^2/2+1/4>a^2/2=1^\circ$．$1/2\le a<2$では
+最後に$1^\circ$の$a^2/2$と$2^\circ$を比較する．$0<a\le1/2$では$2^\circ=a^2/2+1/4>a^2/2=1^\circ$．$1/2\le a<2$では
 \begin{align}
   2^\circ-1^\circ=\left(-\dfrac{a^2}{2}+a\right)-\dfrac{a^2}{2}=a(1-a)
 \end{align}
 であり，$1/2\le a<1$で$\ge0$（$1^\circ$が小さい），$1<a<2$で$<0$（$2^\circ$が小さい），$a=1$で等しい．以上より，どちらの場合も$0<a\le1$では$1^\circ$（$PQ^2=a^2/2$）が，$1\le a<2$では$2^\circ$（$PQ^2=-a^2/2+a$）が全体の最小値を与える．したがって，もとめる線分の最小値は
 \begin{align}
   \min PQ=
-  \begin{cases}\displaystyle
+  \begin{dcases}\displaystyle
     \dfrac{\sqrt{2}}{2}\,a & (0<a\le1)\\[2mm]
     \sqrt{-\dfrac{1}{2}a^2+a} & (1\le a<2)
-  \end{cases}
+  \end{dcases}
 \end{align}
 
 \newpage
