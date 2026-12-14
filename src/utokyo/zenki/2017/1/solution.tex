@@ -1,0 +1,106 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+与えられた関数
+\begin{align}
+  \begin{dcases}
+    f(\theta)=\cos3\theta+a\cos2\theta+b\cos\theta \\
+    g(\theta)=\dfrac{f(\theta)-f(0)}{\cos\theta-1}
+  \end{dcases} \label{eq:1}
+\end{align}
+について考える．
+
+\paragraph{(1)}
+
+倍角公式と三倍角の公式より$x=\cos\theta$とおくと
+\begin{align}
+  \begin{dcases}
+    \cos2\theta=2x^2-1 \\
+    \cos3\theta=4x^3-3x
+  \end{dcases}
+\end{align}
+なので\cref{eq:1}に代入するとまず$f(\theta)$は
+\begin{align}
+  f(\theta)
+  & = (4x^3-3x)+a(2x^2-1)+bx \\
+  & = 4x^3+2ax^2+(b-3)x-a \label{eq:2}
+\end{align}
+である．さらにこれを\cref{eq:1}に代入して$g(\theta)$は
+\begin{align}
+  g(\theta)
+  & = \dfrac{4x^3+2ax^2+(b-3)x-a-(1+a+b)}{x-1} \\
+  & = \dfrac{4x^3+2ax^2+(b-3)x-(1+b)}{x-1} \\
+  & = \dfrac{(x-1)(4x^2+(4+2a)x+(1+2a+b))}{x-1} \\
+  & = 4x^2+(4+2a)x+(1+2a+b)
+\end{align}
+である．
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=3cm,y=0.7cm,>=stealth,every node/.style={font=\small}]
+    % 頂点の位置の一例：a=-3, b=21/4 とすると g=4(x-1/4)^2．
+    \coordinate (L) at (-1,6.25);
+    \coordinate (V) at (0.25,0);
+    \coordinate (R) at (1,2.25);
+    \draw[->,thick,gray!80!black] (-1.4,0)--(1.5,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.35)--(0,6.8) node[above] {$g$};
+    \draw[densely dotted,thick,gray!70!black] (L)--(-1,0);
+    \draw[densely dotted,thick,gray!70!black] (R)--(1,0);
+    \draw[line width=1.3pt,blue!85!black]
+    plot[domain=-1:1,samples=100] (\x,{4*(\x-0.25)*(\x-0.25)});
+    \node[circle,draw=blue!85!black,thick,fill=white,inner sep=1.5pt] at (L) {};
+    \node[circle,draw=blue!85!black,thick,fill=white,inner sep=1.5pt] at (R) {};
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (V) {};
+    \node[below=2pt] at (-1,0) {$-1$};
+    \node[below=2pt] at (1,0) {$1$};
+    \node[below=3pt] at (V) {$-\frac{a+2}{4}$};
+    \node[above right=2pt] at (V) {$g=0$};
+  \end{tikzpicture}
+  \caption{$-1<x<1$の内点で$g$が最小値$0$をとる様子}
+\end{figure}
+
+$0<\theta<\pi$では$-1<x<1$である．$g(\theta)$は$x$についての下に凸な二次関数だから，
+この区間で最小値$0$をとる条件は判別式$D$として
+\begin{align}
+  &
+  \begin{dcases}
+    \text{軸}: -1 < -\dfrac{a+2}{4} < 1 \\
+    \text{判別式}: D = 0
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    \text{軸}: -4 < a+2 < 4 \\
+    \text{判別式}: (2+a)^2-4(1+2a+b)=0
+  \end{dcases} \\
+  \therefore
+  &
+  \begin{dcases}
+    \text{軸}: -6 < a < 2 \\
+    \text{判別式}: b = \dfrac{1}{4}a^2-a
+  \end{dcases}
+\end{align}
+である．これを図示すると下図太線部（両端は含まない）である．
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=0.65cm,y=0.18cm]
+    \draw[->] (-7,0)--(3,0) node[right] {$a$};
+    \draw[->] (0,-2)--(0,16) node[above] {$b$};
+    \draw[thick,domain=-6:2,samples=80] plot (\x,{\x*\x/4-\x});
+    \node[circle,draw,fill=white,inner sep=2pt] at (-6,15) {};
+    \node[circle,draw,fill=white,inner sep=2pt] at (2,-1) {};
+    \node[below] at (-6,0) {$-6$};
+    \node[above] at (2,0) {$2$};
+  \end{tikzpicture}
+  \caption{条件を満たす$(a,b)$の範囲}
+\end{figure}
+である．
+
+\end{document}
