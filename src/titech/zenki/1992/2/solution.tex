@@ -1,0 +1,108 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=3.5cm,y=3.5cm,>=stealth,every node/.style={font=\small}]
+    % a=2 の場合の一例：X=(1,0), X'=f(X)=(2,1)．
+    % H=(1/2,1/2), H'=(3/2,3/2) で |XH|=|X'H'|=1/sqrt(2)．
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (1,1);
+    \coordinate (X) at (1,0);
+    \coordinate (H) at (0.5,0.5);
+    \coordinate (Xprime) at (2,1);
+    \coordinate (Hprime) at (1.5,1.5);
+    \draw[->,thick,gray!80!black] (-0.15,0)--(2.35,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.12)--(0,1.9) node[above] {$y$};
+    \draw[line width=1.2pt,blue!85!black] (-0.08,-0.08)--(1.85,1.85)
+    node[above right] {$OP\colon y=x$};
+    \draw[densely dotted,thick,gray!70!black] (X)--(H);
+    \draw[densely dotted,thick,gray!70!black] (Xprime)--(Hprime);
+    \draw[thick,gray!70!black] ($(H)+(0.07,0.07)$)--($(H)+(0.14,0)$)
+    --($(H)+(0.07,-0.07)$);
+    \draw[thick,gray!70!black] ($(Hprime)+(0.07,0.07)$)
+    --($(Hprime)+(0.14,0)$)--($(Hprime)+(0.07,-0.07)$);
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (O) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (X) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (Xprime) {};
+    \node[circle,fill=gray!70!black,inner sep=1.2pt] at (H) {};
+    \node[circle,fill=gray!70!black,inner sep=1.2pt] at (Hprime) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[above left=2pt] at (P) {$P(1,1)$};
+    \node[below=2pt] at (X) {$X$};
+    \node[right=3pt] at (Xprime) {$X'$};
+    \node[above left=2pt] at (H) {$H$};
+    \node[above left=2pt] at (Hprime) {$H'$};
+    \node[below left=2pt] at ($(X)!0.5!(H)$) {$|XH|$};
+    \node[below right=2pt] at ($(Xprime)!0.5!(Hprime)$) {$|X'H'|$};
+  \end{tikzpicture}
+  \caption{点$X$とその像$X'$から直線$OP$への距離が等しい場合の一例}
+\end{figure}
+
+大文字で表される点$X$に対してその位置ベクトルを小文字$\vec{x}$で表す．
+条件（1）より$\vec{p}=
+\begin{pmatrix}1\\1
+\end{pmatrix}$は$A$の固有値$1$の固有ベクトルである：
+\begin{align}
+  A\vec{p} = \vec{p}. \label{eq:1}
+\end{align}
+
+次に条件（2）について考える．直線$OP$の方程式は$y=x$だから$X(x,y), X'(x',y')$からの距離はそれぞれ
+\begin{align}
+  \begin{dcases}
+    |XH|= \dfrac{|x-y|}{\sqrt{2}} \\
+    |X'H'| = \dfrac{|x'-y'|}{\sqrt{2}}
+  \end{dcases}
+\end{align}
+である．これらが等しいから任意の$X$について
+\begin{align}
+  |x-y| = |x'-y'| \label{eq:2}
+\end{align}
+である．
+
+\cref{eq:1,eq:2}に$A$の要素を代入すると
+\begin{align}
+  &
+  \begin{dcases}
+    a+b=1,\qquad c+d=1 \\
+    |x-y| = |(ax+by)-(cx+dy)|
+  \end{dcases}\label{eq:3}
+\end{align}
+である．第一式から$b=1-a,d=1-c$として第二式に代入すると
+\begin{align}
+  |x-y| = |(a-c)(x-y)|
+\end{align}
+である．これが任意の$x,y$で成り立つから
+\begin{align}
+  |a-c| = 1 \quad\therefore a-c = \pm 1
+\end{align}
+である．これを\cref{eq:3}に代入すると
+\begin{align}
+  \begin{dcases}
+    b = 1-a \\
+    c = a \mp 1 \\
+    d = 1-c = -a +1 \mp 1
+  \end{dcases}
+\end{align}
+だから求める行列$A$は
+\begin{align}
+  A=
+  \begin{pmatrix}
+    a&1-a\\
+    a-1&2-a
+  \end{pmatrix}
+  \quad\text{または}\quad
+  A=
+  \begin{pmatrix}
+    a&1-a\\
+    a+1&-a
+  \end{pmatrix}
+\end{align}
+である．いずれも条件(1)，(2)を満たす．\qed
+\end{document}
