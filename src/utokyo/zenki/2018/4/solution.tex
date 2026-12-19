@@ -1,0 +1,117 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  % a=2, b=-14 の例．3実根はおよそ -3.943, 1.391, 2.552．
+  \begin{tikzpicture}[x=1.08cm,y=0.18cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (A) at (-2,16);
+    \coordinate (B) at (2,-16);
+    \coordinate (P) at (-3.94338,-14);
+    \coordinate (Q) at (1.39091,-14);
+    \coordinate (R) at (2.55247,-14);
+    \draw[->,thick,gray!80!black] (-4.4,0)--(4.0,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-21)--(0,19) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (A)--(-2,0);
+    \draw[densely dotted,thick,gray!70!black] (B)--(2,0);
+    \draw[densely dotted,thick,gray!70!black] (1,0)--(1,-11);
+    \draw[densely dotted,thick,gray!70!black] (1,-11)--(0,-11);
+    \draw[line width=1.3pt,blue!85!black,domain=-4.13:3.8,samples=160]
+    plot (\x,{(\x)^3-12*\x});
+    \draw[line width=1.2pt,teal!85!black] (-4.18,-14)--(3.75,-14);
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (A) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (B) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (1,-11) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (P) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (Q) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (R) {};
+    \node[above right=2pt,blue!85!black,fill=white,inner sep=1pt] at (A) {$(-a,2a^3)$};
+    \node[below right=2pt,blue!85!black,fill=white,inner sep=1pt] at (B) {$(a,-2a^3)$};
+    \node[above left=2pt,fill=white,inner sep=1pt] at (P) {$\alpha$};
+    \node[above=4pt,fill=white,inner sep=1pt] at (Q) {$\beta$};
+    \node[above right=2pt,fill=white,inner sep=1pt] at (R) {$\gamma$};
+    \node[below left=2pt,teal!85!black,fill=white,inner sep=1pt] at (0,-14) {$b$};
+    \node[left=3pt,fill=white,inner sep=1pt] at (0,-11) {$f(1)=1-3a^2$};
+    \node[above=2pt,fill=white,inner sep=1pt] at (1,0) {$1$};
+    \node[above=2pt] at (-2,0) {$-a$};
+    \node[above=2pt] at (2,0) {$a$};
+  \end{tikzpicture}
+  \caption{3実根と中間の根 $\beta>1$ の関係}
+\end{figure}
+
+与えられた関数
+\begin{align}
+  f(x) = x^3 -3a^2x \quad (a>0)
+\end{align}
+について考える．一階微分は
+\begin{align}
+  f'(x)=3(x^2-a^2) = 3(x-a)(x+a)
+\end{align}
+だから増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$f(x)$ の増減表}
+  \begin{tabular}{c|ccccccc}
+    \hline
+    $x$ & $(-\infty)$ & $\cdots$ & $-a$ & $\cdots$ & $a$ & $\cdots$ & $(\infty)$ \\ \hline
+    $f'(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+    $f(x)$ & $(-\infty)$ & $\nearrow$ & $2a^3$ & $\searrow$ & $-2a^3$ & $\nearrow$ & $(\infty)$ \\ \hline
+  \end{tabular}
+\end{table}
+
+したがって$f(x)=b$が相異なる3実根を持つ条件は
+\begin{align}
+  f(a) < b < f(-a)
+  \quad\therefore
+  -2a^3<b<2a^3 \label{eq:1}
+\end{align}
+となる．
+
+次に$2$番目に大きい解$\beta$が$1<\beta$を満たす条件は図から
+\begin{align}
+  1<a \label{eq:2}
+\end{align}
+の元で
+\begin{align}
+  f(a) < b < f(1)
+  \quad\therefore
+  -2a^3<b<1-3a^2 \label{eq:3}
+\end{align}
+である．
+
+よって求めるのは\cref{eq:1,eq:2,eq:3}で，この時図より$1-3a^2<2a^3$だから条件をまとめて
+\begin{align}
+  a>1,\qquad -2a^3<b<1-3a^2
+\end{align}
+である．これを$ab$平面に図示すると下図斜線部（境界含まず）のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.7cm,y=0.26cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (P) at (1,-2);
+    \fill[pattern=north east lines,pattern color=red!75!black] (P)
+    plot[domain=1:2.2,samples=100] (\x,{1-3*\x*\x})
+    -- plot[domain=2.2:1,samples=100] (\x,{-2*\x*\x*\x}) -- cycle;
+    \draw[->,thick,gray!80!black] (0,-23)--(0,2) node[above] {$b$};
+    \draw[->,thick,gray!80!black] (0,0)--(2.45,0) node[right] {$a$};
+    \draw[densely dotted,thick,gray!70!black] (P)--(1,0);
+    \draw[line width=1.3pt,blue!85!black,domain=1:2.2,samples=100]
+    plot (\x,{1-3*\x*\x});
+    \draw[line width=1.3pt,teal!85!black,domain=1:2.2,samples=100]
+    plot (\x,{-2*\x*\x*\x});
+    \node[right,blue!85!black,fill=white,inner sep=1pt] at (2.03,-10.4) {$b=1-3a^2$};
+    \node[right,teal!85!black,fill=white,inner sep=1pt] at (2.03,-17.3) {$b=-2a^3$};
+    \node[circle,draw=blue!85!black,thick,fill=white,inner sep=1.5pt] at (P) {};
+    \node[above] at (1,0) {$1$};
+  \end{tikzpicture}
+  \caption{点$(a,b)$の動く範囲は2曲線の間で，境界は含まない}
+\end{figure}
+である．\qed
+
+\end{document}
