@@ -1,0 +1,91 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+与えられた関数
+\begin{align}
+  f(x)=(\cos x)\log(\cos x)-\cos x+
+  \int_0^x(\cos t)\log(\cos t)dt
+  \quad
+  \left( 0 \leqq x < \dfrac{\pi}{2} \right) \label{eq:1}
+\end{align}
+について考える．一階微分は
+\begin{align}
+  f'(x)
+  &= -(\sin x)\log(\cos x)+(\cos x)\dfrac{-\sin x}{\cos x}+\sin x
+  (\cos x)\log(\cos t) \\
+  &= (\cos x-\sin x)\log(\cos x)
+\end{align}
+である．
+よって$0\le x < \dfrac{\pi}{2}$における増減表は以下のようになる．
+
+% TODO: 表: 増減表
+
+したがって$x=\dfrac{\pi}{4}$で最小値を持つ．
+
+\paragraph{(2)}
+
+(1)から$f(\pi/4)$を求めれば良い．
+そのため\cref{eq:1}の積分を求める．
+$u=\sin t$と置換すると
+\begin{align}
+  \int_0^{\pi/4}\cos t\log(\cos t)\,dt
+  &=\dfrac{1}{2}\int_0^{\pi/4}\cos t\log(\cos^2 t)\,dt \\
+  &=\dfrac{1}{2}\int_0^{1/\sqrt{2}} \log(1-u^2)\,du \\
+  &=\dfrac{1}{2}\int_0^{1/\sqrt{2}} \left[\log(1-u)+\log(1+u)\right] \, du
+\end{align}
+を得る．ここで$\log x$の原始関数は
+\begin{align}
+  \int \log x dx = x\log x-x
+\end{align}
+だから変形を続けて
+\begin{align}
+  \int_0^{\pi/4}\cos t\log(\cos t)\,dt
+  &= \dfrac{1}{2}\Bigl[-(1-u)(\log(1-u)-1)+(1+u)(\log(1+u)-1)\Bigr]_{0}^{1/\sqrt{2}} \\
+  &= \dfrac{1}{2}\Bigl[-(1-u)\log(1-u)+(1+u)\log(1+u)-2u\Bigr]_{0}^{1/\sqrt{2}} \\
+  &= \dfrac{1}{2}\Bigl[-(1-1/\sqrt{2})\log(1-1/\sqrt{2})+(1+1/\sqrt{2})\log(1+1/\sqrt{2})-2/\sqrt{2}-2\Bigr] \\
+  &= \dfrac{1}{2}\Bigl[-\dfrac{\sqrt{2}-1}{\sqrt{2}}\log(\dfrac{\sqrt{2}-1}{\sqrt{2}})
+  +\dfrac{\sqrt{2}+1}{\sqrt{2}}\log(\dfrac{\sqrt{2}+1}{\sqrt{2}})-\sqrt{2}-2\Bigr] \\
+  &= \dfrac{1}{2}\Bigl[
+    -\dfrac{\sqrt{2}-1}{\sqrt{2}}\log(\sqrt{2}-1)
+    +\dfrac{\sqrt{2}+1}{\sqrt{2}}\log(\sqrt{2}+1)
+    -\sqrt{2} \log \sqrt{2}
+  -\sqrt{2}-2\Bigr]
+\end{align}
+だから\cref{eq:1}に代入して求める最小値は
+\begin{align}
+  f\left(\dfrac{\pi}{4}\right)
+  &= -\dfrac{\sqrt{2}}{2}\log \sqrt{2} -\dfrac{1}{\sqrt{2}}
+  +\dfrac{1}{2}\Bigl[
+    -\dfrac{\sqrt{2}-1}{\sqrt{2}}\log(\sqrt{2}-1)
+    +\dfrac{\sqrt{2}+1}{\sqrt{2}}\log(\sqrt{2}+1)
+    -\sqrt{2} \log \sqrt{2}
+  -\sqrt{2}-2\Bigr] \\
+  &= -\dfrac{\sqrt{2}}{2}\log 2 -\sqrt{2}-1
+  +\dfrac{1}{2}\Bigl[
+    -\dfrac{\sqrt{2}-1}{\sqrt{2}}\log(\sqrt{2}-1)
+  +\dfrac{\sqrt{2}+1}{\sqrt{2}}\log(\sqrt{2}+1)\Bigr]
+\end{align}
+である．
+
+% \begin{align}
+% \int_0^{1/\sqrt{2}} \left[\log(1-u)+\log(1+u)\right] \, du \\
+%   &=\dfrac{1}{2}\left\{
+%     (c-1)\log(1-c)+(c+1)\log(1+c)-2c
+%   \right\}.
+% \end{align}
+% よって求める最小値は
+% \begin{align}
+%   \boxed{c\log c-2c+
+%     \dfrac{(c-1)\log(1-c)+(c+1)\log(1+c)}{2}
+%   \quad\left(c=\dfrac{1}{\sqrt{2}}\right)}
+% \end{align}
+% である．\qed
+
+\end{document}
