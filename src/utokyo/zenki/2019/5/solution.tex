@@ -1,0 +1,141 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  % n=2 の例．a_2=0.865474... は x^3=cos x の唯一の解．
+  \begin{tikzpicture}[x=3.2cm,y=1.65cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (P) at (0,-1);
+    \coordinate (Q) at (1,{1-cos(1 r)});
+    \coordinate (R) at (0.865474,0);
+    \draw[->,thick,gray!80!black] (-1.2,0)--(1.24,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.95)--(0,1.15) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (Q)--(1,0);
+    \draw[line width=1.3pt,blue!85!black,domain=-1.1:1.1,samples=150]
+    plot (\x,{\x*\x*\x-cos(\x r)});
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (P) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (Q) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (R) {};
+    \node[left=3pt,fill=white,inner sep=1pt] at (P) {$f_2(0)=-1$};
+    \node[above left=4pt,fill=white,inner sep=1pt] at (Q) {$f_2(1)=1-\cos1>0$};
+    \node[below left=3pt,red!85!black] at (R) {$a_2$};
+    \node[below right=3pt] at (1,0) {$1$};
+    \node[above left=2pt,blue!85!black,fill=white,inner sep=1pt] at (0.55,-0.73) {$y=f_2(x)$};
+  \end{tikzpicture}
+  \caption{$f_n(x)=x^{2n-1}-\cos x$ のグラフ}
+\end{figure}
+
+$x$の区間に応じて与えられた方程式
+\begin{align}
+  f_n(x) = x^{2n-1}-\cos x = 0 \label{eq:1}
+\end{align}
+の解を考える．$|x|>1$では$|x^{2n-1}|>1\geqq|\cos x|$だから解は存在しない．
+$-1\leqq x\leqq0$では$x^{2n-1}\leqq0<\cos x$より解は存在しない．
+そこで解があり得るのは$0\leqq x\leqq1$の区間である．
+ここで両端で$f_n(0)=-1<0, f_n(1)=1-\cos1>0$であり，区間内で$x^{2n-1}$は単調増加，$\cos x$は単調減少だから$f_n(x)$は単調増加である．よって実数解$a_n$は$0<a_n<1$にただ1つ存在する．\qed
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  % n=2 の例．a_2=0.865474...，cos a_2=0.648279...．
+  \begin{tikzpicture}[x=5.4cm,y=4.0cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (P) at (0.865474,0.648279);
+    \coordinate (Q) at (1,{cos(1 r)});
+    \draw[->,thick,gray!80!black] (0,0)--(1.22,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,0)--(0,1.16) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (P)--(0.865474,0);
+    \draw[densely dotted,thick,gray!70!black] (Q)--(1,0);
+    \draw[densely dotted,thick,gray!70!black] (P)--(0,0.648279);
+    \draw[densely dotted,thick,gray!70!black] (Q)--(0,{cos(1 r)});
+    \draw[line width=1.3pt,blue!85!black,domain=0:1.04,samples=100]
+    plot (\x,{\x*\x*\x});
+    \draw[line width=1.3pt,teal!85!black,domain=0:1.12,samples=100]
+    plot (\x,{cos(\x r)});
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (Q) {};
+    \node[below left=3pt] at (0.865474,0) {$a_n$};
+    \node[below right=3pt] at (1,0) {$1$};
+    \node[above left=5pt,fill=white,inner sep=1pt] at (P) {$(a_n,\cos a_n)$};
+    \node[below right=4pt,fill=white,inner sep=1pt] at (Q) {$(1,\cos1)$};
+    \node[below right=3pt,blue!85!black,fill=white,inner sep=1pt] at (0.55,0.166) {$y=x^{2n-1}$};
+    \node[above right=3pt,teal!85!black,fill=white,inner sep=1pt] at (0.25,0.969) {$y=\cos x$};
+  \end{tikzpicture}
+  \caption{$y=x^{2n-1}$ と $y=\cos x$ の交点}
+\end{figure}
+
+(1)より$a_n<1$であり，$\cos x$は$[0,1]$で減少するから，$\cos a_n>\cos1$である．\qed
+
+\paragraph{(3)}
+
+$f_n(a_n)=0$だから\cref{eq:1}に代入して
+\begin{align}
+  \cos a_n = a_n^{2n-1}
+  \quad\therefore
+  a_n = \left(\cos a_n\right)^{1/(2n-1)} \label{eq:2}
+\end{align}
+である．両辺で$n\to\infty$を考えると，$0<\cos a_n<1$より
+\begin{align}
+  a = 1
+\end{align}
+である．
+
+次に\cref{eq:2}より
+\begin{align}
+  a_n^{n} = \sqrt{a_n\cos a_n}
+\end{align}
+だから$n\to\infty$の極限をとると
+\begin{align}
+  b
+  = \lim_{n\to\infty} a_n^{n}
+  = \lim_{n\to\infty}\sqrt{a_n\cos a_n}
+  = \sqrt{\cos 1}
+\end{align}
+である．
+
+ここで$g(x)=\sqrt{x\cos x}$とおくと$c$は
+\begin{align}
+  c
+  & = \lim_{n\to\infty}\dfrac{{a_n}^n-b}{a_n-a} \\
+  & = \lim_{n\to\infty}\dfrac{g(a_n)-g(1)}{a_n-1} \\
+  & = g'(1)
+\end{align}
+である．具体的に$g'(x)$を計算すると
+\begin{align}
+  g'(x) = \dfrac{1}{2\sqrt{x\cos x}}\left[\cos x -x\sin x\right]
+\end{align}
+だから$x=1$を代入して
+\begin{align}
+  c = g'(1) = \dfrac{1}{2\sqrt{\cos 1}}\left[\cos 1 -\sin 1\right]
+\end{align}
+である．
+
+以上をまとめて
+\begin{align}
+  a = 1,
+  \quad
+  b = \sqrt{\cos 1},
+  \quad
+  c  = \dfrac{1}{2\sqrt{\cos 1}}\left[\cos 1 -\sin 1\right]
+\end{align}
+である．
+
+(1)から$0\le a \le 1$であり，$0 \le a < 1$の時は$a=0$
+
+$0<x<1$では$x^{2n+1}<x^{2n-1}$だから，解の一意性より$a_{n+1}>a_n$である．極限を$a$とすると$a\leqq1$であるが，$a<1$なら$a_n^{2n-1}\to0$となり，$\cos a>0$と矛盾する．したがって$a=1$．
+
+方程式から$a_n^n=\sqrt{a_n\cos a_n}$である．ゆえに$b=\sqrt{\cos1}$であり，差商の極限は関数$h(x)=\sqrt{x\cos x}$の$x=1$での導関数に等しい．以上より
+\begin{align}
+  \boxed{a=1,\qquad b=\sqrt{\cos1},\qquad
+  c=\dfrac{\cos1-\sin1}{2\sqrt{\cos1}}}
+\end{align}
+である．\qed
+
+\end{document}
