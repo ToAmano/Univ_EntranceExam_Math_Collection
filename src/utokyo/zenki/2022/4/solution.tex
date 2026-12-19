@@ -1,0 +1,235 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2cm,y=1.6cm,>=stealth,every node/.style={font=\small}]
+    \draw[->,thick,gray!80!black] (-1.7,0)--(1.7,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.85)--(0,1.85) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black,domain=-1.45:1.45,samples=120]
+    plot (\x,{(\x)*(\x)*(\x)-\x});
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (-1,0) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (0,0) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (1,0) {};
+    \node[below=2pt] at (-1,0) {$-1$};
+    \node[below right=2pt] at (0,0) {$O$};
+    \node[below=2pt] at (1,0) {$1$};
+    \node[above right=2pt,blue!85!black] at (1.25,0.7) {$C$};
+  \end{tikzpicture}
+  \caption{曲線$C:y=x^3-x$の概形}
+\end{figure}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2cm,y=1.6cm,>=stealth,every node/.style={font=\small}]
+    % 例：P=(1/5,1/5)，直線 y=x/2+1/10．3交点の x 座標は数値解．
+    \coordinate (P) at (0.2,0.2);
+    \coordinate (Rone) at (-1.1899421417,-0.4949710709);
+    \coordinate (Rtwo) at (-0.0668659745,0.0665670128);
+    \coordinate (Rthree) at (1.2568081162,0.7284040581);
+    \draw[->,thick,gray!80!black] (-1.7,0)--(1.7,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.85)--(0,1.85) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black,domain=-1.45:1.45,samples=120]
+    plot (\x,{(\x)*(\x)*(\x)-\x});
+    \draw[line width=1.2pt,red!85!black] (-1.45,-0.625)--(1.45,0.825);
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (Rone) {};
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (Rtwo) {};
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (Rthree) {};
+    \node[circle,fill=gray!80!black,inner sep=1.4pt] at (P) {};
+    \node[above left=2pt,fill=white,inner sep=1pt] at (P) {$P$};
+    \node[above right=2pt,blue!85!black,fill=white,inner sep=1pt] at (1.36,1.155) {$C$};
+    \node[below left=2pt,red!85!black,fill=white,inner sep=1pt] at (-1.25,-0.525) {$l$};
+  \end{tikzpicture}
+  \caption{点$P$を通り，$C$と相異なる3点で交わる直線$l$の例}
+\end{figure}
+
+与えられた曲線
+\begin{align}
+  C: y = f(x) = x^3-x \label{eq:1}
+\end{align}
+とする．
+
+$P=(a,b)$を通る傾き$m$の直線は
+\begin{align}
+  l:y = g(x) = m(x-a)+b \label{eq:2}
+\end{align}
+である．これと$C$の交点の$x$座標は連立した
+\begin{align}
+  h_m(x)=x^3-(m+1)x+ma-b=0 \label{eq:3}
+\end{align}
+の解である．これが$3$つの解を持つような条件を考える．
+微分して
+\begin{align}
+  h'_m(x) = 3x^2-(m+1)
+\end{align}
+だから，$m>-1$とし，$t=\sqrt{(m+1)/3}$とおくと，$h_m(x)$の増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$h_m(x)$の増減表．無限大の欄は極限を表す．}
+  \begin{tabular}{c|ccccccc}
+    \hline
+    $x$ & $-\infty$ & $\cdots$ & $-t$ & $\cdots$ & $t$ & $\cdots$ & $+\infty$ \\ \hline
+    $h'_m(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+    $h_m(x)$ & $(-\infty)$ & $\nearrow$ & $2t^3+ma-b$ & $\searrow$ & $-2t^3+ma-b$ & $\nearrow$ & $(+\infty)$ \\ \hline
+  \end{tabular}
+\end{table}
+
+ここで$t^3$は$m^{3/2}$のオーダーで増大する一方，$ma-b$は$O(m)$だから，$m$を十分大きくとれば
+\begin{align}
+  h_m(-t)=2t^3+ma-b>0,\qquad h_m(t)=-2t^3+ma-b<0
+\end{align}
+を満たす．よって$h_m(x)=0$は相異なる3実根を持つ．したがって任意の点$P$について条件(i)を満たす直線が存在する．\qed
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2cm,y=1.6cm,>=stealth,every node/.style={font=\small}]
+    % l:y=x/2 と C の交点の x 座標は -sqrt(3/2), 0, sqrt(3/2)．
+    \pgfmathsetmacro{\r}{sqrt(1.5)}
+    \coordinate (L) at (-\r,{-\r/2});
+    \coordinate (O) at (0,0);
+    \coordinate (R) at (\r,{\r/2});
+    \fill[pattern=north east lines,pattern color=blue!75!black]
+    (L) -- plot[domain=-\r:0,samples=80] (\x,{(\x)*(\x)*(\x)-\x}) -- (O) -- cycle;
+    \fill[pattern=north west lines,pattern color=teal!75!black]
+    (O) -- plot[domain=0:\r,samples=80] (\x,{(\x)*(\x)*(\x)-\x}) -- (R) -- cycle;
+    \draw[->,thick,gray!80!black] (-1.7,0)--(1.7,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.85)--(0,1.85) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black,domain=-1.45:1.45,samples=120]
+    plot (\x,{(\x)*(\x)*(\x)-\x});
+    \draw[line width=1.2pt,red!85!black] (-1.45,-0.725)--(1.45,0.725);
+    \draw[densely dotted,thick,gray!70!black] (L)--(-\r,0) (R)--(\r,0);
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (L) {};
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (O) {};
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (R) {};
+    \node[above left=2pt,blue!85!black,fill=white,inner sep=1pt] at (1.35,1.12) {$C$};
+    \node[below right=2pt,red!85!black,fill=white,inner sep=1pt] at (1.30,0.65) {$l:y=m(x-a)+b$};
+    \node[fill=white,inner sep=1pt] at (-0.7,0.13) {$S_1$};
+    \node[fill=white,inner sep=1pt] at (0.7,-0.13) {$S_2$};
+  \end{tikzpicture}
+  \caption{直線$l:y=m(x-a)+b$と$C$に囲まれる2領域の面積は$S_1=S_2$}
+\end{figure}
+
+\cref{eq:2}が$C$と3交点を持つような$m$について考える．
+この時，\cref{eq:3}の解を$r_1<r_2<r_3$とすると，解と係数の関係から
+\begin{align}
+  \begin{dcases}
+    r_1+r_2+r_3 = 0 \\
+    r_1r_2+r_2r_3+r_3r_1 = -(m+1) \\
+    r_1r_2r_3 = -ma+b
+  \end{dcases} \label{eq:4}
+\end{align}
+である．このもとで，$l$と$C$で囲まれた二つの部分の面積を$S_1,S_2$として，
+簡単のために
+\begin{align}
+  p = r_2-r_1, q=r_3-r_2
+\end{align}
+とおくと
+\begin{align}
+  S_1
+  & = \int_{r_1}^{r_2}(f(x)-g(x))dx \\
+  & = \int_{r_1}^{r_2} h_m(x) dx \\
+  & = \int_{r_1}^{r_2} (x-r_1)(x-r_2)(x-r_3) dx \\
+  & = \int_{0}^{p} x(x-p)(x-(p+q)) dx \\
+  & = \left[\dfrac{x^4}{4}-\dfrac{2p+q}{3}x^3+\dfrac{p(p+q)}{2}x^2\right]_{0}^{p}\\
+  & = \dfrac{p^4}{4}-\dfrac{(2p+q)p^3}{3}+\dfrac{p^3(p+q)}{2} \\
+  & = \dfrac{1}{12}\left[3p^4-4(2p+q)p^3+6p^3(p+q) \right] \\
+  & = \dfrac{p^3}{12}\left[3p-4(2p+q)+6(p+q) \right] \\
+  & = \dfrac{p^3(p+2q)}{12}
+\end{align}
+および
+\begin{align}
+  S_2
+  &= \int_{r_2}^{r_3}(-f(x)+g(x))dx \\
+  &= -\int_{r_2}^{r_3} h_m(x) dx \\
+  & = -\int_{r_2}^{r_3} (x-r_1)(x-r_2)(x-r_3) dx \\
+  & = -\int_{0}^{q} x(x+p)(x-q) dx \\
+  & = -\left[\dfrac{x^4}{4}+\dfrac{p-q}{3}x^3-\dfrac{pq}{2}x^2\right]_{0}^{q}\\
+  & = -\left[\dfrac{q^4}{4}+\dfrac{(p-q)q^3}{3}-\dfrac{pq^3}{2}\right] \\
+  & = -\dfrac{q^3}{12}\left[3q+4(p-q)-6p\right] \\
+  & = \dfrac{q^3(2p+q)}{12}
+\end{align}
+である．したがって$S_1=S_2$となる時，
+\begin{align}
+  & \dfrac{p^3(p+2q)}{12}=\dfrac{q^3(2p+q)}{12} \\
+  & p^4+2p^3q = q^4+2pq^3 \\
+  & (p^4-q^4)+2pq(p^2-q^2) = 0 \\
+  & (p^2+q^2+2pq)(p^2-q^2) = 0 \\
+  & (p+q)^3(p-q)=0
+\end{align}
+である．ここで$p+q=r_3-r_1$は$r_1<r_3$より常に正だから
+\begin{align}
+  p-q = 0
+  \quad\therefore
+  r_2 = \dfrac{r_1+r_3}{2} \label{eq:5}
+\end{align}
+である．
+
+\cref{eq:4}の第1式より$r_2=-(r_1+r_3)$でもあるから，これらが等しい時
+\begin{align}
+  r_2 = r_1+r_3 = 0 \label{eq:6}
+\end{align}
+である．\cref{eq:4}に代入して
+\begin{align}
+  \begin{dcases}
+    r_3r_1 = -(m+1) \\
+    0 = -ma+b
+  \end{dcases} \label{eq:7}
+\end{align}
+である．このもとで，$r_1,r_3$は\cref{eq:6,eq:7}および解と係数の関係から
+$x$の二次方程式
+\begin{align}
+  x^2-(m+1)=0
+\end{align}
+の$r_1<0<r_3$なる解である．このような解が存在する条件は
+\begin{align}
+  m+1>0 \quad\therefore m > -1 \label{eq:8}
+\end{align}
+である．
+
+以上より，\cref{eq:8}の元で\cref{eq:7}の通過する領域が$P$のとりうる領域だから，
+\begin{align}
+  & b = ma \quad (m > -1) \\
+  \therefore
+  &
+  \begin{dcases}
+    b < -a & (a<0) \\
+    a=b=0 & (a=0) \\
+    -a < b & (a>0)
+  \end{dcases}
+\end{align}
+が求める領域であり，図示すると下図の斜線部である．境界は原点のみ含む．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=0.9,>=stealth,every node/.style={font=\small}]
+    \coordinate (O) at (0,0);
+    \fill[pattern=north east lines,pattern color=blue!75!black]
+    (O)--(0,3)--(3,3)--(3,-3)--cycle;
+    \fill[pattern=north west lines,pattern color=blue!75!black]
+    (O)--(-3,3)--(-3,-3)--(0,-3)--cycle;
+    \draw[->,thick,gray!80!black] (-3.4,0)--(3.4,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-3.4)--(0,3.4) node[above] {$y$};
+    \draw[densely dotted,thick,teal!85!black] (-3,3)--(3,-3);
+    \draw[densely dotted,thick,teal!85!black] (0,-3)--(0,3);
+    \node[circle,fill=red!85!black,inner sep=1.6pt] at (O) {};
+    \node[below left=2pt,fill=white,inner sep=1pt] at (O) {$O$};
+    \node[above right=2pt,fill=white,inner sep=1pt,text=teal!85!black] at (-2.3,2.3) {$y=-x$};
+    \node[fill=white,inner sep=2pt,text=blue!85!black] at (1.5,1.65) {$x>0,\ y>-x$};
+    \node[fill=white,inner sep=2pt,text=blue!85!black] at (-1.5,-1.65) {$x<0,\ y<-x$};
+  \end{tikzpicture}
+  \caption{条件を満たす点$P$の範囲．斜線部の内部と原点を含み，点線の境界は原点以外含まない．}
+  \label{fig:1}
+\end{figure}
+\qed
+
+\end{document}
