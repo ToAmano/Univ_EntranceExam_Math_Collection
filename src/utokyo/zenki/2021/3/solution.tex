@@ -1,0 +1,144 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.2cm,y=5cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (B) at (-3,-0.25);
+    \coordinate (A) at (1,0.25);
+    \draw[->,thick,gray!80!black] (-4.2,0)--(3.8,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.55)--(0,0.65) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (B)--(-3,0);
+    \draw[densely dotted,thick,gray!70!black] (B)--(0,-0.25);
+    \draw[densely dotted,thick,gray!70!black] (A)--(1,0);
+    \draw[densely dotted,thick,gray!70!black] (A)--(0,0.25);
+    \draw[line width=1.3pt,blue!85!black,domain=-4:3.5,samples=150]
+    plot (\x,{(\x)/((\x)*(\x)+3)});
+    \draw[line width=1.2pt,teal!85!black] (-4,-0.375)--(3.5,0.5625);
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (B) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (A) {};
+    \node[below left=2pt,fill=white,inner sep=1pt] at (B) {$(-3,-\frac{1}{4})$};
+    \node[above right=2pt,fill=white,inner sep=1pt] at (A) {$A$};
+    \node[below=2pt] at (-3,0) {$-3$};
+    \node[below=2pt] at (1,0) {$1$};
+    \node[left=2pt,fill=white,inner sep=1pt] at (0,-0.25) {$-\frac{1}{4}$};
+    \node[left=2pt,fill=white,inner sep=1pt] at (0,0.25) {$\frac{1}{4}$};
+    \node[below right=2pt,blue!85!black,fill=white,inner sep=1pt] at (3,0.25) {$C$};
+    \node[above right=2pt,teal!85!black,fill=white,inner sep=1pt] at (3,0.5) {$l$};
+  \end{tikzpicture}
+  \caption{曲線$C$と接線$l$の共有点}
+\end{figure}
+
+\paragraph{(1)}
+
+与えられた関数
+\begin{align}
+  C: y = f(x) = \dfrac{x}{x^2+3}
+\end{align}
+について考える．まずは$l$の接線を求める．
+\begin{align}
+  f'(x) = \dfrac{(x^2+3)-2x^2}{(x^2+3)^2} = \dfrac{-x^2+3}{(x^2+3)^2}
+\end{align}
+だから$f'(1)=\dfrac{1}{8}$となり
+\begin{align}
+  l: y = g(x) = \dfrac{1}{8}(x-1)+\dfrac{1}{4} = \dfrac{1}{8}(x+1) \label{eq:1}
+\end{align}
+である．$C$と$l$の共有点の$x$座標は$f(x)$と$g(x)$を連立した
+\begin{align}
+  & \dfrac{x}{x^2+3} = \dfrac{1}{8}(x+1) \\
+  & (x+1)(x^2+3) - 8x = 0 \\
+  & x^3+x^2-5x+3 = 0 \\
+  & (x-1)(x^2+2x-3)=0 \\
+  \therefore
+  & (x-1)^2(x+3)=0 \label{eq:2}
+\end{align}
+の解だから，確かに$A$以外に$x=-3$に唯一の共有点を持つ．
+
+\paragraph{(2)}
+
+\cref{eq:1}より
+\begin{align}
+  f(x)-g(x)= \dfrac{x}{x^2+3}-\dfrac{1}{8}(x+1)
+\end{align}
+だから両辺2乗して$h(x)$とおくと
+\begin{align}
+  h(x)
+  & = \left\{f(x)-g(x)\right\}^2 \\
+  & =\dfrac{x^2}{(x^2+3)^2}-\dfrac{1}{4}\dfrac{x(x+1)}{x^2+3}+\dfrac{1}{64}(x+1)^2 \\
+  & =\dfrac{x^2}{(x^2+3)^2}-\dfrac{1}{4}\left[1+\dfrac{x-3}{x^2+3}\right]+\dfrac{1}{64}(x+1)^2 \\
+  & =\dfrac{x^2}{(x^2+3)^2}-\dfrac{1}{4}\left[\dfrac{x}{x^2+3}-\dfrac{3}{x^2+3}\right]+\dfrac{1}{64}(x+1)^2-\dfrac{1}{4} \label{eq:3}
+\end{align}
+を得る．各項$[-3,1]$で積分する．まず
+\begin{align}
+  &\dfrac{d}{dx}\left(\dfrac{x}{x^2+3}\right)
+  = \dfrac{(x^2+3)-2x^2}{(x^2+3)^2}
+  = \dfrac{1}{x^2+3}-\dfrac{2x^2}{(x^2+3)^2} \\
+  \therefore
+  & \dfrac{x^2}{(x^2+3)^2}
+  = -\dfrac{1}{2}\dfrac{d}{dx}\left(\dfrac{x}{x^2+3}\right)+\dfrac{1}{2}\dfrac{1}{x^2+3}
+\end{align}
+だから\cref{eq:3}に代入して
+\begin{align}
+  h(x)
+  & = -\dfrac{1}{2}\dfrac{d}{dx}\left(\dfrac{x}{x^2+3}\right) -\dfrac{1}{4}\dfrac{x}{x^2+3}+\dfrac{1}{4}\dfrac{5}{x^2+3}+\dfrac{1}{64}(x+1)^2-\dfrac{1}{4} \label{eq:4}
+\end{align}
+となる．各項積分して
+\begin{align}
+  (\text{第1項})
+  &= \int_{-3}^{1}\dfrac{d}{dx}\left(\dfrac{x}{x^2+3}\right)dx \\
+  &= \left[\dfrac{x}{x^2+3}\right]_{-3}^{1} \\
+  &= \dfrac{1}{4}+\dfrac{3}{12} = \dfrac{1}{2} \label{eq:5}
+\end{align}
+\begin{align}
+  (\text{第2項})
+  &= \int_{-3}^{1}\dfrac{x}{x^2+3}dx \\
+  &= \dfrac{1}{2}\left[\log(x^2+3)\right]_{-3}^{1} \\
+  &= \dfrac{1}{2}\left(\log4-\log12\right) = \dfrac{-\log3}{2}\label{eq:6}
+\end{align}
+である．$x=\sqrt{3}\tan\theta$とおくと$\dfrac{dx}{d\theta}=\dfrac{\sqrt{3}}{\cos^2\theta}$だから
+\begin{align}
+  (\text{第3項})
+  &= \int_{-3}^{1}\dfrac{1}{x^2+3}dx \\
+  &= \int_{-\pi/3}^{\pi/6}\dfrac{1}{3(1+\tan^2\theta)}\dfrac{\sqrt{3}}{\cos^2\theta}d\theta \\
+  &= \int_{-\pi/3}^{\pi/6}\dfrac{1}{\sqrt{3}} d\theta \\
+  &= \dfrac{1}{\sqrt{3}}\dfrac{\pi}{2} \label{eq:7}
+\end{align}
+となる．最後に第4,5項は
+\begin{align}
+  (\text{第4項})
+  &= \int_{-3}^{1}(x+1)^2dx
+  = \dfrac{1}{3}\left[(x+1)^3\right]_{-3}^{1}
+  = \dfrac{16}{3} \\
+  (\text{第5項})
+  &= \int_{-3}^{1}dx
+  = 4
+\end{align}
+である．以上全てを\cref{eq:4}に代入して
+\begin{align}
+  \int_{-3}^{1}h(x)dx
+  & =-\dfrac{1}{2}\dfrac{1}{2}
+  +\dfrac{1}{4}\dfrac{\log 3}{2}
+  +\dfrac{5}{4}\dfrac{1}{\sqrt{3}}\dfrac{\pi}{2}
+  +\dfrac{1}{64}\dfrac{16}{3}
+  -\dfrac{1}{4}4 \\
+  & =-\dfrac{1}{4}
+  -\dfrac{1}{8}\left(\log4-\log12\right)
+  +\dfrac{5\pi}{8\sqrt{3}}
+  +\dfrac{1}{12}
+  -1 \\
+  & =-\dfrac{7}{6}
+  +\dfrac{1}{8}\log3
+  +\dfrac{5\pi}{8\sqrt{3}}
+\end{align}
+である．
+
+{\bf [解説]}
+
+積分の形は2019年1問と同じなので過去問をやっていた人には簡単だっただろう．
+
+\end{document}
