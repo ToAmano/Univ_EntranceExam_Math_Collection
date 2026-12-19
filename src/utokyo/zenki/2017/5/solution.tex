@@ -1,0 +1,181 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2cm,y=2cm,>=stealth,every node/.style={font=\small}]
+    % k=3/8 の場合．C の頂点は (0,3/8)，D の頂点は (3/8,0)．
+    \coordinate (VC) at (0,0.375);
+    \coordinate (VD) at (0.375,0);
+    \draw[->,thick,gray!80!black] (-1.4,0)--(2.4,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.3)--(0,2.2) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black,domain=-1.2:1.3,samples=100]
+    plot (\x,{(\x)*(\x)+0.375});
+    \draw[line width=1.3pt,teal!85!black,domain=-1.1:1.3,samples=100]
+    plot ({(\x)*(\x)+0.375},\x);
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (VC) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (VD) {};
+    \node[above left=2pt,blue!85!black] at (-1,1.375) {$C$};
+    \node[below right=2pt,teal!85!black] at (1.585,-1.1) {$D$};
+  \end{tikzpicture}
+  \caption{放物線$C:y=x^2+k$と$D:x=y^2+k$}
+\end{figure}
+
+与えられた放物線
+\begin{align}
+  \begin{dcases}
+    C: y=x^2+k \\
+    D: x=y^2+k
+  \end{dcases} \label{eq:1}
+\end{align}
+について考える．
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2cm,y=2cm,>=stealth,every node/.style={font=\small}]
+    % k=3/8，a=2，b=-5/8．接点は C 上の (1,11/8) と D 上の (7/16,1/4)．
+    \coordinate (PC) at (1,1.375);
+    \coordinate (PD) at (0.4375,0.25);
+    \draw[->,thick,gray!80!black] (-1.4,0)--(2.4,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.3)--(0,2.2) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black,domain=-1.2:1.3,samples=100]
+    plot (\x,{(\x)*(\x)+0.375});
+    \draw[line width=1.3pt,teal!85!black,domain=-1.1:1.3,samples=100]
+    plot ({(\x)*(\x)+0.375},\x);
+    \draw[line width=1.2pt,red!85!black] (-0.25,-1.125)--(1.35,2.075);
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (PC) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (PD) {};
+    \node[above left=2pt,blue!85!black] at (-1,1.375) {$C$};
+    \node[below right=2pt,teal!85!black] at (1.585,-1.1) {$D$};
+    \node[above right=2pt,fill=white,inner sep=1pt] at (PC) {$P$};
+    \node[below right=2pt,fill=white,inner sep=1pt] at (PD) {$Q$};
+  \end{tikzpicture}
+  \caption{共通接線$y=ax+b$の様子．}
+\end{figure}
+
+$C$と$y=ax+b$が接する条件は連立した$x$についての方程式
+\begin{align}
+  ax+b = x^2+k
+  \quad\therefore
+  x^2-ax+(k-b)=0
+\end{align}
+が重解を持つことで，判別式$D_C$として$D_C=0$だから
+\begin{align}
+  a^2 - 4(k-b) = 0 \label{eq:2}
+\end{align}
+である．
+
+$D$に接するためにはまず$a \neq 0$が必要で，
+この元で$D$と$x = (y-b)/a$を連立した$y$についての方程式
+\begin{align}
+  \dfrac{y-b}{a} = y^2+k
+  \quad\therefore
+  ay^2-y + (ak+b) = 0
+\end{align}
+が重解を持つ．判別式$D_D$として$D_D=0$だから
+\begin{align}
+  1-4a(ak+b) = 0 \label{eq:3}
+\end{align}
+である．以下\cref{eq:2,eq:3}を$k,b$についてとく．
+まとめて書くと
+\begin{align}
+  \begin{dcases}
+    k-b = \dfrac{a^2}{4} \\
+    ak+b = \dfrac{1}{4a}
+  \end{dcases} \label{eq:4}
+\end{align}
+だから，まず辺々足し算して
+\begin{align}
+  (a+1)k = \dfrac{a^2}{4}+\dfrac{1}{4a} = \dfrac{a^3+1}{4a} = \dfrac{(a+1)(a^2-a+1)}{4a} \label{eq:5}
+\end{align}
+となる．題意より$a\neq -1$だから両辺$a+1\neq 0$で割って
+\begin{align}
+  k = \dfrac{a^2-a+1}{4a} \label{eq:6}
+\end{align}
+を得る．
+
+これを\cref{eq:4}の第1式に代入して$b$を計算すると
+\begin{align}
+  b & = k - \dfrac{a^2}{4} \\
+  & = \dfrac{a^2-a+1}{4a} - \dfrac{a^2}{4} \\
+  & = \dfrac{-a^3+a^2-a+1}{4a} \label{eq:7}
+\end{align}
+である．
+
+\cref{eq:6,eq:7}をまとめて
+\begin{align}
+  k=\dfrac{a^2-a+1}{4a},\qquad
+  b=\dfrac{-a^3+a^2-a+1}{4a}
+\end{align} \label{eq:8}
+である．
+
+\paragraph{(2)}
+
+\cref{eq:8}に$a=2$を代入すると
+\begin{align}
+  k = \dfrac{3}{8}, b = \dfrac{-5}{8}
+\end{align}
+である．
+
+\cref{eq:5}に代入すると
+\begin{align}
+  & \dfrac{3}{8}(a+1) = \dfrac{(a+1)(a^2-a+1)}{4a} \\
+  & 3a(a+1) = 2(a+1)(a^2-a+1) \\
+  & (a+1)(2a^2-5a+2) = 0 \\
+  & (a+1)(2a-1)(a-2) = 0 \\
+  & a = -1, 2, \dfrac{1}{2}
+\end{align}
+である．それぞれ\cref{eq:4}から対応する$b$を計算すると
+\begin{align}
+  b = \dfrac{1}{8}, \dfrac{-5}{8},\dfrac{5}{16}
+\end{align}
+である．よって確かに共通接線は$3$本存在し，$(\text{傾き},\text{切片})$は
+\begin{align}
+  \left(-1,\dfrac{1}{8}\right),\quad
+  \left(\dfrac{1}{2},\dfrac{5}{16}\right),\quad
+  \left(2,-\dfrac{5}{8}\right)
+\end{align}
+である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2cm,y=2cm,>=stealth,every node/.style={font=\small}]
+    % k=3/8．傾き -1, 1/2, 2 に対する C と D の接点を正確に配置する．
+    \coordinate (CM) at (-0.5,0.625);
+    \coordinate (DM) at (0.625,-0.5);
+    \coordinate (CH) at (0.25,0.4375);
+    \coordinate (DH) at (1.375,1);
+    \coordinate (CT) at (1,1.375);
+    \coordinate (DT) at (0.4375,0.25);
+    \draw[->,thick,gray!80!black] (-1.5,0)--(2.5,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.35)--(0,2.2) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black,domain=-1.2:1.3,samples=100]
+    plot (\x,{(\x)*(\x)+0.375});
+    \draw[line width=1.3pt,teal!85!black,domain=-1.1:1.3,samples=100]
+    plot ({(\x)*(\x)+0.375},\x);
+    \draw[line width=1.2pt,red!85!black] (-1.3,1.425)--(1.3,-1.175);
+    \draw[line width=1.2pt,red!85!black] (-1.4,-0.3875)--(2.3,1.4625);
+    \draw[line width=1.2pt,red!85!black] (-0.25,-1.125)--(1.35,2.075);
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (CM) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (DM) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (CH) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (DH) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (CT) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (DT) {};
+    \node[above left=2pt,blue!85!black,fill=white,inner sep=1pt] at (-1,1.375) {$C$};
+    \node[below right=2pt,teal!85!black] at (1.585,-1.1) {$D$};
+    \node[below left=2pt,red!85!black,fill=white,inner sep=1pt] at (-1.2,1.325) {$a=-1$};
+    \node[below left=2pt,red!85!black,fill=white,inner sep=1pt] at (-0.9,-0.1375) {$a=\frac{1}{2}$};
+    \node[below right=2pt,red!85!black,fill=white,inner sep=1pt] at (-0.18,-0.985) {$a=2$};
+  \end{tikzpicture}
+  \caption{$k=3/8$のときの3本の共通接線（赤線）とそれぞれの接点}
+\end{figure}
+
+\end{document}
