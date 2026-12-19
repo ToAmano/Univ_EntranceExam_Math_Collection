@@ -1,0 +1,269 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \tdplotsetmaincoords{65}{115}
+  \begin{tikzpicture}[tdplot_main_coords,scale=2.8,>=stealth,every node/.style={font=\small}]
+    % 例：P の高さ u=3/2，偏角 60 度．PQ=2，M は PQ の中点．
+    \coordinate (O) at (0,0,0);
+    \coordinate (A) at (0,0,2);
+    \coordinate (B) at (1,0,1);
+    \coordinate (P) at (0.25,{sqrt(3)/4},1.5);
+    \coordinate (Q) at ({0.25+sqrt(7)/2},{sqrt(3)/4},0);
+    \coordinate (Qx) at ({0.25+sqrt(7)/2},0,0);
+    \coordinate (Qy) at (0,{sqrt(3)/4},0);
+    \coordinate (M) at ({0.25+sqrt(7)/4},{sqrt(3)/4},0.75);
+    \coordinate (L) at ({cos(115)},{sin(115)},1);
+    \coordinate (R) at ({cos(295)},{sin(295)},1);
+    \draw[->,thick,gray!80!black] (O)--(1.95,0,0) node[below] {$x$};
+    \draw[->,thick,gray!80!black] (O)--(0,1.45,0) node[left] {$y$};
+    \draw[->,thick,gray!80!black] (O)--(0,0,2.4) node[above] {$z$};
+    \draw[dashed,line width=1.2pt,blue!85!black,domain=115:295,samples=70,variable=\t]
+    plot ({cos(\t)},{sin(\t)},1);
+    \fill[blue!15,opacity=0.55] (A)--
+    plot[domain=295:475,samples=70,variable=\t] ({cos(\t)},{sin(\t)},1)--cycle;
+    \draw[line width=1.3pt,blue!85!black] (A)--(L) (A)--(R) (A)--(B);
+    \draw[line width=1.2pt,blue!85!black,domain=295:475,samples=70,variable=\t]
+    plot ({cos(\t)},{sin(\t)},1);
+    \draw[densely dotted,thick,gray!70!black] (Q)--(Qx) (Q)--(Qy);
+    \draw[line width=1.3pt,red!85!black] (P)--(Q);
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (A) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (B) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (Q) {};
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (Qx) {};
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (Qy) {};
+    \node[circle,fill=gray!80!black,inner sep=1.4pt] at (M) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[above left=2pt] at (A) {$A$};
+    \node[below right=2pt] at (B) {$B$};
+    \node[above right=2pt,red!85!black] at (P) {$P$};
+    \node[below right=2pt,red!85!black] at (Q) {$Q$};
+    \node[above right=2pt,fill=white,inner sep=1pt] at (M) {$M$};
+    \node[right=2pt,blue!85!black,fill=white,inner sep=1pt] at (0,0.6,1.35) {$S$};
+  \end{tikzpicture}
+  \caption{曲面$S$上の点$P$と，$xy$平面上の点$Q$を結ぶ線分の中点$M$．点線は$Q$から座標軸への垂線．}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.5cm,y=2.5cm,>=stealth,every node/.style={font=\small}]
+    % y=0 の断面．描画上は z=3/2 とする．
+    \pgfmathsetmacro{\zz}{1.5}
+    \pgfmathsetmacro{\rr}{2-\zz}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (0,2);
+    \coordinate (L) at (-1,1);
+    \coordinate (B) at (1,1);
+    \coordinate (Z) at (0,\zz);
+    \coordinate (P) at (\rr,\zz);
+    \draw[->,thick,gray!80!black] (-1.3,0)--(1.4,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (O)--(0,2.3) node[above] {$z$};
+    \draw[line width=1.3pt,blue!85!black] (L)--(A)--(B);
+    \draw[densely dotted,thick,gray!70!black] (-\rr,\zz)--(P);
+    \draw[<->,thick,red!85!black] (Z)--(P)
+    node[midway,above,fill=white,inner sep=1pt] {$2-z$};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (A) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (L) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (B) {};
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (Z) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (P) {};
+    \node[below left] at (O) {$O$};
+    \node[above left] at (A) {$A(0,2)$};
+    \node[below] at (L) {$-1$};
+    \node[below] at (B) {$1$};
+    \node[left] at (Z) {$z$};
+    \node[above right,red!85!black] at (P) {$P$};
+  \end{tikzpicture}
+  \caption{$y=0$における曲面$S$の断面．高さ$z$での円の半径は$2-z$．}
+\end{figure}
+
+曲面$S$の$z$での切断面は$(0,0,z)$を中心として半径$2-z$の円
+\begin{align}
+  x^2+y^2 = (2-z)^2 \label{eq:1}
+\end{align}
+である．対称性から$P(2-z,0,z)$の時の中点$M$の動く領域を$z$軸周りに回転させれば良い．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.4cm,y=2.4cm,>=stealth,every node/.style={font=\small}]
+    % P=(2-u,0,u) で u=3/2 の例．Q_\pm は y=0 にある2つの位置．
+    \pgfmathsetmacro{\uu}{1.5}
+    \pgfmathsetmacro{\xp}{2-\uu}
+    \pgfmathsetmacro{\rq}{sqrt(4-\uu*\uu)}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (0,2);
+    \coordinate (P) at (\xp,\uu);
+    \coordinate (H) at (\xp,0);
+    \coordinate (Qminus) at ({\xp-\rq},0);
+    \coordinate (Qplus) at ({\xp+\rq},0);
+    \coordinate (M) at ({\xp+\rq/2},{\uu/2});
+    \draw[->,thick,gray!80!black] (-1.2,0)--(2.2,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (O)--(0,2.3) node[above] {$z$};
+    \draw[line width=1.3pt,blue!85!black] (-1,1)--(A)--(1,1);
+    \draw[densely dotted,thick,gray!70!black] (P)--(H);
+    \draw[densely dotted,thick,gray!70!black] (M)--(0,\uu/2);
+    \draw[line width=1.3pt,red!85!black] (P)--(Qminus) (P)--(Qplus)
+    node[pos=0.25,above right,fill=white,inner sep=1pt] {$2$};
+    \draw[<->,thick,gray!70!black] (\xp,-0.18)--({\xp+\rq},-0.18)
+    node[midway,below] {$\sqrt{4-u^2}$};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (Qminus) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (Qplus) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (M) {};
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (H) {};
+    \node[below left] at (O) {$O$};
+    \node[above left] at (A) {$A$};
+    \node[above right,red!85!black] at (P) {$P$};
+    \node[below left,red!85!black] at (Qminus) {$Q_-$};
+    \node[below right,red!85!black] at (Qplus) {$Q_+$};
+    \node[above right,teal!85!black,fill=white,inner sep=1pt] at (M) {$M$};
+    \node[above left] at (H) {$H$};
+    \node[left] at (0,\uu) {$u$};
+  \end{tikzpicture}
+  \caption{$y=0$の断面での$P(2-u,0,u)$と$|PQ_\pm|=2$を満たす$Q_\pm$．$H$は$P$から$xy$平面への垂線の足で，$M$は$PQ_+$の中点．}
+\end{figure}
+
+$|PQ|=2$を保ったまま$Q$を$xy$平面上で動かすとその軌跡は円錐面を描く．
+底面の円の半径は上図で$\triangle PHQ_{+}$に三平方の定理を用いて
+\begin{align}
+  |PQ_{+}|^2 = |PH|^2 + |HQ_{+}|^2
+  \quad\therefore
+  |HQ_{+}| = \sqrt{|PQ_{+}|^2-|PH|^2} = \sqrt{4-z^2} \label{eq:2}
+\end{align}
+である．したがって$PQ$の中点$M$は高さ$\dfrac{z}{2}$上の半径$\dfrac{\sqrt{4-z^2}}{2}$の円
+\begin{align}
+  \left(x-(2-z)\right)^2 + y^2 = \dfrac{4-z^2}{4} \label{eq:3}
+\end{align}
+の上を動く．これを$xy$平面に図示すると下図のようになる．
+
+\begin{figure}[htb]
+  % TODO: C,Dを追加
+  \centering
+  \begin{tikzpicture}[scale=3.1,>=stealth,every node/.style={font=\small}]
+    % z=3/2 の例．中心距離 c=2-z，半径 r=sqrt(4-z^2)/2．
+    \pgfmathsetmacro{\zz}{1.5}
+    \pgfmathsetmacro{\cc}{2-\zz}
+    \pgfmathsetmacro{\rr}{sqrt(4-\zz*\zz)/2}
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (\cc,0);
+    \coordinate (M) at ({\cc+\rr*cos(55)},{\rr*sin(55)});
+    \draw[->,thick,gray!80!black] (-0.55,0)--(1.5,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.95)--(0,0.95) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black] (C) circle (\rr);
+    \draw[densely dotted,thick,gray!70!black] (M)--({\cc+\rr*cos(55)},0);
+    \draw[densely dotted,thick,gray!70!black] (M)--(0,{\rr*sin(55)});
+    \draw[thick,teal!85!black] (C)--(M)
+    node[midway,below right,fill=white,inner sep=1pt] {$r$};
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (C) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (M) {};
+    \node[below left] at (O) {$O$};
+    \node[below,fill=white,inner sep=1pt] at (C) {$2-z$};
+    \node[above right,red!85!black] at (M) {$M$};
+  \end{tikzpicture}
+  \caption{$z/2$での中点$M$の軌跡．中心は$(2-z,0)$，半径は$r=\dfrac{\sqrt{4-z^2}}{2}$．}
+\end{figure}
+
+ここで$2-z$と半径$\dfrac{4-z^2}{4}$の大小は
+\begin{align}
+  & 2-z \le \dfrac{4-z^2}{4} \quad (1 \le z \le 2) \\
+  \iff
+  & 4(2-z)^2 \le 4-z^2 \\
+  \iff
+  & 4z^2-16z+16 \le 4-z^2 \\
+  \iff
+  & 5z^2-16z+12 \le 0 \\
+  \iff
+  & (5z-6)(z-2) \le 0 \\
+  \iff
+  & \dfrac{5}{6}\le z \le 2
+\end{align}
+となり，$1\le z \le 2$の範囲では常に$2-z \le \dfrac{4-z^2}{4}$である．
+したがって原点からこの円までの距離の最短$l_{\min}$と最長$l_{\max}$はそれぞれ
+上図の$x$軸と円の交点$C,D$でとり，
+\begin{align}
+  \begin{dcases}
+    l_{\min} = \dfrac{4-z^2}{4} - (2-z)  \\
+    l_{\max} = \dfrac{4-z^2}{4} + 2-z
+  \end{dcases}
+\end{align}
+である．したがってこれを$z$軸周りに回した図形は下図のように半径$l_{\min}$から$l_{\max}$までのドーナツ形の図形になる．
+
+\begin{figure}[htb]
+  % TODO: l_min, l_maxを追加
+  \centering
+  \begin{tikzpicture}[scale=2.8,>=stealth,every node/.style={font=\small}]
+    % 図の値は z=3/2．c=2-z，r=sqrt(4-z^2)/2 で r>c．
+    \pgfmathsetmacro{\zz}{1.5}
+    \pgfmathsetmacro{\cc}{2-\zz}
+    \pgfmathsetmacro{\rr}{sqrt(4-\zz*\zz)/2}
+    \pgfmathsetmacro{\rin}{abs(\cc-\rr)}
+    \pgfmathsetmacro{\rout}{\cc+\rr}
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (\cc,0);
+    \fill[even odd rule,pattern=north east lines,pattern color=blue!75!black]
+    (O) circle (\rout) (O) circle (\rin);
+    \draw[line width=1.3pt,blue!85!black] (O) circle (\rout);
+    \draw[line width=1.3pt,blue!85!black] (O) circle (\rin);
+    \draw[densely dotted,thick,teal!85!black] (O) circle (\cc);
+    \draw[->,thick,gray!80!black] ({-\rout-0.2},0)--({\rout+0.2},0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,{-\rout-0.2})--(0,{\rout+0.2}) node[above] {$y$};
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (C) {};
+    \node[below left,fill=white,inner sep=1pt] at (O) {$O$};
+    \node[below right,teal!85!black,fill=white,inner sep=1pt] at (C) {$2-z$};
+  \end{tikzpicture}
+  \caption{$z/2$の平面上で，$M$の円を$z$軸周りに回して得られる円環．内半径は$\left|2-z-\dfrac{\sqrt{4-z^2}}{2}\right|$，外半径は$2-z+\dfrac{\sqrt{4-z^2}}{2}$．緑の点線は円の中心の軌跡．}
+\end{figure}
+
+したがって$\dfrac{z}{2}$での$M$の動く領域の面積$S(z/2)$は二つの円の面積の差で
+\begin{align}
+  S\left(\dfrac{z}{2}\right)
+  & = \pi\left(l^2_{\max}-l^2_{\min}\right) \\
+  & = \pi\left[2-z+\dfrac{\sqrt{4-z^2}}{2}\right]^2 - \pi\left[\dfrac{\sqrt{4-z^2}}{2}-(2-z)\right]^2 \\
+  & = \pi4(2-z)\dfrac{\sqrt{4-z^2}}{2} \\
+  \therefore
+  S(z)
+  & = 8\pi(1-z)\sqrt{1-z^2} \quad (1/2 \le z \le 1) \label{eq:4}
+\end{align}
+となる．これを$\dfrac{1}{2} \le z \le 1$で積分すれば求める体積$V$は
+\begin{align}
+  V
+  & = \int_{1/2}^{1} S(z) dz \\
+  & = \int_{1/2}^{1} \pi 4(2-2z)\dfrac{\sqrt{4-4z^2}}{2} dz \\
+  & = \int_{1/2}^{1} \pi 8(1-z)\sqrt{1-z^2} dz \\
+  & = \int_{1/2}^{1} 8\pi\sqrt{1-z^2} dz - \int_{1/2}^{1} 8\pi z\sqrt{1-z^2} dz \label{eq:5}
+\end{align}
+となる．各項個別に計算する．
+
+まず第1項は$z=\sin\theta$と置換すると
+\begin{align}
+  (\text{第1項})
+  &= 8\pi\int_{\pi/6}^{\pi/2} \cos^2\theta d\theta  \\
+  &= 4\pi\left[\theta+\dfrac{1}{2}\cos2\theta\right]_{\pi/6}^{\pi/2} \\
+  &= \dfrac{4\pi^2}{3} - \sqrt{3}\pi
+\end{align}
+である．第2項はそのまま積分できて
+\begin{align}
+  (\text{第2項})
+  &= \int_{1/2}^{1} 8\pi z\sqrt{1-z^2} dz \\
+  &= \dfrac{-8\pi}{3}\left[(1-z^2)^{3/2}\right]_{1/2}^{1} \\
+  &= \dfrac{8\pi}{3}\left(\dfrac{3}{4}\right)^{3/2}
+  &= \sqrt{3}\pi
+\end{align}
+である．これらを\cref{eq:5}に代入して求める体積は
+\begin{align}
+  V &= \dfrac{4\pi^2}{3} - \sqrt{3}\pi -\sqrt{3}\pi
+  = \dfrac{4\pi^2}{3} - 2\sqrt{3}\pi
+\end{align}
+である．
+
+\end{document}
