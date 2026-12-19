@@ -1,0 +1,205 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+与えられたパラメータ曲線
+\begin{align}
+  \begin{dcases}
+    x(t) = (1+t)\sqrt{1+t} \\
+    y(t) = 3(1+t)\sqrt{1-t}
+  \end{dcases} \quad (-1 \le t \le 1) \label{eq:1}
+\end{align}
+について考える．
+
+\paragraph{(1)}
+
+$-1<t\leqq1$では
+\begin{align}
+  \dfrac{y(t)}{x(t)}
+  =3\sqrt{\dfrac{1-t}{1+t}}
+  =3\sqrt{-1+\dfrac{2}{1+t}}
+\end{align}
+である．$\dfrac{2}{1+t}$は単調減少するから$\dfrac{y(t)}{x(t)}$も単調減少する．\qed
+
+\paragraph{(2)}
+
+原点$O$と$P$の距離は
+\begin{align}
+  f(t)
+  =\sqrt{x(t)^2+y(t)^2}
+  =\sqrt{2}(1+t)\sqrt{5-4t}
+\end{align}
+である．一階微分は
+\begin{align}
+  f'(t)
+  & = \sqrt{2}\sqrt{5-4t} + \sqrt{2}(1+t)\dfrac{-2}{\sqrt{5-4t}} \\
+  & = \sqrt{2}\dfrac{5-4t}{\sqrt{5-4t}} + \sqrt{2}(1+t)\dfrac{-2}{\sqrt{5-4t}} \\
+  & = \dfrac{3\sqrt{2}(1-2t)}{\sqrt{5-4t}}
+\end{align}
+だから増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$f(t)$ の増減表}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{c|ccccc}
+    \hline
+    $t$ & $-1$ & $\cdots$ & $\dfrac{1}{2}$ & $\cdots$ & $1$ \\ \hline
+    $f'(t)$ & & $+$ & $0$ & $-$ & \\ \hline
+    $f(t)$ & $0$ & $\nearrow$ & $\dfrac{3\sqrt{6}}{2}$ & $\searrow$ & $2\sqrt{2}$ \\ \hline
+  \end{tabular}
+\end{table}
+
+したがって最大値は$t=\dfrac{1}{2}$の時の
+\begin{align}
+  \max f(t) = f\left(\dfrac{1}{2}\right) = \dfrac{3\sqrt{6}}{2}
+\end{align}
+である．
+
+\paragraph{(3)}
+
+\cref{eq:1}より
+\begin{align}
+  \begin{dcases}
+    x'(t) = \dfrac{3}{2}\sqrt{1+t} \\
+    y'(t) = 3\sqrt{1-t} - 3(1+t)\dfrac{1}{2\sqrt{1-t}} = \dfrac{3(1-3t)}{2\sqrt{1-t}}
+  \end{dcases}
+\end{align}
+だから増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$x(t)$ と $y(t)$ の増減表}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{c|ccccc}
+    \hline
+    $t$ & $-1$ & $\cdots$ & $\dfrac{1}{3}$ & $\cdots$ & $1$ \\ \hline
+    $x'(t)$ & $0$ & $+$ & $+$ & $+$ & $+$ \\ \hline
+    $x(t)$ & $0$ & $\nearrow$ & $\dfrac{8\sqrt{3}}{9}$ & $\nearrow$ & $2\sqrt{2}$ \\ \hline
+    $y'(t)$ & $+$ & $+$ & $0$ & $-$ & \\ \hline
+    $y(t)$ & $0$ & $\nearrow$ & $\dfrac{4\sqrt{6}}{3}$ & $\searrow$ & $0$ \\ \hline
+  \end{tabular}
+\end{table}
+
+よって点$P$の軌跡は下図のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.8,>=stealth,every node/.style={font=\small}]
+    \coordinate (O) at (0,0);
+    \coordinate (M) at ({3*sqrt(6)/4},{9*sqrt(2)/4});
+    \coordinate (E) at ({2*sqrt(2)},0);
+    % t=cos(theta) とおくと x=2sqrt(2)cos^3(theta/2),
+    % y=6sqrt(2)cos^2(theta/2)sin(theta/2)．端点 t=1 まで滑らかに描ける．
+    \fill[pattern=north east lines,pattern color=blue!65!black] (O)
+    plot[domain=180:0,samples=160]
+    ({2*sqrt(2)*cos(\x/2)^3},{6*sqrt(2)*cos(\x/2)^2*sin(\x/2)})
+    -- (E) -- cycle;
+    \draw[->,thick,gray!80!black] (0,0)--(3.25,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,0)--(0,3.6) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (M)--({3*sqrt(6)/4},0);
+    \draw[densely dotted,thick,gray!70!black] (M)--(0,{9*sqrt(2)/4});
+    \draw[line width=1.3pt,blue!85!black,domain=180:0,samples=160]
+    plot ({2*sqrt(2)*cos(\x/2)^3},{6*sqrt(2)*cos(\x/2)^2*sin(\x/2)});
+    \draw[line width=1.2pt,red!85!black] (O)--(M);
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (M) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (E) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[below=2pt] at (E) {$2\sqrt{2}$};
+    \node[above right=2pt,red!85!black,fill=white,inner sep=1pt] at (M) {$t=\frac{1}{2}$};
+    \node[below=3pt] at ({3*sqrt(6)/4},0) {$x(\frac{1}{2})$};
+    \node[left=3pt] at (0,{9*sqrt(2)/4}) {$y(\frac{1}{2})$};
+    \node[fill=white,inner sep=1pt,text=red!85!black] at (0.88,1.45) {$f(\frac{1}{2})$};
+    \node[fill=white,inner sep=1pt] at (2.05,1.0) {$D$};
+    \node[above right=2pt,blue!85!black,fill=white,inner sep=1pt] at (2.35,2.5) {$C$};
+  \end{tikzpicture}
+  \caption{点 $P$ の軌跡 $C$ と，$C$ と $x$ 軸で囲まれる領域 $D$}
+\end{figure}
+
+これを時計回りに$\dfrac{\pi}{2}$回転すると下図のようになる．
+
+\begin{figure}[htb]
+  \centering
+  % t=cos(theta)．最大距離は t=1/2（偏角60度）で R=3sqrt(6)/2．
+  % 通過領域の外縁は C の前半，半径 R の90度の円弧，C の後半を90度回した曲線．
+  \begin{tikzpicture}[scale=1.25,>=stealth,every node/.style={font=\small}]
+    \coordinate (O) at (0,0);
+    \coordinate (M) at ({3*sqrt(6)/4},{9*sqrt(2)/4});
+    \coordinate (N) at ({9*sqrt(2)/4},{-3*sqrt(6)/4});
+    \coordinate (E) at ({2*sqrt(2)},0);
+    \coordinate (F) at (0,{-2*sqrt(2)});
+    % まず通過領域全体を塗る．
+    \fill[pattern=north east lines,pattern color=red!75!black] (O)
+    plot[domain=180:60,samples=110]
+    ({2*sqrt(2)*cos(\x/2)^3},{6*sqrt(2)*cos(\x/2)^2*sin(\x/2)})
+    -- (M) arc[start angle=60,end angle=-30,radius={3*sqrt(6)/2}]
+    -- (N)
+    -- plot[domain=60:0,samples=90]
+    ({6*sqrt(2)*cos(\x/2)^2*sin(\x/2)},{-2*sqrt(2)*cos(\x/2)^3})
+    -- (F) -- cycle;
+    % 元の D を白で隠してから別の斜線で塗り分ける．
+    \fill[white] (O)
+    plot[domain=180:0,samples=160]
+    ({2*sqrt(2)*cos(\x/2)^3},{6*sqrt(2)*cos(\x/2)^2*sin(\x/2)})
+    -- (E) -- cycle;
+    \fill[pattern=north west lines,pattern color=blue!65!black] (O)
+    plot[domain=180:0,samples=160]
+    ({2*sqrt(2)*cos(\x/2)^3},{6*sqrt(2)*cos(\x/2)^2*sin(\x/2)})
+    -- (E) -- cycle;
+    \draw[->,thick,gray!80!black] (-0.25,0)--(4.18,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-3.32)--(0,3.7) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (O)--(M) (O)--(N);
+    \draw[line width=1.3pt,blue!85!black,domain=180:0,samples=160]
+    plot ({2*sqrt(2)*cos(\x/2)^3},{6*sqrt(2)*cos(\x/2)^2*sin(\x/2)});
+    \draw[line width=1.3pt,red!85!black] (M)
+    arc[start angle=60,end angle=-30,radius={3*sqrt(6)/2}];
+    \draw[line width=1.3pt,red!85!black,domain=60:0,samples=90]
+    plot ({6*sqrt(2)*cos(\x/2)^2*sin(\x/2)},{-2*sqrt(2)*cos(\x/2)^3});
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (E) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (M) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (N) {};
+    \node[circle,fill=red!85!black,inner sep=1.2pt] at (F) {};
+    \node[above left=2pt] at (O) {$O$};
+    \node[below=2pt] at (E) {$2\sqrt{2}$};
+    \node[left=3pt] at (F) {$-2\sqrt{2}$};
+    \node[above left=2pt,fill=white,inner sep=1pt] at (M) {$M$};
+    \node[below right=2pt,fill=white,inner sep=1pt] at (N) {$M'$};
+    \node[fill=white,inner sep=1pt] at (1.30,1.10) {$D$};
+    \node[fill=white,inner sep=1pt] at (2.05,-1.18) {追加部分};
+  \end{tikzpicture}
+  \caption{$D$ を時計回りに90度回して通過する領域（青斜線は元の $D$，赤斜線は追加部分）}
+\end{figure}
+
+この面積$S$は$D$の面積$S_D$と，半径$\max f(t)$の四分円の合計である．
+まず$S_D$は
+\begin{align}
+  S_D
+  &=\int_{0}^{2\sqrt{2}}ydx
+  =\int_{-1}^1y(t)x'(t)\,dt\\
+  &=\int_{-1}^{1} 3(1+t)\sqrt{1-t}\dfrac{3}{2}\sqrt{1+t} dt \\
+  &=\dfrac{9}{2}\int_{-1}^{1} (1+t) \sqrt{1-t} \sqrt{1+t} dt \\
+  &=\dfrac{9}{2}\int_{-1}^{1} (1+t) \sqrt{1-t^2} dt \\
+  &=9\int_{0}^{1} \sqrt{1-t^2} dt
+\end{align}
+である．この積分は半径$1$の四分円の面積$\dfrac{\pi}{4}$に等しいから
+\begin{align}
+  S_D = \dfrac{9\pi}{4}
+\end{align}
+である．
+よって求める面積は
+\begin{align}
+  S
+  &= S_D + \dfrac{\pi}{4}\left(f(1/2)\right)^2 \\
+  &=\dfrac{9\pi}{4}
+  +\dfrac{\pi}{4}\left(\dfrac{3\sqrt{6}}{2}\right)^2
+  =\dfrac{45\pi}{8}
+\end{align}
+である．
+
+\end{document}
