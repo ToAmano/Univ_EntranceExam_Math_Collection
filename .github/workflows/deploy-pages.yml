@@ -223,6 +223,9 @@ jobs:
           SITE_BASE_PATH: '/'
         run: cd web && npm run build
 
+      - name: Optimize large SVGs in the deploy artifact
+        run: python3 scratch/optimize_site_svg.py web/dist
+
       - name: Check Pages artifact size
         if: vars.CF_MIGRATION_ENABLED != 'true'
         run: python3 scratch/check_site_size.py web/dist
