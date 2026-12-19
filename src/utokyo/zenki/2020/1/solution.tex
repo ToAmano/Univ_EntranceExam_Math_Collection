@@ -1,0 +1,85 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.4cm,y=0.75cm]
+    \draw[->,gray!80!black] (-1.7,0) -- (1.2,0) node[right] {$x$};
+    \draw[->,gray!80!black] (0,-0.5) -- (0,7.7) node[above] {$y$};
+    \node[below right] at (0,0) {$O$};
+    \draw[blue!85!black,thick,domain=-1.5:1,samples=100] plot (\x,{\x*\x+2*\x+3});
+    \draw[teal!85!black,thick,domain=-1.5:1,samples=100] plot (\x,{2*\x*\x+3*\x+1});
+    \draw[orange!90!black,thick,domain=-1.5:1,samples=100] plot (\x,{3*\x*\x+\x+2});
+    \node[blue!85!black,left] at (-1.5,2.25) {$q_1$};
+    \node[teal!85!black,left] at (-1.5,1) {$q_2$};
+    \node[orange!90!black,left] at (-1.5,7.25) {$q_3$};
+  \end{tikzpicture}
+  \caption{$q_1=ax^2+bx+c$，$q_2=bx^2+cx+a$，$q_3=cx^2+ax+b$の様子．}
+\end{figure}
+
+与えられた$3$つの不等式
+\begin{align}
+  \begin{dcases}
+    ax^2+bx+c>0 \\
+    bx^2+cx+a>0 \\
+    cx^2+ax+b>0
+  \end{dcases} \label{eq:1}
+\end{align}
+について考える．
+
+\paragraph{(1)}
+
+$p<x$で\cref{eq:1}が成り立つので，$x\to\infty$の極限でもこれらの不等式が成り立つ．
+二次の係数$a,b,c$のうちに負のものがあると仮定し，対称性からそれを$a$とすると
+\begin{align}
+  \lim_{x\to\infty}\left(ax^2+bx+c\right) = -\infty
+\end{align}
+となって\cref{eq:1}が成り立たずに矛盾する．よって背理法により$a,b,c\geqq0$である．\qed
+
+\paragraph{(2)}
+
+$a,b,c>0$と仮定すると，$x\to-\infty$の時も\cref{eq:1}が成り立ってしまい，これは\cref{eq:1}の解集合が$p<x$であることに反して矛盾する．よって背理法により少なくとも1つは0である．\qed
+
+\paragraph{(3)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.2cm,y=1.1cm]
+    \draw[->,gray!80!black] (-1.7,0) -- (1.65,0) node[right] {$x$};
+    \draw[->,gray!80!black] (0,-0.7) -- (0,4.1) node[above] {$y$};
+    \node[below left] at (0,0) {$O$};
+    \draw[blue!85!black,thick,domain=-1.5:1.5,samples=100] plot (\x,{\x+1});
+    \draw[teal!85!black,thick,domain=-1.5:1.5,samples=100] plot (\x,{\x*\x+\x});
+    \draw[orange!90!black,thick,domain=-1.5:1.5,samples=100] plot (\x,{\x*\x+1});
+    \node[blue!85!black,left] at (-1.5,-0.5) {$q_1$};
+    \node[teal!85!black,left] at (-1.5,0.75) {$q_2$};
+    \node[orange!90!black,left] at (-1.5,3.25) {$q_3$};
+    \draw[red!85!black,very thick] (0,0) -- (1.55,0);
+    \node[circle,draw=red!85!black,fill=white,thick,inner sep=1.5pt] at (0,0) {};
+  \end{tikzpicture}
+  \caption{$a=0,\ b=c=1$の例．$q_1=x+1$，$q_2=x^2+x$，$q_3=x^2+1$．赤線は共通解$x>0$を表す．}
+\end{figure}
+
+(2)と対称性から，$a=0$として一般性を失わない．
+この時\cref{eq:1}は
+\begin{align}
+  \begin{dcases}
+    bx+c>0 \\
+    bx^2+cx>0 \\
+    cx^2+b>0
+  \end{dcases} \label{eq:2}
+\end{align}
+となる．$b=c=0$と仮定すると\cref{eq:2}は解なしだから，$b,c$のいずれかは(1)と合わせて正である．よって$x>0$では\cref{eq:2}は満たされる．
+
+一方で$x=0$とすると第2式が満たされないから，\cref{eq:2}の解は$0<x$である．したがって
+\begin{align}
+  p = 0
+\end{align}
+である．\qed
+
+\end{document}
