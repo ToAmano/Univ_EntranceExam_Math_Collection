@@ -1,0 +1,120 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.5cm,y=1.2cm,>=stealth,every node/.style={font=\small}]
+    % 配置例として alpha=1/4，P は theta=pi/3 の位置に置く．
+    \coordinate (A) at (-0.25,-3);
+    \coordinate (P) at ({pi/3+sqrt(3)/2},0.5);
+    \coordinate (Pzero) at (0,1);
+    \coordinate (Ppi) at ({pi},-1);
+    \draw[->,thick,gray!80!black] (-0.65,0)--(3.85,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-3.4)--(0,1.5) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (P)--({pi/3+sqrt(3)/2},0);
+    \draw[densely dotted,thick,gray!70!black] (P)--(0,0.5);
+    \draw[line width=1.3pt,blue!85!black,domain=0:180,samples=120,variable=\t]
+    plot ({\t*pi/180+sin(\t)},{cos(\t)});
+    \draw[line width=1.2pt,red!85!black] (A)--(P);
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (A) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (Pzero) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (Ppi) {};
+    \node[below left=2pt,red!85!black] at (A) {$A(-\alpha,-3)$};
+    \node[above right=2pt,blue!85!black,fill=white,inner sep=1pt] at (P) {$P(\theta)$};
+    \node[above left=2pt] at (Pzero) {$P(0)$};
+    \node[below right=2pt] at (Ppi) {$P(\pi)$};
+    \node[below=2pt] at ({pi/3+sqrt(3)/2},0) {$\theta+\sin\theta$};
+    \node[left=2pt] at (0,0.5) {$\cos\theta$};
+  \end{tikzpicture}
+  \caption{点$P(\theta)$の軌跡と線分$AP$}
+\end{figure}
+
+\paragraph{(1)}
+
+$A(-\alpha,-3), P(\theta+\sin\theta,\cos\theta)$の間の距離の二乗$f(\theta)$は
+\begin{align}
+  f(\theta)=(\theta+\sin\theta+\alpha)^2+(\cos\theta+3)^2 \label{eq:1}
+\end{align}
+である．微分すると
+\begin{align}
+  f'(\theta)
+  &= 2(\theta+\sin\theta+\alpha)(1+\cos\theta) - 2(\cos\theta+3)\sin\theta \\
+  &= 2\left[\theta+(\theta+\alpha)\cos\theta-2\sin\theta+\alpha\right] \label{eq:2}
+\end{align}
+となる．さらに微分を重ねると
+\begin{align}
+  \begin{dcases}
+    f''(\theta)=2\left[1-\cos\theta-(\theta+\alpha)\sin\theta\right]\\
+    f'''(\theta)=-2(\theta+\alpha)\cos\theta
+  \end{dcases}
+\end{align}
+となる．$f'''(\theta)$の正負は$-\cos\theta$と同じだから$0\le\theta<\dfrac{\pi}{2}$で負，$\dfrac{\pi}{2}<\theta\le\pi$で正で$f''(\theta)$は$\theta=\dfrac{\pi}{2}$で最小値
+\begin{align}
+  \min f''(\theta) = f''(\pi/2) = 2\left[1-\left(\dfrac{\pi}{2}+\alpha\right)\right] < 0
+\end{align}
+をとる．$f''(0)=0, f''(\pi)=4$と合わせて，$f''(\theta)$は$\dfrac{\pi}{2}<\theta<\pi$に唯一の零点$\theta=t$をもち，増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$f''(\theta)$の増減表}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{c|ccccccc}
+    \hline
+    $\theta$ & $0$ & $\cdots$ & $\dfrac{\pi}{2}$ & $\cdots$ & $t$ & $\cdots$ & $\pi$ \\ \hline
+    $f'''(\theta)$ & $-2\alpha$ & $-$ & $0$ & $+$ & $+$ & $+$ & $2(\pi+\alpha)$ \\ \hline
+    $f''(\theta)$ & $0$ & $\searrow$ & $2\left(1-\dfrac{\pi}{2}-\alpha\right)$ & $\nearrow$ & $0$ & $\nearrow$ & $4$ \\ \hline
+  \end{tabular}
+\end{table}
+
+次に$f'(\theta)$については$f'(0)=4\alpha>0, f'(\pi)=0$と合わせて，$f'(t)<0$であり，$f'$は$(0,t)$にただ1つの零点$\theta_0$を持つ．増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$f'(\theta)$の増減表}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{c|ccccccc}
+    \hline
+    $\theta$ & $0$ & $\cdots$ & $\theta_0$ & $\cdots$ & $t$ & $\cdots$ & $\pi$ \\ \hline
+    $f''(\theta)$ & $0$ & $-$ & $-$ & $-$ & $0$ & $+$ & $4$ \\ \hline
+    $f'(\theta)$ & $4\alpha$ & $\searrow$ & $0$ & $\searrow$ & $f'(t)<0$ & $\nearrow$ & $0$ \\ \hline
+  \end{tabular}
+\end{table}
+
+以上から題意は示された．\qed
+
+\paragraph{(2)}
+
+\begin{table}[htb]
+  \centering
+  \caption{$f(\theta)$の増減表}
+  \begin{tabular}{c|ccccc}
+    \hline
+    $\theta$ & $0$ & $\cdots$ & $\theta_0$ & $\cdots$ & $\pi$ \\ \hline
+    $f'(\theta)$ & $4\alpha$ & $+$ & $0$ & $-$ & $0$ \\ \hline
+    $f(\theta)$ & $\alpha^2+16$ & $\nearrow$ & $f(\theta_0)$ & $\searrow$ & $(\pi+\alpha)^2+4$ \\ \hline
+  \end{tabular}
+\end{table}
+
+(1)から$f(\theta)$の増減表は上表のようになり，$f(\theta)$は$\theta=\theta_0$で唯一の最大値をとる．よって題意の条件はこれが$\dfrac{\pi}{2}$より小さいこと:
+\begin{align}
+  \theta_0<\dfrac{\pi}{2}
+\end{align}
+である．このようになる条件は$f'(\pi/2)<0$だから\cref{eq:2}に$\theta=\dfrac{\pi}{2}$を代入して
+\begin{align}
+  & f'\left(\dfrac{\pi}{2}\right)=2\left(\dfrac{\pi}{2}-2+\alpha\right) < 0 \\
+  \therefore
+  & \alpha < 2-\dfrac{\pi}{2}
+\end{align}
+である．$\alpha>0$と合わせて求める条件は
+\begin{align}
+  0<\alpha<2-\dfrac{\pi}{2}
+\end{align}
+である．
+
+\end{document}
