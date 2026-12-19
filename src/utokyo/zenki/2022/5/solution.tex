@@ -145,7 +145,6 @@ $|PQ|=2$を保ったまま$Q$を$xy$平面上で動かすとその軌跡は円�
 の上を動く．これを$xy$平面に図示すると下図のようになる．
 
 \begin{figure}[htb]
-  % TODO: C,Dを追加
   \centering
   \begin{tikzpicture}[scale=3.1,>=stealth,every node/.style={font=\small}]
     % z=3/2 の例．中心距離 c=2-z，半径 r=sqrt(4-z^2)/2．
@@ -153,20 +152,26 @@ $|PQ|=2$を保ったまま$Q$を$xy$平面上で動かすとその軌跡は円�
     \pgfmathsetmacro{\cc}{2-\zz}
     \pgfmathsetmacro{\rr}{sqrt(4-\zz*\zz)/2}
     \coordinate (O) at (0,0);
-    \coordinate (C) at (\cc,0);
+    \coordinate (C) at ({\cc-\rr},0);
+    \coordinate (H) at (\cc,0);
+    \coordinate (D) at ({\cc+\rr},0);
     \coordinate (M) at ({\cc+\rr*cos(55)},{\rr*sin(55)});
     \draw[->,thick,gray!80!black] (-0.55,0)--(1.5,0) node[right] {$x$};
     \draw[->,thick,gray!80!black] (0,-0.95)--(0,0.95) node[above] {$y$};
-    \draw[line width=1.3pt,blue!85!black] (C) circle (\rr);
+    \draw[line width=1.3pt,blue!85!black] (H) circle (\rr);
     \draw[densely dotted,thick,gray!70!black] (M)--({\cc+\rr*cos(55)},0);
     \draw[densely dotted,thick,gray!70!black] (M)--(0,{\rr*sin(55)});
-    \draw[thick,teal!85!black] (C)--(M)
+    \draw[thick,teal!85!black] (H)--(M)
     node[midway,below right,fill=white,inner sep=1pt] {$r$};
     \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
-    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (C) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (C) {};
+    \node[circle,fill=teal!85!black,inner sep=1.2pt] at (H) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (D) {};
     \node[circle,fill=red!85!black,inner sep=1.4pt] at (M) {};
     \node[below left] at (O) {$O$};
-    \node[below,fill=white,inner sep=1pt] at (C) {$2-z$};
+    \node[above left=2pt,blue!85!black,fill=white,inner sep=1pt] at (C) {$C$};
+    \node[below,fill=white,inner sep=1pt] at (H) {$2-z$};
+    \node[below right=2pt,blue!85!black,fill=white,inner sep=1pt] at (D) {$D$};
     \node[above right,red!85!black] at (M) {$M$};
   \end{tikzpicture}
   \caption{$z/2$での中点$M$の軌跡．中心は$(2-z,0)$，半径は$r=\dfrac{\sqrt{4-z^2}}{2}$．}
@@ -176,14 +181,13 @@ $|PQ|=2$を保ったまま$Q$を$xy$平面上で動かすとその軌跡は円�
 上図の$x$軸と円の交点$C,D$でとり，
 \begin{align}
   \begin{dcases}
-    l_{\min} = \left|\dfrac{4-z^2}{4} - (2-z)\right|  \\
-    l_{\max} = \dfrac{4-z^2}{4} + 2-z
+    l_{\min} = \left|\dfrac{\sqrt{4-z^2}}{2} - (2-z)\right|  \\
+    l_{\max} = \dfrac{\sqrt{4-z^2}}{2} + 2-z
   \end{dcases}
 \end{align}
 である．したがってこれを$z$軸周りに回した図形は下図のように半径$l_{\min}$から$l_{\max}$までのドーナツ形の図形になる．
 
 \begin{figure}[htb]
-  % TODO: l_min, l_maxを追加
   \centering
   \begin{tikzpicture}[scale=2.8,>=stealth,every node/.style={font=\small}]
     % 図の値は z=3/2．c=2-z，r=sqrt(4-z^2)/2 で r>c．
@@ -201,6 +205,10 @@ $|PQ|=2$を保ったまま$Q$を$xy$平面上で動かすとその軌跡は円�
     \draw[densely dotted,thick,teal!85!black] (O) circle (\cc);
     \draw[->,thick,gray!80!black] ({-\rout-0.2},0)--({\rout+0.2},0) node[right] {$x$};
     \draw[->,thick,gray!80!black] (0,{-\rout-0.2})--(0,{\rout+0.2}) node[above] {$y$};
+    \draw[<-,thick,red!85!black] (0,\rin)--(-0.30,0.50)
+    node[above left,fill=white,inner sep=1pt] {$l_{\min}$};
+    \draw[->,thick,red!85!black] (O)--({\rout*cos(45)},{\rout*sin(45)})
+    node[pos=0.72,below right,fill=white,inner sep=1pt] {$l_{\max}$};
     \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
     \node[circle,fill=teal!85!black,inner sep=1.2pt] at (C) {};
     \node[below left,fill=white,inner sep=1pt] at (O) {$O$};
@@ -233,7 +241,7 @@ $|PQ|=2$を保ったまま$Q$を$xy$平面上で動かすとその軌跡は円�
 \begin{align}
   (\text{第1項})
   &= 8\pi\int_{\pi/6}^{\pi/2} \cos^2\theta d\theta  \\
-  &= 4\pi\left[\theta+\dfrac{1}{2}\cos2\theta\right]_{\pi/6}^{\pi/2} \\
+  &= 4\pi\left[\theta+\dfrac{1}{2}\sin 2\theta\right]_{\pi/6}^{\pi/2} \\
   &= \dfrac{4\pi^2}{3} - \sqrt{3}\pi
 \end{align}
 である．第2項はそのまま積分できて
