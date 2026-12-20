@@ -17,17 +17,43 @@ const newestYear = Math.max(...years);
 const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) => record.tags.includes(tag)).length]));
 ---
 
-<Layout title="過去問の複合検索 | Math Solutions" description="大学・日程・年度・出題分野を組み合わせて、数学の過去問を探せます。">
-	<main class="search-page" id="compound-search">
+<Layout title="過去問の複合検索 | Math Solutions" description="大学・日程・年度・出題分野・キーワードを組み合わせて、数学の過去問と解答解説を探せます。">
+	<main class="search-page" id="compound-search" data-index-url={`${baseUrl}/search-index.json`}>
 		<nav class="breadcrumb" aria-label="パンくずリスト">
 			<a href={baseUrl + '/'}>トップ</a><span aria-hidden="true">/</span><span>複合検索</span>
 		</nav>
 		<header class="page-header">
 			<h1>過去問の<span class="gradient-text">複合検索</span></h1>
-			<p>大学・日程・年度・分野を組み合わせて問題を探せます。</p>
+			<p>大学・日程・年度・分野とキーワード（問題文・解答解説・類題テーマ）を組み合わせて問題を探せます。</p>
 		</header>
 
 		<form class="filter-panel glass" id="search-filters" aria-label="検索条件">
+			<div class="keyword-filter">
+				<label for="search-keyword" class="keyword-label">
+					キーワード検索 <span>問題文・解答解説・類題テーマ・数式（スペース区切りでAND検索）</span>
+				</label>
+				<div class="keyword-controls">
+					<input
+						type="search"
+						name="q"
+						id="search-keyword"
+						placeholder="例：通過領域 / コーシー・シュワルツ / sin x / 格子点"
+						autocomplete="off"
+						enterkeyhint="search"
+					/>
+					<label class="scope-label">
+						<span class="sr-only">検索対象</span>
+						<select name="scope" id="search-scope">
+							<option value="all">問題文＋解答解説</option>
+							<option value="problem">問題文・テーマのみ</option>
+						</select>
+					</label>
+				</div>
+				<p class="index-status" id="index-status" aria-live="polite">
+					キーワード欄を選択・入力すると全{records.length.toLocaleString('ja-JP')}問の本文データを読み込みます。
+				</p>
+			</div>
+
 			<div class="basic-filters">
 				<label>大学
 					<select name="university" id="search-university">
@@ -54,6 +80,7 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 					<select name="sort" id="search-sort">
 						<option value="newest">新しい年度から</option>
 						<option value="oldest">古い年度から</option>
+						<option value="relevance">関連度順（キーワード検索時）</option>
 					</select>
 				</label>
 			</div>
@@ -90,22 +117,30 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 			</div>
 			<p id="no-results" class="no-results glass" hidden>該当する問題はありません。条件を変更してください。</p>
 			<ol class="results-list" id="search-results">
-				{records.map((record) => (
-					<li class="result-row glass" data-search-row
-						data-university={record.university} data-category={record.category}
-						data-year={record.year} data-question={record.question}
-						data-tags={JSON.stringify(record.tags)}>
-						<a href={baseUrl + '/solutions/' + record.slug + '/'} class="result-link">
-							<span class="result-main">
-								<strong>{univName(record.university)} {catName(record.category)} {record.year}年 第{record.question}問</strong>
-								<span class="result-tags">
-									{record.tags.length ? record.tags.map((tag) => <span class="result-tag">{tag}</span>) : <span class="untagged">分野未登録</span>}
+				{records.map((record) => {
+					const title = `${univName(record.university)} ${catName(record.category)} ${record.year}年 第${record.question}問`;
+					return (
+						<li class="result-row glass" data-search-row
+							data-slug={record.slug}
+							data-title={title}
+							data-university={record.university} data-category={record.category}
+							data-year={record.year} data-question={record.question}
+							data-tags={JSON.stringify(record.tags)}>
+							<a href={baseUrl + '/solutions/' + record.slug + '/'} class="result-link">
+								<span class="result-main">
+									<span class="result-header-line">
+										<strong>{title}</strong>
+										<span class="result-tags">
+											{record.tags.length ? record.tags.map((tag) => <span class="result-tag">{tag}</span>) : <span class="untagged">分野未登録</span>}
+										</span>
+									</span>
+									<span class="result-snippet" data-snippet hidden></span>
 								</span>
-							</span>
-							<span class="result-arrow" aria-hidden="true">→</span>
-						</a>
-					</li>
-				))}
+								<span class="result-arrow" aria-hidden="true">→</span>
+							</a>
+						</li>
+					);
+				})}
 			</ol>
 			<button type="button" id="show-more" class="show-more" hidden>さらに表示</button>
 		</section>
@@ -113,7 +148,33 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 </Layout>
 
 <script>
-	import { filterSearchRecords } from '../lib/compound-search.mjs';
+	import { filterSearchRecords, prepareIndexedRow } from '../lib/compound-search.mjs';
+
+	interface SearchRow {
+		slug: string;
+		title: string;
+		university: string;
+		category: string;
+		year: number;
+		question: number;
+		tags: string[];
+		element: HTMLElement;
+		snippetElement: HTMLElement | null;
+		groups?: string[];
+		problemText?: string;
+		solutionText?: string;
+		normMeta?: string;
+		normGroups?: string;
+		normProblem?: string;
+		normSolution?: string;
+	}
+
+	const FIELD_LABELS: Record<string, string> = {
+		problem: '問題文',
+		solution: '解答',
+		group: '類題テーマ',
+		meta: '問題情報',
+	};
 
 	function setupCompoundSearch() {
 		const root = document.querySelector<HTMLElement>('#compound-search');
@@ -125,17 +186,72 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 		const empty = root.querySelector<HTMLElement>('#no-results');
 		const more = root.querySelector<HTMLButtonElement>('#show-more');
 		const reset = root.querySelector<HTMLButtonElement>('#search-reset');
-		if (!form || !list || !count || !empty || !more || !reset) return;
+		const keywordInput = root.querySelector<HTMLInputElement>('#search-keyword');
+		const scopeSelect = root.querySelector<HTMLSelectElement>('#search-scope');
+		const sortSelect = root.querySelector<HTMLSelectElement>('#search-sort');
+		const statusEl = root.querySelector<HTMLElement>('#index-status');
+		if (!form || !list || !count || !empty || !more || !reset || !keywordInput || !scopeSelect || !sortSelect || !statusEl) return;
 
-		const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-search-row]')).map((element) => ({
-			university: element.dataset.university || '',
-			category: element.dataset.category || '',
-			year: Number(element.dataset.year),
-			question: Number(element.dataset.question),
-			tags: JSON.parse(element.dataset.tags || '[]') as string[],
-			element,
-		}));
+		const indexUrl = root.dataset.indexUrl || '/search-index.json';
+		const rows: SearchRow[] = Array.from(list.querySelectorAll<HTMLElement>('[data-search-row]')).map((element) => {
+			const row: SearchRow = {
+				slug: element.dataset.slug || '',
+				title: element.dataset.title || '',
+				university: element.dataset.university || '',
+				category: element.dataset.category || '',
+				year: Number(element.dataset.year),
+				question: Number(element.dataset.question),
+				tags: JSON.parse(element.dataset.tags || '[]') as string[],
+				element,
+				snippetElement: element.querySelector<HTMLElement>('[data-snippet]'),
+			};
+			return prepareIndexedRow(row, null);
+		});
+
 		let visibleLimit = 40;
+		let indexState: 'idle' | 'loading' | 'ready' | 'error' = 'idle';
+		let indexPromise: Promise<void> | null = null;
+		let isComposing = false;
+		let debounceTimer: number | null = null;
+		let userPinnedSort = false;
+
+		function setIndexStatus(message: string, state: 'idle' | 'loading' | 'ready' | 'error') {
+			statusEl!.textContent = message;
+			statusEl!.dataset.state = state;
+		}
+
+		async function ensureIndexLoaded() {
+			if (indexState === 'ready') return;
+			if (indexPromise) return indexPromise;
+			indexState = 'loading';
+			setIndexStatus('全文インデックスを読み込み中です…', 'loading');
+			indexPromise = (async () => {
+				try {
+					const resp = await fetch(indexUrl);
+					if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+					const payload = await resp.json();
+					const items = payload?.items || {};
+					let indexedCount = 0;
+					for (const row of rows) {
+						const entry = items[row.slug];
+						if (entry) {
+							prepareIndexedRow(row, entry);
+							indexedCount++;
+						}
+					}
+					indexState = 'ready';
+					setIndexStatus(`全文インデックス読み込み完了（${indexedCount.toLocaleString('ja-JP')}問の本文・解答・類題テーマが検索可能）`, 'ready');
+				} catch (err) {
+					indexState = 'error';
+					indexPromise = null;
+					setIndexStatus('全文インデックスの読み込みに失敗しました（大学・年度・分野での検索は引き続き利用できます）。', 'error');
+					console.error('[compound-search] failed to load search-index.json:', err);
+				} finally {
+					render(false);
+				}
+			})();
+			return indexPromise;
+		}
 
 		function setSelect(name: string, value: string) {
 			const select = form!.elements.namedItem(name) as HTMLSelectElement;
@@ -143,9 +259,19 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 		}
 		function restoreUrl() {
 			const params = new URLSearchParams(location.search);
+			keywordInput!.value = params.get('q') || '';
+			setSelect('scope', params.get('scope') === 'problem' ? 'problem' : 'all');
 			setSelect('university', params.get('university') || '');
 			setSelect('category', params.get('category') || '');
-			setSelect('sort', params.get('sort') || 'newest');
+			const urlSort = params.get('sort');
+			if (urlSort) {
+				setSelect('sort', urlSort);
+				userPinnedSort = true;
+			} else if (keywordInput!.value.trim()) {
+				setSelect('sort', 'relevance');
+			} else {
+				setSelect('sort', 'newest');
+			}
 			(form!.elements.namedItem('from') as HTMLInputElement).value = params.get('from') || '';
 			(form!.elements.namedItem('to') as HTMLInputElement).value = params.get('to') || '';
 			for (const checkbox of form!.querySelectorAll<HTMLInputElement>('input[name="tag"]')) {
@@ -157,48 +283,168 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 		function filters() {
 			const data = new FormData(form!);
 			const parseYear = (value: FormDataEntryValue | null) => value && /^\d{4}$/.test(String(value)) ? Number(value) : null;
+			const sortRaw = String(data.get('sort') || 'newest');
+			const sort = sortRaw === 'oldest' || sortRaw === 'relevance' ? sortRaw : 'newest';
 			return {
+				query: String(data.get('q') || '').trim(),
+				queryScope: data.get('scope') === 'problem' ? 'problem' : 'all',
 				university: String(data.get('university') || ''),
 				category: String(data.get('category') || ''),
 				yearFrom: parseYear(data.get('from')),
 				yearTo: parseYear(data.get('to')),
 				tags: data.getAll('tag').map(String),
 				tagMode: data.get('tagMode') === 'any' ? 'any' : 'all',
-				sort: data.get('sort') === 'oldest' ? 'oldest' : 'newest',
+				sort,
 			};
 		}
 		function updateUrl(current: ReturnType<typeof filters>) {
 			const url = new URL(location.href);
 			url.search = '';
+			if (current.query) url.searchParams.set('q', current.query);
+			if (current.queryScope === 'problem') url.searchParams.set('scope', 'problem');
 			if (current.university) url.searchParams.set('university', current.university);
 			if (current.category) url.searchParams.set('category', current.category);
 			if (current.yearFrom !== null) url.searchParams.set('from', String(current.yearFrom));
 			if (current.yearTo !== null) url.searchParams.set('to', String(current.yearTo));
 			for (const tag of current.tags) url.searchParams.append('tag', tag);
 			if (current.tagMode === 'any') url.searchParams.set('tagMode', 'any');
-			if (current.sort === 'oldest') url.searchParams.set('sort', 'oldest');
+			if (current.sort === 'oldest' || (current.sort === 'relevance' && userPinnedSort)) {
+				url.searchParams.set('sort', current.sort);
+			} else if (current.sort !== 'relevance' && current.query && userPinnedSort) {
+				url.searchParams.set('sort', current.sort);
+			}
 			history.replaceState(history.state, '', url);
+		}
+		function renderSnippet(row: SearchRow, field: string | null | undefined, segments: { text: string; highlight: boolean }[] | null | undefined) {
+			const el = row.snippetElement;
+			if (!el) return;
+			el.textContent = '';
+			if (!segments || segments.length === 0) {
+				el.hidden = true;
+				return;
+			}
+			if (field && FIELD_LABELS[field]) {
+				const badge = document.createElement('span');
+				badge.className = 'snippet-badge';
+				badge.textContent = FIELD_LABELS[field];
+				el.append(badge);
+			}
+			for (const seg of segments) {
+				if (seg.highlight) {
+					const mark = document.createElement('mark');
+					mark.textContent = seg.text;
+					el.append(mark);
+				} else {
+					el.append(document.createTextNode(seg.text));
+				}
+			}
+			el.hidden = false;
 		}
 		function render(syncUrl = true) {
 			const current = filters();
+			const waitingForIndex = Boolean(current.query) && indexState === 'loading';
 			const matches = filterSearchRecords(rows, current);
-			rows.forEach((row) => { row.element.hidden = true; });
-			for (const row of matches.slice(0, visibleLimit)) {
-				row.element.hidden = false;
-				list!.append(row.element);
+			rows.forEach((row) => {
+				row.element.hidden = true;
+				if (row.snippetElement) {
+					row.snippetElement.hidden = true;
+					row.snippetElement.textContent = '';
+				}
+			});
+			for (const item of matches.slice(0, visibleLimit)) {
+				item.element.hidden = false;
+				renderSnippet(item, item._snippetField, item._snippetSegments);
+				list!.append(item.element);
 			}
-			count!.textContent = matches.length.toLocaleString('ja-JP') + '問';
-			empty!.hidden = matches.length !== 0;
+			if (waitingForIndex) {
+				count!.textContent = '検索中…';
+				empty!.hidden = true;
+			} else {
+				count!.textContent = matches.length.toLocaleString('ja-JP') + '問';
+				empty!.hidden = matches.length !== 0;
+			}
 			more!.hidden = matches.length <= visibleLimit;
 			if (syncUrl) updateUrl(current);
 		}
+
+		function syncAutoSort() {
+			if (userPinnedSort) return;
+			sortSelect!.value = keywordInput!.value.trim() ? 'relevance' : 'newest';
+		}
+
+		function triggerKeywordSearch(immediate = false) {
+			syncAutoSort();
+			if (keywordInput!.value.trim() && indexState === 'idle') {
+				void ensureIndexLoaded();
+			}
+			if (debounceTimer !== null) {
+				window.clearTimeout(debounceTimer);
+				debounceTimer = null;
+			}
+			if (immediate) {
+				visibleLimit = 40;
+				render();
+			} else {
+				debounceTimer = window.setTimeout(() => {
+					debounceTimer = null;
+					visibleLimit = 40;
+					render();
+				}, 90);
+			}
+		}
+
 		restoreUrl();
+		if (keywordInput.value.trim()) {
+			void ensureIndexLoaded();
+		}
 		render(false);
-		form.addEventListener('submit', (event) => event.preventDefault());
-		form.addEventListener('input', () => { visibleLimit = 40; render(); });
-		form.addEventListener('change', () => { visibleLimit = 40; render(); });
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			triggerKeywordSearch(true);
+		});
+		keywordInput.addEventListener('focus', () => {
+			if (indexState === 'idle') void ensureIndexLoaded();
+		});
+		keywordInput.addEventListener('compositionstart', () => {
+			isComposing = true;
+		});
+		keywordInput.addEventListener('compositionend', () => {
+			isComposing = false;
+			triggerKeywordSearch(true);
+		});
+		keywordInput.addEventListener('keydown', (event) => {
+			if (event.key === 'Enter') {
+				event.preventDefault();
+				if (event.isComposing || event.keyCode === 229 || isComposing) return;
+				triggerKeywordSearch(true);
+			}
+		});
+		keywordInput.addEventListener('input', () => {
+			if (!isComposing) triggerKeywordSearch(false);
+		});
+		keywordInput.addEventListener('search', () => {
+			// Handles clearing via native 'x' button in <input type="search">.
+			triggerKeywordSearch(true);
+		});
+		sortSelect.addEventListener('change', () => {
+			userPinnedSort = true;
+		});
+		form.addEventListener('change', (event) => {
+			if (event.target === keywordInput) return;
+			if (event.target === scopeSelect && keywordInput!.value.trim() && indexState === 'idle') {
+				void ensureIndexLoaded();
+			}
+			visibleLimit = 40;
+			render();
+		});
 		more.addEventListener('click', () => { visibleLimit += 40; render(false); });
-		reset.addEventListener('click', () => { form!.reset(); visibleLimit = 40; render(); });
+		reset.addEventListener('click', () => {
+			form!.reset();
+			userPinnedSort = false;
+			visibleLimit = 40;
+			render();
+		});
 	}
 
 	setupCompoundSearch();
@@ -214,6 +460,20 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 	.page-header h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin: 0 0 .5rem; }
 	.page-header p, .results-heading p { margin: 0; color: var(--text-muted); }
 	.filter-panel { padding: clamp(1rem, 3vw, 2rem); }
+	.keyword-filter { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(148,163,184,.2); }
+	.keyword-label { display: block; font-size: .9rem; font-weight: 700; margin-bottom: .5rem; }
+	.keyword-label span { color: var(--text-muted); font-size: .78rem; font-weight: 400; margin-left: .4rem; }
+	.keyword-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; }
+	.keyword-controls input[type="search"], .keyword-controls select {
+		padding: .75rem .85rem; background: #111b2e; color: var(--text-main);
+		border: 1px solid rgba(148,163,184,.36); border-radius: .65rem; font: inherit; font-weight: 500; min-width: 0;
+	}
+	.keyword-controls input[type="search"]::placeholder { color: var(--text-subtle); }
+	.keyword-controls input[type="search"]:focus-visible, .keyword-controls select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+	.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+	.index-status { margin: .45rem 0 0; font-size: .76rem; color: var(--text-muted); }
+	.index-status[data-state="ready"] { color: var(--secondary); }
+	.index-status[data-state="error"] { color: #fca5a5; }
 	.basic-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
 	.basic-filters label { display: grid; gap: .4rem; font-size: .82rem; font-weight: 700; }
 	.basic-filters select, .basic-filters input { width: 100%; min-width: 0; padding: .72rem .7rem; background: #111b2e; color: var(--text-main); border: 1px solid rgba(148,163,184,.34); border-radius: .6rem; font: inherit; font-weight: 500; }
@@ -242,18 +502,34 @@ const tagCounts = new Map(TOPIC_TAGS.map((tag) => [tag, records.filter((record) 
 	.results-heading p { font-size: .82rem; }
 	.results-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
 	.result-row { overflow: hidden; }
-	.result-row[hidden], .no-results[hidden], .show-more[hidden] { display: none; }
+	.result-row[hidden], .no-results[hidden], .show-more[hidden], .result-snippet[hidden] { display: none; }
 	.result-link { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.1rem; color: var(--text-main); text-decoration: none; }
 	.result-link:hover { background: rgba(96,165,250,.09); }
 	.result-link:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
-	.result-main { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
-	.result-main strong { font-size: .9rem; }
+	.result-main { display: flex; flex-direction: column; gap: .38rem; min-width: 0; }
+	.result-header-line { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+	.result-header-line strong { font-size: .9rem; }
 	.result-tags { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
 	.result-tag { border-radius: 99px; border: 1px solid rgba(96,165,250,.28); background: rgba(96,165,250,.1); color: #bfdbfe; padding: .1rem .45rem; font-size: .7rem; }
 	.untagged { color: var(--text-subtle); font-size: .72rem; }
-	.result-arrow { color: var(--primary); font-size: 1.2rem; }
+	.result-snippet { font-size: .79rem; color: var(--text-muted); line-height: 1.5; word-break: break-word; }
+	.snippet-badge {
+		display: inline-block; margin-right: .45rem; padding: .05rem .38rem; border-radius: .3rem;
+		background: rgba(52, 211, 153, .14); border: 1px solid rgba(52, 211, 153, .35);
+		color: #a7f3d0; font-size: .68rem; font-weight: 700; vertical-align: baseline;
+	}
+	.result-snippet :global(mark) {
+		background: rgba(251, 191, 36, .28); color: #fef08a; border-radius: .2rem; padding: 0 .14rem;
+	}
+	.result-arrow { color: var(--primary); font-size: 1.2rem; flex: none; }
 	.no-results { padding: 2rem; text-align: center; color: var(--text-muted); }
 	.show-more { display: block; margin: 1.2rem auto 0; }
 	@media (max-width: 900px) { .basic-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-	@media (max-width: 560px) { .basic-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .basic-filters label:last-child { grid-column: span 2; } .topic-grid { grid-template-columns: 1fr; } .search-page { padding-inline: .8rem; } }
+	@media (max-width: 560px) {
+		.keyword-controls { grid-template-columns: 1fr; }
+		.basic-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.basic-filters label:last-child { grid-column: span 2; }
+		.topic-grid { grid-template-columns: 1fr; }
+		.search-page { padding-inline: .8rem; }
+	}
 </style>
