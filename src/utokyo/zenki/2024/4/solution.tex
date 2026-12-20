@@ -1,0 +1,200 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.5cm,y=1.5cm,>=stealth,every node/.style={font=\small}]
+    % t=19/5 の例．c，r，a は本文の式から計算し，(3,a) は C_t 上に置く．
+    \pgfmathsetmacro{\tval}{19/5}
+    \pgfmathsetmacro{\fval}{sqrt(2)*(4-\tval*\tval/4)}
+    \pgfmathsetmacro{\cval}{\tval*\tval*\tval/4-3*\tval}
+    \pgfmathsetmacro{\rval}{sqrt((\tval-\cval)*(\tval-\cval)+\fval*\fval)}
+    \pgfmathsetmacro{\aval}{sqrt(\rval*\rval-(3-\cval)*(3-\cval))}
+    \coordinate (Ct) at (\cval,0);
+    \coordinate (P) at (\tval,\fval);
+    \coordinate (A) at (3,\aval);
+    \draw[->,thick,gray!80!black] (-0.15,0) -- (4.45,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.82) -- (0,3.25) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (A) -- (3,0);
+    \draw[densely dotted,thick,gray!70!black] (P) -- (\tval,0);
+    \draw[line width=1.3pt,teal!85!black] (Ct) circle[radius=\rval];
+    \draw[line width=1.3pt,blue!85!black]
+    plot[domain=2.65:4.16,samples=100,variable=\x] (\x,{sqrt(2)*(4-\x*\x/4)});
+    \draw[thick,orange!90!black]
+    (3.25,{\fval-\tval/sqrt(2)*(3.25-\tval)})
+    -- (4.18,{\fval-\tval/sqrt(2)*(4.18-\tval)});
+    \draw[thick,gray!70!black] (Ct) -- (P);
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (Ct) {};
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (A) {};
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (P) {};
+    \node[below left=2pt,fill=white,inner sep=1pt] at (Ct) {$(c(t),0)$};
+    \node[above left=2pt,red!85!black,fill=white,inner sep=1pt] at (A) {$(3,a)$};
+    \node[below right=2pt,blue!85!black,fill=white,inner sep=1pt] at (P) {$(t,f(t))$};
+    \node[below=2pt,fill=white,inner sep=1pt] at (3,0) {$3$};
+    \node[below=2pt,fill=white,inner sep=1pt] at (\tval,0) {$t$};
+    \node[teal!85!black,below left=2pt,fill=white,inner sep=1pt]
+    at (1.17,-1.24) {$C_t$};
+    \node[blue!85!black,above left=2pt,fill=white,inner sep=1pt]
+    at (2.73,{sqrt(2)*(4-2.73*2.73/4)}) {$y=f(x)$};
+  \end{tikzpicture}
+  \caption{円$C_t$と放物線の接点付近．橙色の直線は共通接線}
+\end{figure}
+
+\paragraph{(1)}
+
+与えられた放物線
+\begin{align}
+  C:y = f(x) = \dfrac{-\sqrt{2}}{4}\left(x^2-16\right) \label{eq:1}
+\end{align}
+の$x=t$における接線$ell_t$を考える．一階微分は
+\begin{align}
+  f'(x)=-\dfrac{x}{\sqrt{2}} \label{eq:2}
+\end{align}
+だから，
+\begin{align}
+  \ell_t: y = g(x) = -\dfrac{t}{\sqrt{2}}(x-t)+f(t)
+\end{align}
+である．
+
+さて，円の中心を$(c(t),0)$とすると，まず接点$(t,f(t))$での半径と接線の直交条件から
+\begin{align}
+  &
+  \begin{pmatrix}
+    t-c(t) \\ f(t)
+  \end{pmatrix}\cdot
+  \begin{pmatrix}
+    1 \\ f'(t)
+  \end{pmatrix} = 0 \\
+  & (t-c(t))+f(t)f'(t) = 0
+\end{align}
+である．\cref{eq:1,eq:2}を代入して$c(t)$についてとくと
+\begin{align}
+  c(t)
+  & = t + f(t)f'(t) \\
+  & = t + \dfrac{t}{\sqrt{2}}\dfrac{\sqrt{2}}{4}\left(t^2-16\right) \\
+  & = t + \dfrac{t}{4}\left(t^2-16\right) \\
+  & = \dfrac{t}{4}\left(t^2-12\right)  \label{eq:3}
+\end{align}
+である．
+
+したがって半径$r(t)$の二乗は
+\begin{align}
+  \left\{r(t)\right\}^2
+  & = (t-c(t))^2 +\left\{f(t)\right\}^2 \\
+  & = \left\{f(t)f'(t)\right\}^2 + \left\{f(t)\right\}^2 \quad (\because\text{\cref{eq:3}})\\
+  & = \left\{f(t)\right\}^2\left[1+\left\{f'(t)\right\}^2\right]
+\end{align}
+だから\cref{eq:1,eq:2}を代入して
+\begin{align}
+  \left\{r(t)\right\}^2
+  & = \dfrac{1}{8}(t^2-16)^2\left[1+\dfrac{t^2}{2}\right] \\
+  & = \dfrac{1}{16}(t^2-16)^2(2+t^2) \label{eq:4}
+\end{align}
+である．\cref{eq:3,eq:4}をまとめて
+\begin{align}
+  \begin{dcases}
+    c(t) = \dfrac{t}{4}\left(t^2-12\right) \\
+    r(t)^2 =\dfrac{(16-t^2)^2(t^2+2)}{16}
+  \end{dcases} \label{eq:5}
+\end{align}
+である．
+
+\paragraph{(2)}
+
+円$C_t$の方程式は
+\begin{align}
+  C_t: (x-c(t))^2 + y^2 = \left\{r(t)\right\}^2 \label{eq:6}
+\end{align}
+である．これが$(3,a)$を通るから
+\begin{align}
+  a^2 = h(t) = \left\{r(t)\right\}^2 - (3-c(t))^2
+\end{align}
+である．これを満たすような$t$の数を調べれば良い．
+この右辺を$h(t)$とおけば$y=h(t)$と$y=a^2$の交点の数が求める$t$の数に等しい．
+\cref{eq:5}を代入すると
+\begin{align}
+  h(t)
+  &= \dfrac{(16-t^2)^2(t^2+2)}{16} - \left[3-\dfrac{t}{4}\left(t^2-12\right)\right]^2 \\
+  &= \dfrac{(16-t^2)^2(t^2+2)}{16} - \dfrac{1}{16}\left[12-t\left(t^2-12\right)\right]^2
+\end{align}
+だから両辺に$16$をかけて整理を続けて
+\begin{align}
+  16h(t)
+  &= (16-t^2)^2(t^2+2) - (-t^3+12t+12)^2 \\
+  &= (t^6-30t^4+192t^2+512) - (t^6-24t^4-24t^3+144t^2+288t+144) \\
+  &= -6t^4+24t^3+48t^2-288t+368 \\
+  \therefore
+  8h(t)
+  &= -3t^4+12t^3+24t^2-144t+184
+\end{align}
+を得る．以下この増減を調べる．一階微分は
+\begin{align}
+  8h'(t)
+  &= -12t^3+36t^2+48t-144 \\
+  &= -12\left(t^3-3t^2-4t+12\right) \\
+  &= -12(t-2)(t-3)(t+2)
+\end{align}
+だから，増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$h(t)$の増減表．括弧付きの値は区間端での極限}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{c|ccccccc}
+    \hline
+    $t$     & $0$      & $\cdots$   & $2$ & $\cdots$   & $3$                   & $\cdots$   & $4$    \\ \hline
+    $h'(t)$ &          & $-$        & $0$ & $+$        & $0$                   & $-$        &        \\ \hline
+    $h(t)$  & $(23)$   & $\searrow$ & $5$ & $\nearrow$ & $\dfrac{49}{8}$      & $\searrow$ & $(-1)$ \\ \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.2cm,y=0.9cm,>=stealth,every node/.style={font=\small}]
+    % a^2=11/2（5<a^2<49/8）の例．h(0)=23 は表示範囲より上にある．
+    \draw[->,thick,gray!80!black] (-0.12,0) -- (4.28,0) node[right] {$t$};
+    \draw[->,thick,gray!80!black] (0,-1.22) -- (0,8.35) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (0,5) -- (2,5) -- (2,0);
+    \draw[densely dotted,thick,gray!70!black] (0,6.125) -- (4.15,6.125);
+    \draw[densely dotted,thick,gray!70!black] (3,6.125) -- (3,0);
+    \begin{scope}
+      \clip (0,-1.12) rectangle (4.05,8.15);
+      \draw[line width=1.3pt,blue!85!black]
+      plot[domain=0:4,samples=180,variable=\x]
+      (\x,{(-3*\x*\x*\x*\x+12*\x*\x*\x+24*\x*\x-144*\x+184)/8});
+    \end{scope}
+    \draw[line width=1.2pt,red!85!black] (0,5.5) -- (4.15,5.5);
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (2,5) {};
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (3,6.125) {};
+    \node[circle,draw=blue!85!black,thick,fill=white,inner sep=1.4pt] at (4,-1) {};
+    \node[below=2pt,fill=white,inner sep=1pt] at (2,0) {$2$};
+    \node[below=2pt,fill=white,inner sep=1pt] at (3,0) {$3$};
+    \node[above right=2pt,fill=white,inner sep=1pt] at (4,0) {$4$};
+    \node[left=2pt,fill=white,inner sep=1pt] at (0,5) {$5$};
+    \node[left=2pt,fill=white,inner sep=1pt] at (0,6.125) {$\frac{49}{8}$};
+    \node[above right=2pt,gray!80!black] at (3.22,6.125) {$y=f(3)^2$};
+    \node[above right=2pt,red!85!black,fill=white,inner sep=1pt]
+    at (3.73,5.5) {$y=a^2$};
+    \node[above right=2pt,blue!85!black,fill=white,inner sep=1pt]
+    at (3.70,{(-3*3.70*3.70*3.70*3.70+12*3.70*3.70*3.70+24*3.70*3.70-144*3.70+184)/8}) {$y=h(t)$};
+  \end{tikzpicture}
+  \caption{$y=h(t)$と$y=a^2$の交点．}
+\end{figure}
+
+題意より$0<a<f(3)=\dfrac{7\sqrt{2}}{4}$に注意して，
+求める解の数は
+\begin{align}
+  \begin{dcases}
+    1 & (0<a<\sqrt{5}),\\
+    2 & (a=\sqrt{5}),\\
+    3 & (\sqrt{5}<a<7\sqrt{2}/4)
+  \end{dcases}
+\end{align}
+である．
+
+\end{document}
