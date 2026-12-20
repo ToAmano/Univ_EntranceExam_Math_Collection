@@ -1,0 +1,245 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.15cm,y=1.15cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (2,1);
+    % 4本の反射軸のうち，座標軸以外の2本を参考線として描く．
+    \draw[densely dotted,thick,gray!70!black] (-2.25,-2.25)--(2.25,2.25);
+    \draw[densely dotted,thick,gray!70!black] (-2.25,2.25)--(2.25,-2.25);
+    \draw[->,thick,gray!80!black] (-2.6,0)--(2.75,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-2.6)--(0,2.75) node[above] {$y$};
+    \node[below left] at (O) {$O$};
+    \node[gray!70!black,fill=white,inner sep=1pt] at (1.65,1.95) {$y=x$};
+    \node[gray!70!black,fill=white,inner sep=1pt] at (-1.65,1.95) {$y=-x$};
+    \node[circle,fill=red!85!black,inner sep=1.6pt] at (P) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (1,2) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (-1,2) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (-2,1) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (-2,-1) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (-1,-2) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (1,-2) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (2,-1) {};
+    \node[above right=2pt,red!85!black] at (P) {$(2,1)$};
+    \node[above right=2pt] at (1,2) {$(1,2)$};
+    \node[above left=2pt] at (-1,2) {$(-1,2)$};
+    \node[above left=2pt] at (-2,1) {$(-2,1)$};
+    \node[below left=2pt] at (-2,-1) {$(-2,-1)$};
+    \node[below left=2pt] at (-1,-2) {$(-1,-2)$};
+    \node[below right=2pt] at (1,-2) {$(1,-2)$};
+    \node[below right=2pt] at (2,-1) {$(2,-1)$};
+  \end{tikzpicture}
+  \caption{初期点$(2,1)$（赤）から到達しうる8点と反射軸}
+\end{figure}
+
+それぞれの操作で移動する点は
+\begin{align}
+  \begin{dcases}
+    \text{$x$軸対称}  & (a,b) \to (a,-b) \\
+    \text{$y$軸対称}  & (a,b) \to (-a,b) \\
+    \text{$y=x$対称}  & (a,b) \to (b,a) \\
+    \text{$y=-x$対称} & (a,b) \to (-b,-a)
+  \end{dcases} \label{eq:1}
+\end{align}
+である．
+$(2,1)$からはじめてそれぞれの操作を行うととりうる点は
+\begin{align}
+  \boxed{(\pm2,\pm1),\quad(\pm1,\pm2)}
+\end{align}
+の8点である．
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=0.9cm,y=0.9cm,>=stealth,every node/.style={font=\small}]
+    % A_1=(2,-1), A_2=(-2,1), A_3=(1,2), A_4=(-1,-2).
+    % B_1=(2,1), B_2=(-1,2), B_3=(-2,-1), B_4=(1,-2).
+    \foreach \dx in {0,7} {
+      \begin{scope}[xshift=\dx cm]
+        \draw[->,thick,gray!80!black] (-2.55,0)--(2.65,0) node[right] {$x$};
+        \draw[->,thick,gray!80!black] (0,-2.55)--(0,2.65) node[above] {$y$};
+        \foreach \v in {-2,-1,1,2} {
+          \draw[gray!80!black] (\v,0.06)--(\v,-0.06) node[below,font=\scriptsize,fill=white,inner sep=0.7pt] {$\v$};
+          \draw[gray!80!black] (0.06,\v)--(-0.06,\v) node[left,font=\scriptsize,fill=white,inner sep=0.7pt] {$\v$};
+        }
+        \foreach \xx/\yy in {2/1,1/2,-1/2,-2/1,-2/-1,-1/-2,1/-2,2/-1}
+        \node[circle,fill=blue!85!black,inner sep=1.3pt] at (\xx,\yy) {};
+      \end{scope}
+    }
+    \begin{scope}
+      \foreach \xx/\yy in {2/-1,-2/1,1/2,-1/-2} {
+        \draw[densely dotted,thick,gray!70!black] (\xx,\yy)--(\xx,0);
+        \draw[densely dotted,thick,gray!70!black] (\xx,\yy)--(0,\yy);
+      }
+      \draw[red!85!black,line width=1.2pt] (2,-1)--(1,2)--(-2,1)--(-1,-2)--cycle;
+      \foreach \xx/\yy in {2/-1,-2/1,1/2,-1/-2}
+      \node[circle,fill=red!85!black,inner sep=1.8pt] at (\xx,\yy) {};
+      \node[above right=2pt,red!85!black,fill=white,inner sep=0.8pt] at (2,-1) {$A_1$};
+      \node[above left=2pt,red!85!black,fill=white,inner sep=0.8pt] at (-2,1) {$A_2$};
+      \node[above right=2pt,red!85!black,fill=white,inner sep=0.8pt] at (1,2) {$A_3$};
+      \node[below left=2pt,red!85!black,fill=white,inner sep=0.8pt] at (-1,-2) {$A_4$};
+      \node[anchor=west] at (-2.5,3.1) {奇数時刻};
+    \end{scope}
+    \begin{scope}[xshift=7cm]
+      \foreach \xx/\yy in {2/1,-1/2,-2/-1,1/-2} {
+        \draw[densely dotted,thick,gray!70!black] (\xx,\yy)--(\xx,0);
+        \draw[densely dotted,thick,gray!70!black] (\xx,\yy)--(0,\yy);
+      }
+      \draw[red!85!black,line width=1.2pt] (2,1)--(-1,2)--(-2,-1)--(1,-2)--cycle;
+      \foreach \xx/\yy in {2/1,-1/2,-2/-1,1/-2}
+      \node[circle,fill=red!85!black,inner sep=1.8pt] at (\xx,\yy) {};
+      \node[above right=2pt,red!85!black,fill=white,inner sep=0.8pt] at (2,1) {$B_1$};
+      \node[above left=2pt,red!85!black,fill=white,inner sep=0.8pt] at (-1,2) {$B_2$};
+      \node[below left=2pt,red!85!black,fill=white,inner sep=0.8pt] at (-2,-1) {$B_3$};
+      \node[below right=2pt,red!85!black,fill=white,inner sep=0.8pt] at (1,-2) {$B_4$};
+      \node[anchor=west] at (-2.5,3.1) {偶数時刻};
+    \end{scope}
+    \node at (3.5,-3.4) {1秒後の遷移確率（行：出発点，列：到着点）};
+    \node[font=\normalsize] at (3.5,-5.8) {$
+      T_{A\to B}=
+      \begin{array}{c|cccc}
+        & B_1 & B_2 & B_3 & B_4 \\ \hline
+        A_1 & \displaystyle\frac{1}{3} & \displaystyle\frac{1}{6} & \displaystyle\frac{1}{3} & \displaystyle\frac{1}{6} \\
+        A_2 & \displaystyle\frac{1}{3} & \displaystyle\frac{1}{6} & \displaystyle\frac{1}{3} & \displaystyle\frac{1}{6} \\
+        A_3 & \displaystyle\frac{1}{6} & \displaystyle\frac{1}{3} & \displaystyle\frac{1}{6} & \displaystyle\frac{1}{3} \\
+        A_4 & \displaystyle\frac{1}{6} & \displaystyle\frac{1}{3} & \displaystyle\frac{1}{6} & \displaystyle\frac{1}{3}
+    \end{array}$};
+    % \node at (3.5,-8.45) {$T_{B\to A}=T_{A\to B}^{\mathsf T}$};
+  \end{tikzpicture}
+  \caption{奇数時刻の点$A_k$と偶数時刻の点$B_k$，および1秒後の遷移確率}
+\end{figure}
+
+\cref{eq:1}の操作では，$n$が奇数の時には
+\begin{align}
+  (2,-1),(-2,1),(1,2),(-1,-2)
+\end{align}
+の4点，$n$が偶数の時には残りの
+\begin{align}
+  (2,1), (-1,2), (-2,-1),(1,-2)
+\end{align}
+の4点に移動する．そこで上図のように$A_1,\cdots,A_4,B_1,\cdots,B_4$をおき，$n$秒後に点$A_k,B_k$に$P$がある確率をそれぞれ$a_k(n),b_k(n)$とおく．
+すると遷移確率を要素に持つ行列を
+\begin{align}
+  A(n) =
+  \begin{pmatrix} a_1(n)\\a_2(n)\\a_3(n)\\a_4(n)
+  \end{pmatrix},
+  B(n) =
+  \begin{pmatrix} b_1(n)\\b_2(n)\\b_3(n)\\b_4(n)
+  \end{pmatrix}
+\end{align}
+と定義すると，$n=2i,2i+1$に対して
+\begin{align}
+  & A(2i+1)=MB(2i), B(2i+2)=M^{T}A(2i+1) \\
+  & M =
+  \begin{pmatrix}
+    \dfrac{1}{3}&\dfrac{1}{6}&\dfrac{1}{3}&\dfrac{1}{6}\\
+    \dfrac{1}{3}&\dfrac{1}{6}&\dfrac{1}{3}&\dfrac{1}{6}\\
+    \dfrac{1}{6}&\dfrac{1}{3}&\dfrac{1}{6}&\dfrac{1}{3}\\
+    \dfrac{1}{6}&\dfrac{1}{3}&\dfrac{1}{6}&\dfrac{1}{3}
+  \end{pmatrix}
+  =\dfrac{1}{6}
+  \begin{pmatrix}
+    2&1&2&1\\
+    2&1&2&1\\
+    1&2&1&2\\
+    1&2&1&2
+  \end{pmatrix} \label{eq:2}
+\end{align}
+となる．したがって$B$について
+\begin{align}
+  B(2i+2) = M^{T}MB(2i) \label{eq:3}
+\end{align}
+となる．具体的に$M^{T}M$を計算すると
+\begin{align}
+  M^{T}M = \dfrac{1}{36}
+  \begin{pmatrix}
+    2&2&1&1\\
+    1&1&2&2\\
+    2&2&1&1\\
+    1&1&2&2
+  \end{pmatrix}
+  \begin{pmatrix}
+    2&1&2&1\\
+    2&1&2&1\\
+    1&2&1&2\\
+    1&2&1&2
+  \end{pmatrix}
+  = \dfrac{1}{18}
+  \begin{pmatrix}
+    5 & 4 & 5 & 4 \\
+    4 & 5 & 4 & 5 \\
+    5 & 4 & 5 & 4 \\
+    4 & 5 & 4 & 5
+  \end{pmatrix} \label{eq:4}
+\end{align}
+となる．すなわち$b_1{2i+2}$と$b_3{2i+2}$は全く同じ形で
+\begin{align}
+  b_1(2i+2) = b_3(2i+2) = \dfrac{1}{18}\left[5b_1(2i)+4b_2(2i)+5b_3(2i)+4b_4(2i)\right]
+\end{align}
+と書けるから，$i\ge1$に対して$b_1(2i)=b_3(2i)$である．
+また上の議論より$b_1(2i+1)=b_3(2i+1)=0$であるから，
+$n \ge 1$に対して$b_1(n)=b_3(n)$である．
+すなわち最初から$n$秒後にPが点$(2,1), (-2, -1)$にいる確率は等しく，題意は示された．\qed
+
+\paragraph{(3)}
+
+\cref{eq:4}より，(2)と同様に$b_1(2i)=b_3(2i)=p(2i)$，$b_2(2i)=b_4(2i)=q(2i)$とおける．
+確率の和が$1$だから
+\begin{align}
+  2p(2i)+2q(2i)=1 \label{eq:5}
+\end{align}
+である．\cref{eq:4}を$p(2i),q(2i)$で表すと
+\begin{align}
+  p(2i+2)
+  &= \dfrac{1}{18}\left[5p(2i)+4q(2i)+5p(2i)+4q(2i)\right] \\
+  &= \dfrac{1}{9}\left[5p(2i)+4q(2i)\right] \\
+  &= \dfrac{1}{9}\left[5p(2i)+2-4q(2i)\right] \quad (\because\text{\cref{eq:5}})\\
+  &= \dfrac{1}{9}\left[p(2i)+2\right]
+\end{align}
+となる．変形して
+\begin{align}
+  p(2i+2)-\dfrac{1}{4} = \dfrac{1}{9}\left[p(2i)-\dfrac{1}{4}\right]
+\end{align}
+だから漸化式を繰り返し用いて
+\begin{align}
+  p(2i) = \left(\dfrac{1}{9}\right)^{i-1}\left[p(2)-\dfrac{1}{4}\right]+\dfrac{1}{4}
+\end{align}
+となる．\cref{eq:4}および$a_1(0)=1$から初期条件は
+\begin{align}
+  p(2) = \dfrac{5}{18}
+\end{align}
+なので代入して
+\begin{align}
+  p(2i)
+  &= \left(\dfrac{1}{9}\right)^{i-1}\left[\dfrac{5}{18}-\dfrac{1}{4}\right]+\dfrac{1}{4} \\
+  &= \left(\dfrac{1}{9}\right)^{i-1}\left[\dfrac{1}{36}\right]+\dfrac{1}{4} \\
+  &= \dfrac{1}{4}\left(\dfrac{1}{9}\right)^{i}+\dfrac{1}{4}
+\end{align}
+となる．よって求める確率は$n \ge 1$に対して
+\begin{align}
+  p(n) &=
+  \begin{dcases}
+    0 & (n\text{が奇数}),\\
+    \dfrac{1}{4}\left(1+\dfrac{1}{9^{n/2}}\right)&(n\text{が偶数})
+\end{dcases}}
+\end{align}
+である．
+
+% TODO
+% (2)の対称操作に関する議論でもでる
+
+% 4種類の操作はいずれも正方形の対称変換における反射である．初期点$(2,1)$から得られる8点には，正方形の8つの対称変換が一対一に対応する．奇数回の反射の合成は反射であるから，$n$が奇数なら初期点にもその反対の点$(-2,-1)$にも戻れない．
+
+% $n$が偶数のときは回転に対応する4点にいる．2回の操作による位置の変化は，元の点に戻る回転と半回転がそれぞれ確率$5/18$，左右の四分の一回転がそれぞれ確率$2/9$である．この分布は半回転による入れ替えに対して不変だから，2回以上の偶数回後には初期点とその反対の点の確率は等しい．\qed
+
+\end{document}
