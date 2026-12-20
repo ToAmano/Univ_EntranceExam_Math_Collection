@@ -1,0 +1,326 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \tdplotsetmaincoords{65}{115}
+  \begin{tikzpicture}[tdplot_main_coords,scale=3.2,>=stealth,every node/.style={font=\small}]
+    \coordinate (O) at (0,0,0);
+    \coordinate (A) at (1,0,0);
+    \coordinate (B) at (0,1,0);
+    \coordinate (C) at (0,0,1);
+    \coordinate (D) at (0.5,0,0.5);
+    % 0<k<1/2 の例として k=0.4 とし，断面と三角形の交線を描く．
+    \pgfmathsetmacro{\k}{0.4}
+    \coordinate (K) at (\k,0,0);
+    \coordinate (KY) at (\k,0.82,0);
+    \coordinate (KYZ) at (\k,0.82,0.8);
+    \coordinate (KZ) at (\k,0,0.8);
+    \coordinate (E) at (\k,{1-\k},0);
+    \coordinate (F) at (\k,{1-2*\k},\k);
+    \draw[densely dotted,thick,gray!70!black] (B)--(C) (D)--(C);
+    \fill[teal!35,opacity=0.35] (K)--(KY)--(KYZ)--(KZ)--cycle;
+    \draw[densely dotted,thick,teal!85!black] (K)--(KY)--(KYZ)--(KZ)--cycle;
+    \draw[->,thick,gray!80!black] (O)--(1.45,0,0) node[below] {$x$};
+    \draw[->,thick,gray!80!black] (O)--(0,1.35,0) node[left] {$y$};
+    \draw[->,thick,gray!80!black] (O)--(0,0,1.3) node[above] {$z$};
+    \fill[blue!15,opacity=0.65] (A)--(B)--(D)--cycle;
+    \draw[line width=1.3pt,blue!85!black] (A)--(B)--(D)--cycle;
+    \draw[line width=1.4pt,red!85!black] (E)--(F);
+    \draw[->,line width=1.2pt,red!85!black,domain=30:330,samples=80,variable=\t]
+    plot ({1.13},{0.22*cos(\t)},{0.22*sin(\t)});
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (A) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (B) {};
+    \node[circle,fill=gray!80!black,inner sep=1.2pt] at (C) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (D) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[below right=2pt] at (A) {$A$};
+    \node[above left=2pt] at (B) {$B$};
+    \node[above left=2pt] at (C) {$C$};
+    \node[above right=2pt,fill=white,inner sep=1pt] at (D) {$D$};
+    \node[above right=2pt,fill=white,inner sep=1pt,text=teal!85!black] at (KZ) {$x=k$};
+  \end{tikzpicture}
+  \caption{$D$を$AC$の中点とする三角形$ABD$と$x$軸まわりの回転．赤線は$x=k$における三角形の断面}
+\end{figure}
+
+$x=k$を固定した断面を考える．$D(1/2,0,1/2)$だから，$0\le k \le \dfrac{1}{2}$の時と$\dfrac{1}{2}\le k \le 1$の時で断面の様子が変わるのでそれぞれ考える．
+
+まず，線分$AB$と$x=k$の交点$P_k$の座標は$P_k(k,1-k,0)$である．
+
+\subparagraph{$1^{\circ}$ $0\le k \le \dfrac{1}{2}$の時}
+
+\begin{figure}[htb]
+  \centering
+  \begin{subcaptionblock}{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[x=4.0cm,y=4.0cm,>=stealth,every node/.style={font=\small}]
+      % k=2/5 の断面．H_k は線分 P_kQ_k 上にある．
+      \pgfmathsetmacro{\k}{0.4}
+      \coordinate (O) at (0,0);
+      \coordinate (P) at ({1-\k},0);
+      \coordinate (Q) at ({1-2*\k},\k);
+      \coordinate (H) at ({(1-\k)/2},{(1-\k)/2});
+      \draw[->,thick,gray!80!black] (-0.08,0)--(0.88,0) node[right] {$y$};
+      \draw[->,thick,gray!80!black] (0,-0.08)--(0,0.72) node[above] {$z$};
+      \draw[densely dotted,thick,gray!70!black] (Q)--({1-2*\k},0) (Q)--(0,\k);
+      \draw[densely dotted,thick,red!85!black] (O)--(H);
+      \draw[densely dotted,thick,red!85!black]
+      (H)--({(1-\k)/2},0) (H)--(0,{(1-\k)/2});
+      \draw[line width=1.3pt,blue!85!black] (P)--(Q);
+      \node[circle,fill=blue!85!black,inner sep=1.4pt] at (P) {};
+      \node[circle,fill=blue!85!black,inner sep=1.4pt] at (Q) {};
+      \node[circle,fill=red!85!black,inner sep=1.4pt] at (H) {};
+      \node[above left=2pt] at (O) {$O$};
+      \node[above right=2pt,fill=white,inner sep=1pt] at (P) {$P_k$};
+      \node[above left=2pt,fill=white,inner sep=1pt] at (Q) {$Q_k$};
+      \node[below right=2pt,fill=white,inner sep=1pt] at (H) {$H_k$};
+      \node[below=2pt] at ({1-2*\k},0) {$1-2k$};
+      \node[below=2pt] at (P) {$1-k$};
+      \node[left=2pt] at (0,\k) {$k$};
+      \node[above=2pt,fill=white,inner sep=1pt] at ({(1-\k)/2},0) {$\frac{1-k}{2}$};
+      \node[right=2pt,fill=white,inner sep=1pt] at (0,{(1-\k)/2}) {$\frac{1-k}{2}$};
+    \end{tikzpicture}
+    \caption{$yz$平面内の線分$P_kQ_k$と垂足$H_k$}
+  \end{subcaptionblock}
+  \hfill
+  \begin{subcaptionblock}{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[x=2.8cm,y=2.8cm,>=stealth,every node/.style={font=\small}]
+      % k=2/5 では外半径 1-k，内半径 (1-k)/sqrt(2) の円環となる．
+      \pgfmathsetmacro{\k}{0.4}
+      \pgfmathsetmacro{\outer}{1-\k}
+      \pgfmathsetmacro{\inner}{\outer/sqrt(2)}
+      \coordinate (O) at (0,0);
+      \coordinate (P) at ({1-\k},0);
+      \coordinate (Q) at ({1-2*\k},\k);
+      \coordinate (H) at ({(1-\k)/2},{(1-\k)/2});
+      \fill[pattern=north east lines,pattern color=blue!75!black,even odd rule]
+      (O) circle (\outer) (O) circle (\inner);
+      \draw[->,thick,gray!80!black] (-0.78,0)--(0.78,0) node[right] {$y$};
+      \draw[->,thick,gray!80!black] (0,-0.78)--(0,0.78) node[above] {$z$};
+      \draw[line width=1.2pt,blue!85!black] (O) circle (\outer);
+      \draw[line width=1.2pt,teal!85!black] (O) circle (\inner);
+      \draw[line width=1.2pt,blue!85!black] (P)--(Q);
+      \draw[densely dotted,thick,red!85!black] (O)--(H);
+      \node[circle,fill=blue!85!black,inner sep=1.3pt] at (P) {};
+      \node[circle,fill=blue!85!black,inner sep=1.3pt] at (Q) {};
+      \node[circle,fill=red!85!black,inner sep=1.3pt] at (H) {};
+      \node[below left=2pt,fill=white,inner sep=1pt] at (O) {$O$};
+      \node[below right=2pt,fill=white,inner sep=1pt] at (P) {$P_k$};
+      \node[above left=2pt,fill=white,inner sep=1pt] at (Q) {$Q_k$};
+      \node[above right=2pt,fill=white,inner sep=1pt] at (H) {$H_k$};
+    \end{tikzpicture}
+    \caption{線分の回転でできる円環}
+  \end{subcaptionblock}
+  \hfill
+  \begin{subcaptionblock}{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[x=2.2cm,y=2.2cm,>=stealth,every node/.style={font=\small}]
+      % k=1/5 では Q_k が最短点で，内半径は |OQ_k|．
+      \pgfmathsetmacro{\k}{0.2}
+      \pgfmathsetmacro{\outer}{1-\k}
+      \pgfmathsetmacro{\inner}{sqrt((1-2*\k)^2+\k^2)}
+      \coordinate (O) at (0,0);
+      \coordinate (P) at ({1-\k},0);
+      \coordinate (Q) at ({1-2*\k},\k);
+      \coordinate (H) at ({(1-\k)/2},{(1-\k)/2});
+      \fill[pattern=north east lines,pattern color=blue!75!black,even odd rule]
+      (O) circle (\outer) (O) circle (\inner);
+      \draw[->,thick,gray!80!black] (-1.02,0)--(1.02,0) node[right] {$y$};
+      \draw[->,thick,gray!80!black] (0,-1.02)--(0,1.02) node[above] {$z$};
+      \draw[line width=1.2pt,blue!85!black] (O) circle (\outer);
+      \draw[line width=1.2pt,teal!85!black] (O) circle (\inner);
+      \draw[densely dotted,thick,gray!70!black] (Q)--(H);
+      \draw[densely dotted,thick,red!85!black] (O)--(Q);
+      \draw[line width=1.2pt,blue!85!black] (P)--(Q);
+      \node[circle,fill=blue!85!black,inner sep=1.3pt] at (P) {};
+      \node[circle,fill=blue!85!black,inner sep=1.3pt] at (Q) {};
+      \node[circle,fill=red!85!black,inner sep=1.3pt] at (H) {};
+      \node[below left=2pt,fill=white,inner sep=1pt] at (O) {$O$};
+      \node[below right=2pt,fill=white,inner sep=1pt] at (P) {$P_k$};
+      \node[above right=2pt,fill=white,inner sep=1pt] at (Q) {$Q_k$};
+      \node[above left=2pt,fill=white,inner sep=1pt] at (H) {$H_k$};
+    \end{tikzpicture}
+    \caption{$H_k$が線分外にある場合の円環}
+  \end{subcaptionblock}
+  \caption{左・中央は$k=\dfrac{2}{5}$，右は$k=\dfrac{1}{5}$．円環の外半径は$1-k$で，内半径は中央で$|OH_k|$，右で$|OQ_k|$}
+\end{figure}
+
+直線$BD$の方程式は
+\begin{align}
+  \begin{pmatrix}
+    x \\ y \\ z
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    0 \\ 1 \\ 0
+  \end{pmatrix}
+  + t
+  \begin{pmatrix}
+    1/2 \\ -1 \\ 1/2
+  \end{pmatrix}
+\end{align}
+だから，線分$BD$と$x=k$の交点$Q_k$の座標は$t=2k$の時の$Q_k(k,1-2k,k)$である．
+よってこの時$x=k$における断面は線分$P_kQ_k$で，$yz$平面で図示すると上図のようになる．直線$P_kQ_k$の方程式は
+\begin{align}
+  z = -(y-1+k)
+\end{align}
+だから，原点からおろした垂足は$H_k\left(k,\dfrac{1-k}{2},\dfrac{1-k}{2}\right)$であり，$\dfrac{1-k}{2}$と$1-2k$の大小を考えると
+\begin{align}
+  \dfrac{1-k}{2} \le 1-2k
+  \iff
+  k \le \dfrac{1}{3}
+\end{align}
+だから，線分$P_kQ_k$を$z$軸周りに回したドーナツ状の領域は
+\begin{align}
+  &
+  \begin{dcases}
+    |OQ_k|^2 \le y^2+z^2 \le |OP_k|^2 & \left(0 \le k \le \dfrac{1}{3}\right) \\
+    |OH_k|^2 \le y^2+z^2 \le |OP_k|^2 & \left(\dfrac{1}{2} \le k \le \dfrac{1}{2}\right)
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    (1-2k)^2+k^2 \le y^2+z^2 \le (1-k)^2 & \left(0 \le k \le \dfrac{1}{3}\right) \\
+    \dfrac{(1-k)^2}{2} \le y^2+z^2 \le (1-k)^2 & \left(\dfrac{1}{2} \le k \le \dfrac{1}{2}\right)
+  \end{dcases}
+\end{align}
+となる．したがってこの面積$S(k)$とすると
+\begin{align}
+  S(k)
+  &=
+  \begin{dcases}
+    \pi\left[(1-k)^2-(1-2k)^2-k^2\right]  & \left(0 \le k \le \dfrac{1}{3}\right) \\
+    \pi\left[(1-k)^2-\dfrac{(1-k)^2}{2}\right] & \left(\dfrac{1}{2} \le k \le \dfrac{1}{2}\right)
+  \end{dcases} \\
+  &=
+  \begin{dcases}
+    \pi(-4k^2+2k)  & \left(0 \le k \le \dfrac{1}{3}\right) \\
+    \pi\dfrac{(1-k)^2}{2} & \left(\dfrac{1}{2} \le k \le \dfrac{1}{2}\right)
+  \end{dcases} \label{eq:1}
+\end{align}
+である．
+
+\subparagraph{$2^{\circ}$ $\dfrac{1}{2} \le k \le 1$の時}
+
+\begin{figure}[htb]
+  \centering
+  \begin{subcaptionblock}{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[x=5cm,y=5cm,>=stealth,every node/.style={font=\small}]
+      % k=3/5 の断面．H_k は線分 P_kQ_k の中点．
+      \pgfmathsetmacro{\k}{0.6}
+      \coordinate (O) at (0,0);
+      \coordinate (P) at ({1-\k},0);
+      \coordinate (Q) at (0,{1-\k});
+      \coordinate (H) at ({(1-\k)/2},{(1-\k)/2});
+      \draw[->,thick,gray!80!black] (-0.08,0)--(0.88,0) node[right] {$y$};
+      \draw[->,thick,gray!80!black] (0,-0.08)--(0,0.72) node[above] {$z$};
+      \draw[densely dotted,thick,red!85!black] (O)--(H);
+      \draw[densely dotted,thick,red!85!black]
+      (H)--({(1-\k)/2},0) (H)--(0,{(1-\k)/2});
+      \draw[line width=1.3pt,blue!85!black] (P)--(Q);
+      \node[circle,fill=blue!85!black,inner sep=1.4pt] at (P) {};
+      \node[circle,fill=blue!85!black,inner sep=1.4pt] at (Q) {};
+      \node[circle,fill=red!85!black,inner sep=1.4pt] at (H) {};
+      \node[below left=2pt] at (O) {$O$};
+      \node[above right=2pt,fill=white,inner sep=1pt] at (P) {$P_k$};
+      \node[above left=2pt,fill=white,inner sep=1pt] at (Q) {$Q_k$};
+      \node[below right=2pt,fill=white,inner sep=1pt] at (H) {$H_k$};
+      \node[below=2pt] at (P) {$1-k$};
+      \node[left=2pt] at (Q) {$1-k$};
+      \node[below=2pt] at ({(1-\k)/2},0) {$\frac{1-k}{2}$};
+      \node[left=2pt] at (0,{(1-\k)/2}) {$\frac{1-k}{2}$};
+    \end{tikzpicture}
+    \caption{$yz$平面内の線分$P_kQ_k$と垂足$H_k$}
+  \end{subcaptionblock}
+  \hfill
+  \begin{subcaptionblock}{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.9cm,y=3.9cm,>=stealth,every node/.style={font=\small}]
+      % k=3/5 では外半径 1-k，内半径 (1-k)/sqrt(2) の円環となる．
+      \pgfmathsetmacro{\k}{0.6}
+      \pgfmathsetmacro{\outer}{1-\k}
+      \pgfmathsetmacro{\inner}{\outer/sqrt(2)}
+      \coordinate (O) at (0,0);
+      \coordinate (P) at ({1-\k},0);
+      \coordinate (Q) at (0,{1-\k});
+      \coordinate (H) at ({(1-\k)/2},{(1-\k)/2});
+      \fill[pattern=north east lines,pattern color=blue!75!black,even odd rule]
+      (O) circle (\outer) (O) circle (\inner);
+      \draw[->,thick,gray!80!black] (-0.56,0)--(0.56,0) node[right] {$y$};
+      \draw[->,thick,gray!80!black] (0,-0.56)--(0,0.56) node[above] {$z$};
+      \draw[line width=1.2pt,blue!85!black] (O) circle (\outer);
+      \draw[line width=1.2pt,teal!85!black] (O) circle (\inner);
+      \draw[line width=1.2pt,blue!85!black] (P)--(Q);
+      \draw[densely dotted,thick,red!85!black] (O)--(H);
+      \node[circle,fill=blue!85!black,inner sep=1.3pt] at (P) {};
+      \node[circle,fill=blue!85!black,inner sep=1.3pt] at (Q) {};
+      \node[circle,fill=red!85!black,inner sep=1.3pt] at (H) {};
+      \node[below left=2pt,fill=white,inner sep=1pt] at (O) {$O$};
+      \node[below right=2pt,fill=white,inner sep=1pt] at (P) {$P_k$};
+      \node[above left=2pt,fill=white,inner sep=1pt] at (Q) {$Q_k$};
+      \node[above right=2pt,fill=white,inner sep=1pt] at (H) {$H_k$};
+    \end{tikzpicture}
+    \caption{線分の回転でできる円環}
+  \end{subcaptionblock}
+  \caption{$\dfrac{1}{2}<k<1$における断面と回転後の円環（図は$k=\dfrac{3}{5}$）．円環の外半径は$1-k$，内半径は$|OH_k|$}
+\end{figure}
+
+この時は直線$AD$の方程式は
+\begin{align}
+  \begin{pmatrix}
+    x \\ y \\ z
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    1 \\ 0 \\ 0
+  \end{pmatrix}
+  + t
+  \begin{pmatrix}
+    -1/2 \\ 0 \\ 1/2
+  \end{pmatrix}
+\end{align}
+だから，線分$AD$と$x=k$の交点$Q_k$の座標は$t=2(1-k)$の時の$Q_k(k,0,1-k)$である．
+よってこの時$x=k$における断面は線分$P_kQ_k$で，$yz$平面で図示すると上図のようになる．直線$P_kQ_k$の方程式は
+\begin{align}
+  z = -(y-1+k)
+\end{align}
+だから，原点からおろした垂足は$H_k\left(k,\dfrac{1-k}{2},\dfrac{1-k}{2}\right)$である．よって線分$P_kQ_k$を$x$軸周りに回したドーナツ状の領域の面積$S(k)$は
+\begin{align}
+  S(k)
+  & = \pi\left[|OP_k|^2-|OH_k|^2\right] \\
+  & = \pi\left[(1-k)^2-\dfrac{(1-k)^2}{2}\right] \\
+  & = \pi\dfrac{(1-k)^2}{2} \label{eq:2}
+\end{align}
+である．
+\casesend
+
+以上\cref{eq:1,eq:2}をまとめて，$x=k$での領域の面積$S(k)$は
+\begin{align}
+  S(k)&=
+  \begin{dcases}
+    \pi(-4k^2+2k)  & \left(0 \le k \le \dfrac{1}{3}\right) \\
+    \pi\dfrac{(1-k)^2}{2} & \left(\dfrac{1}{2} \le k \le 1 \right)
+  \end{dcases}
+\end{align}
+である．よって求める体積$V$はこれを$x$軸方向に積分したもので
+\begin{align}
+  V
+  &= \int_{0}^{1}S(k)dk \\
+  &= \int_{0}^{1/3}\pi(-4k^2+2k) dk + \int_{1/3}^{1}\pi\dfrac{(1-k)^2}{2}dk \\
+  &= \pi\left[\dfrac{-4k^3}{3}+k^2\right]_{0}^{1/3}
+  -\dfrac{\pi}{6}\left[(1-k)^3\right]_{1/3}^{1} \\
+  &= \pi\left[\dfrac{-4}{81}+\dfrac{1}{9}\right]
+  +\dfrac{\pi}{6}\left[\dfrac{8}{27}\right] \\
+  &= \dfrac{5\pi}{81}+\dfrac{4\pi}{81} \\
+  &= \dfrac{\pi}{9}
+\end{align}
+である．
+
+\end{document}
