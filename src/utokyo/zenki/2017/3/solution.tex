@@ -1,0 +1,205 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.65,>=stealth,every node/.style={font=\small}]
+    % 例：alpha = 1 + i（L: x + y = 1，中点 M=(0.5, 0.5)，代表点 z=(-0.1, 1.1)）
+    \coordinate (O) at (0,0);
+    \coordinate (Al) at (1,1);
+    \coordinate (M) at (0.5,0.5);
+    \coordinate (Z) at (-0.1,1.1);
+    % 座標軸
+    \draw[->,thick,gray!80!black] (-0.75,0)--(1.75,0) node[right] {$\operatorname{Re}z$};
+    \draw[->,thick,gray!80!black] (0,-0.75)--(0,1.65) node[above] {$\operatorname{Im}z$};
+    % 線分 O-alpha と垂直二等分線 L
+    \draw[densely dotted,thick,gray!70!black] (O)--(Al);
+    \draw[line width=1.3pt,blue!85!black] (-0.45,1.45)--(1.55,-0.55);
+    % 直角記号（M にて O-alpha と L が直交）
+    \draw[thin,gray!70!black]
+    ($(M)+(0.08,0.08)$)--($(M)+(0.0,0.16)$)--($(M)+(-0.08,0.08)$);
+    % 等長記号 |z| = |z - alpha| を示す補助線
+    \draw[densely dotted,thick,red!85!black] (O)--(Z) (Al)--(Z);
+    % 点のプロット
+    \node[circle,fill=black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=teal!85!black,inner sep=1.5pt] at (Al) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (M) {};
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (Z) {};
+    % ラベル
+    \node[below left=2pt,font=\footnotesize] at (O) {$O$};
+    \node[above right=2pt,font=\footnotesize,text=teal!85!black] at (Al) {$\alpha$};
+    \node[right=3pt,font=\footnotesize,text=blue!85!black] at (M) {$M$};
+    \node[left=3pt,font=\footnotesize,text=red!85!black] at (Z) {$z$};
+    \node[below left=1pt,font=\footnotesize,text=blue!85!black] at (1.35,-0.35) {$L$};
+  \end{tikzpicture}
+  \caption{$z$平面における線分$O\alpha$の垂直二等分線$L$}
+\end{figure}
+
+上図で原点と$\alpha$を結ぶ線分$T$の中点を$M(m)$とすると
+\begin{align}
+  m = \dfrac{\alpha}{2} \label{eq:1}
+\end{align}
+である．$T$の垂直二等分線$L$は$M$を通って$T$に垂直だから，
+この上の点$z$は，
+\begin{align}
+  \Re \dfrac{z-m}{\alpha} = 0 \label{eq:2}
+\end{align}
+となる．\cref{eq:1}を代入して
+\begin{align}
+  & \Re \dfrac{z-\alpha/2}{\alpha} = \Re \dfrac{z}{\alpha}-\dfrac{1}{2} = 0 \\
+  \therefore
+  & \Re \dfrac{z}{\alpha} = \dfrac{1}{2}
+\end{align}
+である．一般に複素数$p$に対して$\Re p=\dfrac{p+\bar{p}}{2}$だから
+\begin{align}
+  \dfrac{1}{2}\left(\dfrac{z}{\alpha}+\dfrac{\bar{z}}{\bar{\alpha}}\right) = \dfrac{1}{2}
+  \quad\therefore
+  \left(\dfrac{z}{\alpha}+\dfrac{\bar{z}}{\bar{\alpha}}\right) = 1
+\end{align}
+である．ここに$w=\dfrac{1}{z}$を代入して
+\begin{align}
+  \dfrac{1}{w\alpha}+\dfrac{1}{\bar{w}\bar{\alpha}} = 1
+\end{align}
+両辺に$|w|^2$をかけて整理すると
+\begin{align}
+  & |w|^2 = \dfrac{1}{\alpha}\bar{w}+\dfrac{1}{\bar{\alpha}}w \\
+  \therefore
+  & \left|w-\dfrac{1}{\alpha}\right|^2 = \dfrac{1}{|\alpha|^2}
+\end{align}
+である．これは中心を$\dfrac{1}{\alpha}$とする半径$\dfrac{1}{|\alpha|}$の円から原点をのぞいたものである．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.75,>=stealth,every node/.style={font=\small}]
+    % alpha = 1 + i に対応する像円：中心 1/alpha = (0.5, -0.5)，半径 1/sqrt(2)
+    \pgfmathsetmacro{\rw}{1/sqrt(2)}
+    \pgfmathsetmacro{\wx}{-0.1/1.22}
+    \pgfmathsetmacro{\wy}{-1.1/1.22}
+    \coordinate (O) at (0,0);
+    \coordinate (Cw) at (0.5,-0.5);
+    \coordinate (W) at (\wx,\wy);
+    % 座標軸
+    \draw[->,thick,gray!80!black] (-0.55,0)--(1.65,0) node[right] {$\operatorname{Re}w$};
+    \draw[->,thick,gray!80!black] (0,-1.45)--(0,0.75) node[above] {$\operatorname{Im}w$};
+    % 像円（原点を除く）
+    \draw[line width=1.3pt,blue!85!black] (Cw) circle (\rw);
+    % 中心から円周への半径
+    \draw[densely dotted,thick,teal!85!black] (Cw)--($(Cw)+(20:\rw)$)
+    node[midway,above=1pt,font=\scriptsize,text=teal!85!black] {$\frac{1}{|\alpha|}$};
+    % 点のプロット（原点は除くため白丸）
+    \node[circle,fill=white,draw=blue!85!black,thick,inner sep=1.5pt] at (O) {};
+    \node[circle,fill=teal!85!black,inner sep=1.5pt] at (Cw) {};
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (W) {};
+    % ラベル
+    \node[above left=2pt,font=\footnotesize] at (O) {$O$};
+    \node[below right=1pt,font=\footnotesize,text=teal!85!black] at (Cw) {$\frac{1}{\alpha}$};
+    \node[below left=2pt,font=\footnotesize,text=red!85!black] at (W) {$w$};
+  \end{tikzpicture}
+  \caption{反転$w=\dfrac{1}{z}$による$L$の像．原点は白丸で除く．}
+\end{figure}
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.65,>=stealth,every node/.style={font=\small}]
+    % beta = -1/2 + (sqrt(3)/2)i, beta^2 = -1/2 - (sqrt(3)/2)i
+    \pgfmathsetmacro{\sqh}{sqrt(3)/2}
+    \coordinate (O) at (0,0);
+    \coordinate (Al) at (-1,0);
+    \coordinate (M) at (-0.5,0);
+    \coordinate (B1) at (-0.5,\sqh);
+    \coordinate (B2) at (-0.5,-\sqh);
+    % 座標軸
+    \draw[->,thick,gray!80!black] (-1.45,0)--(1.35,0) node[right] {$\operatorname{Re}z$};
+    \draw[->,thick,gray!80!black] (0,-1.35)--(0,1.35) node[above] {$\operatorname{Im}z$};
+    % 単位円 |z|=1 と直線 Re z = -1/2（参考）
+    \draw[densely dotted,thick,gray!70!black] (O) circle (1);
+    \draw[densely dotted,thick,teal!85!black] (-0.5,-1.25)--(-0.5,1.25);
+    % 線分 beta--beta^2（両端含む）
+    \draw[line width=1.4pt,blue!85!black] (B2)--(B1);
+    % 点のプロット
+    \node[circle,fill=black,inner sep=1.2pt] at (O) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (Al) {};
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (M) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (B1) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (B2) {};
+    % ラベル
+    \node[below right=1pt,font=\footnotesize] at (O) {$O$};
+    \node[below left=1pt,font=\footnotesize,text=teal!85!black] at (Al) {$-1$};
+    \node[above right=1pt,fill=white,inner sep=0.6pt,font=\scriptsize,text=red!85!black]
+    at (M) {$-\frac{1}{2}$};
+    \node[above left=1pt,font=\footnotesize,text=blue!85!black] at (B1) {$\beta$};
+    \node[below left=1pt,font=\footnotesize,text=blue!85!black] at (B2) {$\beta^2$};
+    \node[above right=1pt,font=\scriptsize,text=teal!85!black] at (-0.5,1.12) {$L$};
+  \end{tikzpicture}
+  \caption{$z$平面上の線分$\beta\beta^2$（$\alpha=-1$の垂直二等分線$L$の一部）}
+\end{figure}
+
+$\beta=\dfrac{1}{2}(-1+i\sqrt{3})$，$\beta^2=\bar{\beta}=\dfrac{1}{2}(-1-i\sqrt{3})$だから$z$は上図の太線部分を動く．このとき
+\begin{align}
+  \Re z = \dfrac{-1}{2},
+  \quad
+  \dfrac{-\sqrt{3}}{2} \le \Im z \le \dfrac{\sqrt{3}}{2} \label{eq:3}
+\end{align}
+である．これは$\alpha=-1$に対して(1)の垂直二等分線の一部だから，$w$は
+\begin{align}
+  |w+1| = 1 \label{eq:4}
+\end{align}
+なる円の一部を動く．ここで$w$の範囲について\cref{eq:3}より
+\begin{align}
+  \Re w = \Re \dfrac{\bar{z}}{|z|^2} = \dfrac{\Re z}{|z|^2} = \dfrac{-1}{2|z|^2}
+\end{align}
+である．さらに\cref{eq:3}を代入して
+\begin{align}
+  -2 \le \Re w \le \dfrac{-1}{2} \label{eq:5}
+\end{align}
+である．よって求める領域は円\cref{eq:4}のうちの\cref{eq:5}を満たす部分で，下図の太線部（端点含む）である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.65,>=stealth,every node/.style={font=\small}]
+    % |w + 1| = 1：中心 -1，半径 1．-2 <= Re w <= -1/2 の弧（両端 beta, beta^2 を含む）
+    \pgfmathsetmacro{\sqh}{sqrt(3)/2}
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (-1,0);
+    \coordinate (Wm) at (-2,0);
+    \coordinate (Mh) at (-0.5,0);
+    \coordinate (B1) at (-0.5,\sqh);
+    \coordinate (B2) at (-0.5,-\sqh);
+    % 座標軸
+    \draw[->,thick,gray!80!black] (-2.45,0)--(0.55,0) node[right] {$\operatorname{Re}w$};
+    \draw[->,thick,gray!80!black] (0,-1.4)--(0,1.4) node[above] {$\operatorname{Im}w$};
+    % 円 |w+1|=1 のうち軌跡に含まれない弧（参考）と Re w = -1/2 の垂線
+    \draw[densely dotted,thick,teal!85!black]
+    (B2) arc[start angle=-60,end angle=60,radius=1];
+    \draw[densely dotted,thick,gray!70!black] (B2)--(B1);
+    % 求める軌跡の弧（60° -> 300°，両端含む）
+    \draw[line width=1.4pt,blue!85!black]
+    (B1) arc[start angle=60,end angle=300,radius=1];
+    % 点のプロット
+    \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (O) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (C) {};
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (Wm) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (B1) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (B2) {};
+    % ラベル
+    \node[below right=1pt,font=\footnotesize] at (O) {$O$};
+    \node[below=2pt,font=\footnotesize,text=teal!85!black] at (C) {$-1$};
+    \node[below left=1pt,font=\footnotesize,text=red!85!black] at (Wm) {$-2$};
+    \node[above right=1pt,fill=white,inner sep=0.6pt,font=\scriptsize] at (Mh) {$-\frac{1}{2}$};
+    \node[above right=1pt,font=\footnotesize,text=blue!85!black] at (B1) {$\beta$};
+    \node[below right=1pt,font=\footnotesize,text=blue!85!black] at (B2) {$\beta^2$};
+  \end{tikzpicture}
+  \caption{点$w$の軌跡（円$|w+1|=1$上の$-2\leqq\operatorname{Re}w\leqq-\dfrac{1}{2}$の部分，両端$\beta,\beta^2$を含む）}
+\end{figure}
+である．\qed
+
+\end{document}
