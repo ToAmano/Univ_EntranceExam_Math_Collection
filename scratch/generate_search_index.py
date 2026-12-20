@@ -16,7 +16,6 @@ import os
 import re
 import tempfile
 from pathlib import Path
-import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT / "src"
@@ -154,21 +153,59 @@ def clean_caption(caption: str) -> str:
     return re.sub(r"\s+", " ", caption).strip()
 
 
+def _unquote_yaml_scalar(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+        return value[1:-1]
+    return value
+
+
+def _strip_yaml_comment(line: str) -> str:
+    """Strip unquoted trailing YAML comments."""
+    in_single = False
+    in_double = False
+    for idx, ch in enumerate(line):
+        if ch == "'" and not in_double:
+            in_single = not in_single
+        elif ch == '"' and not in_single:
+            in_double = not in_double
+        elif ch == "#" and not in_single and not in_double and (idx == 0 or line[idx - 1].isspace()):
+            return line[:idx]
+    return line
+
+
 def load_groups_by_pid(groups_path: Path = GROUPS_PATH) -> dict[str, list[str]]:
-    """Map problem ID (univ/cat/year/q) to unique curated group names."""
+    """Map problem ID (univ/cat/year/q) to unique curated group names using stdlib only."""
     if not groups_path.exists():
         return {}
-    raw = yaml.safe_load(groups_path.read_text(encoding="utf-8")) or []
     mapping: dict[str, list[str]] = {}
-    for group in raw:
-        name = str(group.get("name") or "").strip()
-        if not name:
+    current_name = ""
+    in_pid_list = False
+
+    for raw_line in groups_path.read_text(encoding="utf-8").splitlines():
+        line = _strip_yaml_comment(raw_line).rstrip()
+        stripped = line.strip()
+        if not stripped:
             continue
-        for key in ("problems", "related"):
-            for pid in group.get(key) or []:
-                lst = mapping.setdefault(str(pid), [])
-                if name not in lst:
-                    lst.append(name)
+        if stripped.startswith("- id:"):
+            current_name = ""
+            in_pid_list = False
+            continue
+        if stripped.startswith("name:"):
+            current_name = _unquote_yaml_scalar(stripped[len("name:") :])
+            in_pid_list = False
+            continue
+        if stripped.startswith(("problems:", "related:")):
+            in_pid_list = True
+            continue
+        if in_pid_list and stripped.startswith("- "):
+            pid = _unquote_yaml_scalar(stripped[2:])
+            if pid and current_name:
+                lst = mapping.setdefault(pid, [])
+                if current_name not in lst:
+                    lst.append(current_name)
+            continue
+        in_pid_list = False
     return mapping
 
 

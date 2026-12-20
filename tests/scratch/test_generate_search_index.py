@@ -74,6 +74,12 @@ class GenerateSearchIndexTests(unittest.TestCase):
             self.assertIn("∫", item["s"])
             self.assertIn("1/2", item["s"])
 
+    def test_load_groups_by_pid_matches_real_catalog(self):
+        groups_file = Path(__file__).resolve().parents[2] / "data" / "problem_groups.yaml"
+        mapping = load_groups_by_pid(groups_file)
+        self.assertGreater(len(mapping), 1000)
+        self.assertIn("パラメータ積分の最大最小", mapping["utokyo/zenki/2024/2"])
+
 
 if __name__ == "__main__":
     unittest.main()
