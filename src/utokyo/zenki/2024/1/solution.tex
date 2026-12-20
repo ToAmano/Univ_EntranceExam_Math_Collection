@@ -1,0 +1,224 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \tdplotsetmaincoords{65}{115}
+  \begin{tikzpicture}[tdplot_main_coords,scale=1.55,>=stealth,every node/.style={font=\small}]
+    % 代表点 P=(-0.4, 1.8, 0) は条件 (ii) (角AOP≒133.6°>=120°), (iii) (角OAP≒26.4°<=30°) を満たし，|AP|=3
+    \pgfmathsetmacro{\px}{-0.4}
+    \pgfmathsetmacro{\py}{1.8}
+    \pgfmathsetmacro{\sqthree}{sqrt(3)}
+    \coordinate (O) at (0,0,0);
+    \coordinate (A) at (0,-1,1);
+    \coordinate (Ay) at (0,-1,0);
+    \coordinate (Az) at (0,0,1);
+    \coordinate (B1) at (-1,1,0);
+    \coordinate (B2) at (1,1,0);
+    \coordinate (P) at (\px,\py,0);
+    % xy 平面上の楕円の残り部分（参考：条件 (iii) の境界）
+    \draw[densely dotted,thick,teal!85!black]
+    plot[domain=180:360,samples=80] ({cos(\x)},{1+\sqthree*sin(\x)},0);
+    % xy 平面上の求める領域（斜線パターン）
+    \fill[pattern=north east lines,pattern color=blue!75!black]
+    (O)--(B2)
+    --plot[domain=0:180,samples=90] ({cos(\x)},{1+\sqthree*sin(\x)},0)
+    --cycle;
+    \draw[line width=1.2pt,blue!85!black]
+    (O)--(B2)
+    --plot[domain=0:180,samples=90] ({cos(\x)},{1+\sqthree*sin(\x)},0)
+    --cycle;
+    % 座標軸
+    \draw[->,thick,gray!80!black] (-0.35,0,0)--(1.85,0,0) node[below left=1pt] {$x$};
+    \draw[->,thick,gray!80!black] (0,-1.6,0)--(0,3.3,0) node[below right=1pt] {$y$};
+    \draw[->,thick,gray!80!black] (0,0,-0.3)--(0,0,1.85) node[above=1pt] {$z$};
+    % 点 A から y 軸・z 軸への垂線
+    \draw[densely dotted,thick,gray!70!black] (A)--(Ay) (A)--(Az);
+    % 三角形 OAP の面と辺
+    \fill[red!15,opacity=0.45] (O)--(A)--(P)--cycle;
+    \draw[line width=1.3pt,blue!85!black] (O)--(A);
+    \draw[line width=1.2pt,red!85!black] (O)--(P) (A)--(P);
+    % 三角形 OAP の平面内で正確な 3D 角弧（角 AOP と角 OAP）を計算
+    \pgfmathsetmacro{\uOx}{0}
+    \pgfmathsetmacro{\uOy}{-1/sqrt(2)}
+    \pgfmathsetmacro{\uOz}{1/sqrt(2)}
+    \pgfmathsetmacro{\opLen}{sqrt(\px*\px+\py*\py)}
+    \pgfmathsetmacro{\vOx}{\px/\opLen}
+    \pgfmathsetmacro{\vOy}{\py/\opLen}
+    \pgfmathsetmacro{\vOz}{0}
+    \pgfmathsetmacro{\dotO}{\uOx*\vOx+\uOy*\vOy+\uOz*\vOz}
+    \pgfmathsetmacro{\angO}{acos(\dotO)}
+    \pgfmathsetmacro{\wOxRaw}{\vOx-\dotO*\uOx}
+    \pgfmathsetmacro{\wOyRaw}{\vOy-\dotO*\uOy}
+    \pgfmathsetmacro{\wOzRaw}{\vOz-\dotO*\uOz}
+    \pgfmathsetmacro{\wOLen}{sqrt(\wOxRaw*\wOxRaw+\wOyRaw*\wOyRaw+\wOzRaw*\wOzRaw)}
+    \pgfmathsetmacro{\wOx}{\wOxRaw/\wOLen}
+    \pgfmathsetmacro{\wOy}{\wOyRaw/\wOLen}
+    \pgfmathsetmacro{\wOz}{\wOzRaw/\wOLen}
+    \pgfmathsetmacro{\rO}{0.38}
+    \draw[thick,red!85!black]
+    plot[domain=0:\angO,samples=40]
+    ({\rO*(cos(\x)*\uOx+sin(\x)*\wOx)},
+      {\rO*(cos(\x)*\uOy+sin(\x)*\wOy)},
+    {\rO*(cos(\x)*\uOz+sin(\x)*\wOz)});
+    \pgfmathsetmacro{\midO}{0.80*\angO}
+    \pgfmathsetmacro{\rOlbl}{0.64}
+    \coordinate (LblO) at
+    ({\rOlbl*(cos(\midO)*\uOx+sin(\midO)*\wOx)},
+      {\rOlbl*(cos(\midO)*\uOy+sin(\midO)*\wOy)},
+    {\rOlbl*(cos(\midO)*\uOz+sin(\midO)*\wOz)});
+    \pgfmathsetmacro{\uAx}{0}
+    \pgfmathsetmacro{\uAy}{1/sqrt(2)}
+    \pgfmathsetmacro{\uAz}{-1/sqrt(2)}
+    \pgfmathsetmacro{\apLen}{sqrt(\px*\px+(\py+1)*(\py+1)+1)}
+    \pgfmathsetmacro{\vAx}{\px/\apLen}
+    \pgfmathsetmacro{\vAy}{(\py+1)/\apLen}
+    \pgfmathsetmacro{\vAz}{-1/\apLen}
+    \pgfmathsetmacro{\dotA}{\uAx*\vAx+\uAy*\vAy+\uAz*\vAz}
+    \pgfmathsetmacro{\angA}{acos(\dotA)}
+    \pgfmathsetmacro{\wAxRaw}{\vAx-\dotA*\uAx}
+    \pgfmathsetmacro{\wAyRaw}{\vAy-\dotA*\uAy}
+    \pgfmathsetmacro{\wAzRaw}{\vAz-\dotA*\uAz}
+    \pgfmathsetmacro{\wALen}{sqrt(\wAxRaw*\wAxRaw+\wAyRaw*\wAyRaw+\wAzRaw*\wAzRaw)}
+    \pgfmathsetmacro{\wAx}{\wAxRaw/\wALen}
+    \pgfmathsetmacro{\wAy}{\wAyRaw/\wALen}
+    \pgfmathsetmacro{\wAz}{\wAzRaw/\wALen}
+    \pgfmathsetmacro{\rA}{0.68}
+    \draw[thick,red!85!black]
+    plot[domain=0:\angA,samples=30]
+    ({\rA*(cos(\x)*\uAx+sin(\x)*\wAx)},
+      {-1+\rA*(cos(\x)*\uAy+sin(\x)*\wAy)},
+    {1+\rA*(cos(\x)*\uAz+sin(\x)*\wAz)});
+    \pgfmathsetmacro{\midA}{0.52*\angA}
+    \pgfmathsetmacro{\rAtgt}{0.52}
+    \coordinate (TgtA) at
+    ({\rAtgt*(cos(\midA)*\uAx+sin(\midA)*\wAx)},
+      {-1+\rAtgt*(cos(\midA)*\uAy+sin(\midA)*\wAy)},
+    {1+\rAtgt*(cos(\midA)*\uAz+sin(\midA)*\wAz)});
+    % 点のプロット
+    \node[circle,fill=white,draw=blue!85!black,thick,inner sep=1.4pt] at (O) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (A) {};
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (P) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (B1) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (B2) {};
+    % ラベル
+    \node[above left=2pt,font=\footnotesize,text=blue!85!black] at (A) {$A(0,-1,1)$};
+    \node[below=2pt,font=\footnotesize] at (Ay) {$-1$};
+    \node[right=2pt,font=\footnotesize] at (Az) {$1$};
+    \node[below left=2pt,font=\footnotesize] at (O) {$O$};
+    \node[font=\footnotesize,text=red!85!black] (lblP) at (-1.15,2.55,0) {$P(x,y,0)$};
+    \draw[->,thin,red!85!black] (lblP.south west) -- ($(P)+(-0.04,0.06)$);
+    \node[above=2pt,font=\scriptsize,text=blue!85!black] at (B1) {$(-1,1,0)$};
+    \node[below=2pt,font=\scriptsize,text=blue!85!black] at (B2) {$(1,1,0)$};
+    \node[font=\scriptsize,text=red!85!black,fill=white,inner sep=0.6pt] at (LblO) {$\angle AOP$};
+    \node[font=\scriptsize,text=red!85!black] (lblAngA) at (0,0.45,1.42) {$\angle OAP$};
+    \draw[->,thin,red!85!black] (lblAngA.west) -- (TgtA);
+  \end{tikzpicture}
+  \caption{空間における点$A(0,-1,1)$，$xy$平面上の点$P(x,y,0)$と求める領域の概略図．}
+\end{figure}
+
+$P(x,y,0)$とおく．条件(i)から$(x,y)\neq(0,0)$である．
+$\overrightarrow{OA}=
+\begin{pmatrix}0,-1,1
+\end{pmatrix}$より
+\begin{align}
+  \cos\angle AOP
+  = \dfrac{\overrightarrow{OA}\cdot\overrightarrow{OP}}{|\overrightarrow{OA}||\overrightarrow{OP}|}
+  = \dfrac{-y}{\sqrt{2}\sqrt{x^2+y^2}}
+\end{align}
+および
+\begin{align}
+  \cos\angle OAP
+  = \dfrac{\overrightarrow{AO}\cdot\overrightarrow{AP}}{|\overrightarrow{AO}||\overrightarrow{AP}|}
+  = \dfrac{y+2}{\sqrt{2}\sqrt{x^2+(y+1)^2+1}}
+\end{align}
+だから，条件(ii),(iii)は
+\begin{align}
+  \begin{dcases}
+    -1 \le \dfrac{-y}{\sqrt{2}\sqrt{x^2+y^2}} \le \dfrac{-1}{2} \\
+    \dfrac{\sqrt{3}}{2} \le  \dfrac{y+2}{\sqrt{2}\sqrt{x^2+(y+1)^2+1}} \le 1
+  \end{dcases}
+\end{align}
+である．分母を払って整理して
+\begin{align}
+  \begin{dcases}
+    \sqrt{x^2+y^2} \le \sqrt{2}y \le 2\sqrt{x^2+y^2} \\
+    \dfrac{\sqrt{6}}{2}\sqrt{x^2+(y+1)^2+1} \le  y+2 \le \sqrt{2}\sqrt{x^2+(y+1)^2+1}
+  \end{dcases} \label{eq:1}
+\end{align}
+となる．両辺二乗して
+\begin{align}
+  &
+  \begin{dcases}
+    x^2+y^2 \le 2y^2 \le 4(x^2+y^2) \\
+    \dfrac{6}{4}(x^2+(y+1)^2+1) \le  (y+2)^2 \le 2(x^2+(y+1)^2+1)
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    x^2-y^2 \le 0 \\
+    0 \le 2x^2 + y^2 \\
+    3x^2+y^2-2y-2 \le 0 \\
+    0 \le 2x^2 +y^2
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    x^2 \le y^2 \\
+    3x^2+(y-1)^2 \le 3
+  \end{dcases}
+\end{align}
+となる．$(x,y)\neq (0,0)$と合わせて図示すると下図の斜線部である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.45,>=stealth,every node/.style={font=\small}]
+    \pgfmathsetmacro{\sqthree}{sqrt(3)}
+    \coordinate (O) at (0,0);
+    \coordinate (L) at (-1,1);
+    \coordinate (R) at (1,1);
+    \coordinate (T) at (0,{1+\sqthree});
+    % 求める領域（斜線パターン）
+    \fill[pattern=north east lines,pattern color=blue!75!black]
+    (O)--(R)
+    --plot[domain=0:180,samples=100] ({cos(\x)},{1+\sqthree*sin(\x)})
+    --cycle;
+    % 座標軸
+    \draw[->,thick,gray!80!black] (-1.8,0)--(1.8,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.95)--(0,3.25) node[above] {$y$};
+    % 楕円の残り部分（参考）
+    \draw[densely dotted,thick,teal!85!black]
+    plot[domain=180:360,samples=80] ({cos(\x)},{1+\sqthree*sin(\x)});
+    % 境界（実線）
+    \draw[line width=1.3pt,blue!85!black] (O)--(R)
+    node[pos=0.48,below=1.5pt,sloped,font=\footnotesize] {$y=x$};
+    \draw[line width=1.3pt,blue!85!black] (O)--(L)
+    node[pos=0.48,below=1.5pt,sloped,font=\footnotesize] {$y=-x$};
+    \draw[line width=1.3pt,blue!85!black]
+    plot[domain=0:180,samples=100] ({cos(\x)},{1+\sqthree*sin(\x)});
+    % 交点から x 軸への垂線
+    \draw[densely dotted,thick,gray!70!black] (L)--(-1,0) (R)--(1,0);
+    % 点のプロット
+    \node[circle,fill=white,draw=blue!85!black,thick,inner sep=1.5pt] at (O) {};
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (L) {};
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (R) {};
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (T) {};
+    % ラベル
+    \node[below right=1pt,font=\footnotesize] at (O) {$O$};
+    \node[below=2pt,font=\footnotesize] at (-1,0) {$-1$};
+    \node[below=2pt,font=\footnotesize] at (1,0) {$1$};
+    \node[left=2pt,font=\footnotesize] at (L) {$(-1,1)$};
+    \node[right=2pt,font=\footnotesize] at (R) {$(1,1)$};
+    \node[above right=1pt,font=\footnotesize] at (T) {$1+\sqrt{3}$};
+    \node[above right=2pt,font=\footnotesize,text=blue!85!black]
+    at ({cos(45)},{1+\sqthree*sin(45)}) {$3x^2+(y-1)^2=3$};
+  \end{tikzpicture}
+  \caption{点$P$の範囲．斜線部と外側の境界を含み，原点は含まない．}
+  \label{fig:1}
+\end{figure}
+\qed
+
+\end{document}
