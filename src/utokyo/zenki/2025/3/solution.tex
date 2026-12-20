@@ -1,0 +1,297 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.5cm,y=1.5cm,>=stealth,every node/.style={font=\small}]
+    % 条件を満たす例 a=2, b=3, theta=20度（phi=10度）．
+    \pgfmathsetmacro{\thetaDeg}{20}
+    \pgfmathsetmacro{\phiDeg}{30-\thetaDeg}
+    \pgfmathsetmacro{\bx}{2*sin(\phiDeg)}
+    \pgfmathsetmacro{\ay}{3*cos(\thetaDeg)}
+    \pgfmathsetmacro{\cy}{2*cos(\phiDeg)}
+    \pgfmathsetmacro{\dx}{3*sin(\thetaDeg)}
+    \pgfmathsetmacro{\rectW}{2*sin(\phiDeg)+3*sin(\thetaDeg)}
+    \pgfmathsetmacro{\rectH}{2*cos(\phiDeg)+3*cos(\thetaDeg)}
+    \coordinate (E) at (0,0);
+    \coordinate (F) at (0,\rectH);
+    \coordinate (G) at (\rectW,\rectH);
+    \coordinate (H) at (\rectW,0);
+    \coordinate (A) at (0,\ay);
+    \coordinate (B) at (\bx,\rectH);
+    \coordinate (C) at (\rectW,\cy);
+    \coordinate (D) at (\dx,0);
+    \draw[thick,gray!80!black] (E)--(F)--(G)--(H)--cycle;
+    \draw[blue!85!black,line width=1.3pt] (A)--(B)--(C)--(D)--cycle;
+    \draw[orange!90!black,thick] (B) ++(260:0.38) arc (260:290:0.38);
+    \draw[orange!90!black,thick] (A) ++(270:0.45) arc (270:290:0.45);
+    \draw[orange!90!black,thick] (C) ++(90:0.42) arc (90:110:0.42);
+    \draw[blue!85!black,thick] (C) ++(110:0.39) arc (110:260:0.39);
+    \path (B) ++(270:0.65) node[fill=white,inner sep=0.8pt] {$\frac{\pi}{6}$};
+    \path (A) ++(280:0.72) node[fill=white,inner sep=0.5pt] {$\theta$};
+    \path (C) ++(104:0.73) node[fill=white,inner sep=0.8pt] {$\theta$};
+    \path (C) ++(180:0.67) node[blue!85!black,fill=white,inner sep=0.8pt] {$\frac{5\pi}{6}$};
+    \path (A)--(B) node[midway,left,blue!85!black] {$a$};
+    \path (B)--(C) node[midway,right,blue!85!black] {$b$};
+    \path (A)--(D) node[midway,left,blue!85!black] {$b$};
+    \path (C)--(D) node[midway,right,blue!85!black] {$a$};
+    \draw[<->,thick,gray!70!black] (0,-0.48)--(\rectW,-0.48) node[midway,below] {$w$};
+    \draw[<->,thick,gray!70!black] ({\rectW+0.52},0)--({\rectW+0.52},\rectH) node[midway,right] {$h$};
+    \foreach \p in {E,F,G,H}
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (\p) {};
+    \foreach \p in {A,B,C,D}
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (\p) {};
+    \node[below left=2pt] at (E) {$E$};
+    \node[above left=2pt] at (F) {$F$};
+    \node[above right=2pt] at (G) {$G$};
+    \node[below right=2pt] at (H) {$H$};
+    \node[left=2pt,blue!85!black] at (A) {$A$};
+    \node[above=2pt,blue!85!black] at (B) {$B$};
+    \node[right=2pt,blue!85!black] at (C) {$C$};
+    \node[below=2pt,blue!85!black] at (D) {$D$};
+  \end{tikzpicture}
+  \caption{平行四辺形$ABCD$と長方形$EFGH$の配置}
+\end{figure}
+
+\paragraph{(1)}
+
+上図のように長方形の辺の長さを$|EH|=w,|HG|=h$とする．
+図から
+\begin{align}
+  |EH|
+  = |AD|\sin\angle EAD + |CD|\sin\angle DCH
+  = b\sin\theta + a\sin\left(\dfrac{\pi}{6}-\theta\right)
+\end{align}
+および
+\begin{align}
+  |HG|
+  = |BC|\cos\angle BCG + |DC|\cos\angle DCH
+  = b\cos\theta + a\cos\left(\dfrac{\pi}{6}-\theta\right)
+\end{align}
+である．よって求める四角形EFGHの面積$S(a,b,\theta)$は
+\begin{align}
+  S(a,b,\theta)
+  = |EH||HG|
+  = \left[b\sin\theta + a\sin\left(\dfrac{\pi}{6}-\theta\right)\right]
+  \left[b\cos\theta + a\cos\left(\dfrac{\pi}{6}-\theta\right)\right]
+  \label{eq:1}
+\end{align}
+である．
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.1cm,y=1.1cm,>=stealth,every node/.style={font=\small}]
+    % 両図とも a=2, b=3．右端では theta=pi/6，すなわち 2theta=pi/3．
+    \begin{scope}
+      \pgfmathsetmacro{\hleft}{3+sqrt(3)}
+      \coordinate (E0) at (0,0);
+      \coordinate (F0) at (0,\hleft);
+      \coordinate (G0) at (1,\hleft);
+      \coordinate (H0) at (1,0);
+      \coordinate (A0) at (0,3);
+      \coordinate (C0) at (1,{sqrt(3)});
+      \draw[thick,gray!80!black] (E0)--(F0)--(G0)--(H0)--cycle;
+      \draw[blue!85!black,line width=1.2pt] (A0)--(G0)--(C0)--(E0)--cycle;
+      \draw[orange!90!black,thick] (G0) ++(240:0.32) arc (240:270:0.32);
+      \draw[orange!90!black,thick] (E0) ++(0:0.33) arc (0:60:0.33);
+      \path (G0) ++(255:0.57) node[fill=white,inner sep=0.5pt] {$\frac{\pi}{6}$};
+      \path (E0) ++(30:0.72) node[fill=white,inner sep=0.5pt] {$\frac{\pi}{3}$};
+      \foreach \p in {E0,F0,G0,H0}
+      \node[circle,fill=gray!80!black,inner sep=1.3pt] at (\p) {};
+      \foreach \p in {A0,C0}
+      \node[circle,fill=blue!85!black,inner sep=1.5pt] at (\p) {};
+      \node[left=2pt] at (F0) {$F$};
+      \node[above right=2pt] at (G0) {$B=G$};
+      \node[right=2pt] at (C0) {$C$};
+      \node[below left=2pt] at (E0) {$D=E$};
+      \node[below right=2pt] at (H0) {$H$};
+      \node[left=2pt] at (A0) {$A$};
+      \node at (0.5,{\hleft+0.55}) {$\theta=0\;(2\theta=0)$};
+    \end{scope}
+    \begin{scope}[xshift=5.2cm]
+      \pgfmathsetmacro{\hright}{2+3*sqrt(3)/2}
+      \coordinate (E1) at (0,0);
+      \coordinate (F1) at (0,\hright);
+      \coordinate (G1) at (1.5,\hright);
+      \coordinate (H1) at (1.5,0);
+      \coordinate (A1) at (0,{3*sqrt(3)/2});
+      \coordinate (C1) at (1.5,2);
+      \draw[thick,gray!80!black] (E1)--(F1)--(G1)--(H1)--cycle;
+      \draw[blue!85!black,line width=1.2pt] (A1)--(F1)--(C1)--(H1)--cycle;
+      \draw[orange!90!black,thick] (F1) ++(270:0.32) arc (270:300:0.32);
+      \draw[orange!90!black,thick] (C1) ++(90:0.32) arc (90:120:0.32);
+      \draw[orange!90!black,thick] (H1) ++(120:0.33) arc (120:180:0.33);
+      \path (F1) ++(285:0.59) node[fill=white,inner sep=0.5pt] {$\frac{\pi}{6}$};
+      \path (C1) ++(105:0.62) node[fill=white,inner sep=0.5pt] {$\frac{\pi}{6}$};
+      \path (H1) ++(150:0.74) node[fill=white,inner sep=0.5pt] {$\frac{\pi}{3}$};
+      \foreach \p in {E1,F1,G1,H1}
+      \node[circle,fill=gray!80!black,inner sep=1.3pt] at (\p) {};
+      \foreach \p in {A1,C1}
+      \node[circle,fill=blue!85!black,inner sep=1.5pt] at (\p) {};
+      \node[below left=2pt] at (E1) {$E$};
+      \node[above left=2pt] at (F1) {$B=F$};
+      \node[above right=2pt] at (G1) {$G$};
+      \node[below right=2pt] at (H1) {$D=H$};
+      \node[right=2pt] at (C1) {$C$};
+      \node[left=2pt] at (A1) {$A$};
+      \node at (0.75,{\hright+0.55}) {$\theta=\frac{\pi}{6}\;(2\theta=\frac{\pi}{3})$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{許される角度の両端での配置}
+\end{figure}
+
+先に$\theta$のとりうる値について考える．点$B$が頂点$G$から$F$まで動く時
+\begin{align}
+  0 \le \theta \le \dfrac{\pi}{2} - \dfrac{\pi}{3} = \dfrac{\pi}{6} \label{eq:2}
+\end{align}
+である．
+
+次に\cref{eq:1}を加法定理を用いて分解する．簡単のため$c=\cos\theta,s=\sin\theta$とおくと
+\begin{align}
+  S(a,b,\theta)
+  &= \left[bs + a\left(\dfrac{1}{2}c-\dfrac{\sqrt{3}}{2}s\right)\right]
+  \left[bc + a\left(\dfrac{\sqrt{3}}{2}c+\dfrac{1}{2}s\right)\right]  \\
+  &= \dfrac{1}{4}
+  \left[2bs + a(c-\sqrt{3}s)\right]
+  \left[2bc + a(\sqrt{3}c+s)\right]  \\
+  &= \dfrac{1}{4}
+  \left[(2b-\sqrt{3}a)s + ac\right]
+  \left[(2b+\sqrt{3}a)c + as\right] \\
+  &= \dfrac{1}{4}
+  \left[(2b-\sqrt{3}a)(2b+\sqrt{3}a)sc + a^2sc
+  + (2b-\sqrt{3}a)as^2+(2b+\sqrt{3}a)ac^2\right] \\
+  &= \dfrac{1}{4}
+  \left[(4b^2-2a^2)sc+2ab(c^2+s^2)+\sqrt{3}a^2(c^2-s^2)\right] \\
+  &= \dfrac{1}{4}
+  \left[(4b^2-2a^2)sc+\sqrt{3}a^2(c^2-s^2) + 2ab\right]  \label{eq:3}
+\end{align}
+である．倍角公式を用いて
+\begin{align}
+  S(a,b,\theta)
+  &= \dfrac{1}{4}
+  \left[(2b^2-a^2)\sin2\theta+\sqrt{3}a^2\cos2\theta + 2ab\right]
+\end{align}
+だからこの$\theta$を動かした時の最大値を求めれば良い．第1,2項はベクトルの内積で表せて
+\begin{align}
+  S(a,b,\theta)
+  &= \dfrac{1}{4}
+  \left[
+    \begin{pmatrix}\sqrt{3}a^2\\2b^2-a^2
+    \end{pmatrix}
+    \cdot
+    \begin{pmatrix}\cos2\theta\\\sin2\theta
+    \end{pmatrix}
+  + 2ab\right] \label{eq:4}
+\end{align}
+となり，題意より$a \le b$だから$2b^2-a^2>0$に注意して図示すると下図のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.5cm,y=1.5cm,>=stealth,every node/.style={font=\small}]
+    % 左は a=b=1 で偏角 30 度，右は a=1,b=2 で偏角約 76 度．
+    % v の長さは見やすさのため正規化し，向きだけを示す．
+    \begin{scope}
+      \coordinate (O0) at (0,0);
+      \coordinate (L0) at (1,0);
+      \coordinate (R0) at ({cos(60)},{sin(60)});
+      \coordinate (U0) at ({cos(30)},{sin(30)});
+      \coordinate (V0) at ({1.4*cos(30)},{1.4*sin(30)});
+      \draw[->,thick,gray!80!black] (-1.15,0)--(1.65,0) node[right] {$x$};
+      \draw[->,thick,gray!80!black] (0,-1.15)--(0,1.6) node[above] {$y$};
+      \draw[teal!85!black,thick] (O0) circle (1.5cm);
+      \draw[red!85!black,line width=1.6pt] (L0) arc (0:60:1.5cm);
+      \draw[->,blue!85!black,line width=1.3pt] (O0)--(V0);
+      \draw[->,red!85!black,line width=1.2pt] (O0)--(U0);
+      \foreach \p in {L0,R0,U0}
+      \node[circle,fill=red!85!black,inner sep=1.3pt] at (\p) {};
+      \node[below left=2pt] at (O0) {$O$};
+      \node[below right=3pt,red!85!black] at (U0) {$u$};
+      \node[above right=2pt,blue!85!black] at (V0) {$v$};
+      \node[above left=2pt] at (R0) {$2\theta=\frac{\pi}{3}$};
+      \node[align=center] at (0,-1.5) {$b\leq\sqrt{2}a$};
+    \end{scope}
+    \begin{scope}[xshift=5.4cm]
+      \pgfmathsetmacro{\vangle}{atan2(7,sqrt(3))}
+      \coordinate (O1) at (0,0);
+      \coordinate (L1) at (1,0);
+      \coordinate (R1) at ({cos(60)},{sin(60)});
+      \coordinate (V1) at ({1.4*cos(\vangle)},{1.4*sin(\vangle)});
+      \draw[->,thick,gray!80!black] (-1.15,0)--(1.65,0) node[right] {$x$};
+      \draw[->,thick,gray!80!black] (0,-1.15)--(0,1.6) node[above] {$y$};
+      \draw[teal!85!black,thick] (O1) circle (1.5cm);
+      \draw[red!85!black,line width=1.6pt] (L1) arc (0:60:1.5cm);
+      \draw[->,blue!85!black,line width=1.3pt] (O1)--(V1);
+      \draw[->,red!85!black,line width=1.2pt] (O1)--(R1);
+      \foreach \p in {L1,R1}
+      \node[circle,fill=red!85!black,inner sep=1.3pt] at (\p) {};
+      \node[below left=2pt] at (O1) {$O$};
+      \node[right=3pt,red!85!black] at (R1) {$u$};
+      \node[above right=2pt,blue!85!black] at (V1) {$v$};
+      \node[above right=5pt] at (R1) {$2\theta=\frac{\pi}{3}$};
+      \node[align=center] at (0,-1.5) {$b\geq\sqrt{2}a$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{単位円上の$u=(\cos2\theta,\sin2\theta)$とベクトル$v=(\sqrt{3}a^2,2b^2-a^2)$の向き．赤い弧が許される$u$の範囲．青い矢印は$v$の向きだけを示す}
+\end{figure}
+
+\cref{eq:2}の制限の元で，ベクトル$v=(\sqrt{3}a^2,2b^2-a^2)$の偏角に応じて最大値は以下のようになる．
+
+\subparagraph{$1^{\circ}$ $\dfrac{2b^2-a^2}{\sqrt{3}a^2} \le \tan\dfrac{\pi}{3}$の時}
+
+この時は
+\begin{align}
+  & \dfrac{2b^2-a^2}{\sqrt{3}a^2} \le \tan\dfrac{\pi}{3} = \sqrt{3} \\
+  & 2b^2-a^2 \le 3a^2 \\
+  & 2b^2 \le 4a^2 \\
+  & b \le \sqrt{2}a \label{eq:5}
+\end{align}
+である．
+
+二つのベクトルが平行な時に$S(a,b,\theta)$が最大となり，
+\cref{eq:2}より
+\begin{align}
+  \max S(a,b,\theta)
+  &= \dfrac{1}{4}
+  \left[\sqrt{(2b^2-a^2)^2+(\sqrt{3}a^2)^2} + 2ab\right] \\
+  &= \dfrac{1}{4}
+  \left[\sqrt{4a^4-4a^2b^2+4b^4} + 2ab\right] \\
+  &= \dfrac{1}{2}
+  \left[\sqrt{a^4-a^2b^2+b^4} + ab\right] \label{eq:6}
+\end{align}
+である．
+
+\subparagraph{$2^{\circ}$ $\dfrac{2b^2-a^2}{\sqrt{3}a^2} \ge \tan\dfrac{\pi}{3}$の時}
+
+この時は
+\begin{align}
+  b \ge \sqrt{2}a \label{eq:7}
+\end{align}
+であり，$\theta=\dfrac{\pi}{6}$の時に\cref{eq:2}は最大となる．したがって
+\begin{align}
+  \max S(a,b,\theta)
+  &= \dfrac{1}{4}
+  \left[(2b^2-a^2)\dfrac{\sqrt{3}}{2}+\sqrt{3}a^2\dfrac{1}{2} + 2ab\right] \\
+  &= \dfrac{1}{4}
+  \left[\sqrt{3}b^2 + 2ab\right] \label{eq:8}
+\end{align}
+である．
+\casesend
+
+以上\cref{eq:5,eq:6,eq:7,eq:8}より求める最大値は
+\begin{align}
+  \max S(a,b,\theta)&=
+  \begin{dcases}
+    \dfrac{1}{2}\left[\sqrt{a^4-a^2b^2+b^4} + ab\right] & (a \le b \le \sqrt{2}a) \\
+    \dfrac{1}{4}\left[\sqrt{3}b^2 + 2ab\right] & (\sqrt{2}a \le b)
+  \end{dcases}
+\end{align}
+である．
+
+\end{document}
