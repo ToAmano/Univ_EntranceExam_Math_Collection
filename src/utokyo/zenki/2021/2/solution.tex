@@ -1,0 +1,178 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+与えられた整式
+\begin{align}
+  f(z) = az^2+bz+c \label{eq:1}
+\end{align}
+について考える．
+
+\paragraph{(1)}
+
+与えられた条件
+\begin{align}
+  f(0)=\alpha, f(1)=\beta, f(i)=\gamma
+\end{align}
+に\cref{eq:1}を代入して
+\begin{align}
+  \begin{dcases}
+    c = \alpha \\
+    a+b+c = \beta \\
+    -a+bi+c = \gamma
+  \end{dcases} \label{eq:2}
+\end{align}
+である．第1式を他の二つに代入して
+\begin{align}
+  &
+  \begin{dcases}
+    a+b   = \beta-\alpha \\
+    -a+bi = \gamma-\alpha
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    (1+i)b = \gamma+\beta-2\alpha \\
+    (1+i)a = (\beta-\alpha)i-(\gamma-\alpha)
+  \end{dcases} \\
+  \therefore
+  &
+  \begin{dcases}
+    a=-i\alpha+\dfrac{1+i}{2}\beta-\dfrac{1-i}{2}\gamma \\
+    b = (-1+i)\alpha+\dfrac{1-i}{2}(\beta+\gamma)
+  \end{dcases} \label{eq:3}
+\end{align}
+だから，\cref{eq:2}と合わせて
+\begin{align}
+  \begin{dcases}
+    a=-i\alpha+\dfrac{1+i}{2}\beta-\dfrac{1-i}{2}\gamma \\
+    b = (-1+i)\alpha+\dfrac{1-i}{2}(\beta+\gamma) \\
+    c = \alpha
+  \end{dcases} \label{eq:4}
+\end{align}
+である．
+
+\paragraph{(2)}
+
+\cref{eq:1}で$z=2$として
+\begin{align}
+  f(2) = 4a+2b+c
+\end{align}
+である．\cref{eq:4}を代入して
+\begin{align}
+  f(2)
+  &=4\left[-i\alpha+\dfrac{1+i}{2}\beta-\dfrac{1-i}{2}\gamma\right]
+  + 2\left[(-1+i)\alpha+\dfrac{1-i}{2}(\beta+\gamma)\right]
+  + \alpha \\
+  &=\left[-4i\alpha+2(1+i)\beta-2(1-i)\gamma\right]
+  + \left[2(-1+i)\alpha+(1-i)(\beta+\gamma)\right]
+  + \alpha \\
+  &= (-4i-2+2i+1)\alpha + (2(1+i)+(1-i))\beta + (-2(1-i)+(1-i))\gamma \\
+  &= (-1-2i)\alpha + (3+i)\beta + (-1+i)\gamma
+\end{align}
+である．$\alpha,\beta,\gamma$が独立に$[1,2]$を動くので，
+$f(2)$の範囲はベクトル$(-1,-2),(3,1),(-1,1)$を$[1,2]$について足し合わせたものである．基準のベクトルは
+\begin{align}
+  \begin{pmatrix}
+    -1 \\ -2
+  \end{pmatrix}
+  +
+  \begin{pmatrix}
+    3 \\ 1
+  \end{pmatrix}
+  +
+  \begin{pmatrix}
+    -1 \\ 1
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    1 \\ 0
+  \end{pmatrix}
+\end{align}
+であり，求める領域は
+\begin{align}
+  \begin{pmatrix}
+    x \\ y
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    1 \\ 0
+  \end{pmatrix}
+  +\alpha
+  \begin{pmatrix}
+    -1 \\ -2
+  \end{pmatrix}
+  +\beta
+  \begin{pmatrix}
+    3 \\ 1
+  \end{pmatrix}
+  +\gamma
+  \begin{pmatrix}
+    -1 \\ 1
+  \end{pmatrix}
+\end{align}
+とかける．ただし$0 \le \alpha,\beta,\gamma \le 1$とした．
+よってこれを図示すると下図のような六角形の内部および辺上（斜線部境界含む）である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.25,>=stealth,every node/.style={font=\small}]
+    % 基準点 P0=(1,0)（alpha=beta=gamma=1）と6頂点
+    \coordinate (O) at (0,0);
+    \coordinate (P0) at (1,0);
+    \coordinate (V1) at (-1,-1);
+    \coordinate (V2) at (0,-2);
+    \coordinate (V3) at (3,-1);
+    \coordinate (V4) at (4,1);
+    \coordinate (V5) at (3,2);
+    \coordinate (V6) at (0,1);
+    % 求める領域（六角形，境界含む）
+    \fill[pattern=north east lines,pattern color=blue!75!black]
+    (V1)--(V2)--(V3)--(V4)--(V5)--(V6)--cycle;
+    % 座標軸
+    \draw[->,thick,gray!80!black] (-2.0,0)--(5.0,0) node[right] {$\operatorname{Re}z$};
+    \draw[->,thick,gray!80!black] (0,-2.7)--(0,2.8) node[above] {$\operatorname{Im}z$};
+    % 六角形の境界
+    \draw[line width=1.3pt,blue!85!black]
+    (V1)--(V2)--(V3)--(V4)--(V5)--(V6)--cycle;
+    % 外側の代表頂点から実軸への垂線
+    \draw[densely dotted,thick,gray!70!black] (V1)--(-1,0) (V4)--(4,0);
+    % 基準点 (1,0) から伸びる3つの生成ベクトル
+    \draw[->,line width=1.4pt,red!85!black] (P0)--(V2);
+    \draw[->,line width=1.4pt,teal!85!black] (P0)--(V4);
+    \draw[->,line width=1.4pt,orange!90!black] (P0)--(V6);
+    % 点のプロット
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (V1) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (V2) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (V3) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (V4) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (V5) {};
+    \node[circle,fill=blue!85!black,inner sep=1.5pt] at (V6) {};
+    \node[circle,fill=black,inner sep=1.5pt] at (P0) {};
+    % 原点・軸目盛り・基準点・頂点の座標ラベル
+    \node[below left=2pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (O) {$O$};
+    \node[below right=2pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (P0) {$(1,0)$};
+    \node[above=2pt,font=\footnotesize] at (-1,0) {$-1$};
+    \node[below=2pt,font=\footnotesize] at (4,0) {$4$};
+    \node[below left=2pt,font=\footnotesize] at (V1) {$(-1,-1)$};
+    \node[below right=2pt,font=\footnotesize] at (V2) {$(0,-2)$};
+    \node[below right=2pt,font=\footnotesize] at (V3) {$(3,-1)$};
+    \node[above right=2pt,font=\footnotesize] at (V4) {$(4,1)$};
+    \node[above=2pt,font=\footnotesize] at (V5) {$(3,2)$};
+    \node[above left=2pt,font=\footnotesize] at (V6) {$(0,1)$};
+    % 3つのベクトルのラベル
+    \node[right=3pt,fill=white,inner sep=1pt,font=\scriptsize,text=red!85!black]
+    at ($(P0)!0.58!(V2)$) {$(-1,-2)$};
+    \node[above=3pt,fill=white,inner sep=1pt,font=\scriptsize,text=teal!85!black]
+    at ($(P0)!0.55!(V4)$) {$(3,1)$};
+    \node[above right=2pt,fill=white,inner sep=1pt,font=\scriptsize,text=orange!90!black]
+    at ($(P0)!0.52!(V6)$) {$(-1,1)$};
+  \end{tikzpicture}
+  \caption{$f(2)$のとりうる範囲．基準点$(1,0)$から3つのベクトル$(-1,-2),(3,1),(-1,1)$で張られる六角形の内部と境界を含む．}
+  \label{fig:1}
+\end{figure}
+
+\end{document}
