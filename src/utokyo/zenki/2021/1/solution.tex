@@ -1,0 +1,390 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.2cm,y=1.4cm,>=stealth,every node/.style={font=\small}]
+    % a=0,b=-1 の例では，共有点の x 座標は ±1/\sqrt{2}．
+    \pgfmathsetmacro{\r}{sqrt(0.5)}
+    \coordinate (P) at (-\r,-0.5);
+    \coordinate (Q) at (\r,-0.5);
+    \draw[->,thick,gray!80!black] (-1.5,0)--(1.5,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-2.15)--(0,1.35) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black]
+    plot[domain=-1.45:1.45,samples=100] (\x,{(\x)*(\x)-1});
+    \draw[line width=1.2pt,teal!85!black]
+    plot[domain=-1.45:1.45,samples=100] (\x,{-(\x)*(\x)});
+    \draw[densely dotted,thick,gray!70!black] (P)--(-\r,0) (Q)--(\r,0);
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (Q) {};
+    \node[below=2pt] at (-1,0) {$-1$};
+    \node[below left=2pt] at (0,0) {$O$};
+    \node[below=2pt] at (1,0) {$1$};
+    \node[above=2pt] at (-\r,0) {$x_1$};
+    \node[above=2pt] at (\r,0) {$x_2$};
+    \node[above right=2pt,fill=white,inner sep=1pt,text=blue!85!black] at (1.25,0.56) {$C$};
+    \node[below right=2pt,fill=white,inner sep=1pt,text=teal!85!black] at (1.05,-1.10) {$y=-x^2$};
+  \end{tikzpicture}
+  \caption{$a=0,b=-1$の例．共有点の$x$座標は$-1<x_1<0<x_2<1$}
+\end{figure}
+
+\paragraph{(1)}
+
+与えられた二つの放物線
+\begin{align}
+  \begin{dcases}
+    C: y = f(x) = x^2+ax+b \\
+    D: y = g(x) = -x^2
+  \end{dcases} \label{eq:1}
+\end{align}
+について考える．これらが共有点を二つ持つので，連立した
+\begin{align}
+  x^2+ax+b = -x^2
+  \quad\therefore
+  h(x) = 2x^2+ax+b=0 \label{eq:2}
+\end{align}
+が二つの実数解$\alpha<\beta$を持つ．題意から
+\begin{align}
+  -1 < \alpha <0, \quad
+  0 < \beta < 1
+\end{align}
+である．
+
+したがってこのようになる条件は
+\begin{align}
+  & h(-1)>0, h(0)<0, h(1)>0 \\
+  & 2\pm a+b>0, b < 0
+\end{align}
+つまり
+\begin{align}
+  \begin{dcases}
+    -a-2 < b < 0 & (-2<a\le 0) \\
+    a-2 < b < 0 & (0\le a<2)
+  \end{dcases} \label{eq:3}
+\end{align}
+であり，これは頂点$(-2,0),(0,-2),(2,0)$を持つ三角形の内部で下図斜線部（境界を含まず）である．
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=stealth,every node/.style={font=\small}]
+    \coordinate (L) at (-2,0);
+    \coordinate (M) at (0,-2);
+    \coordinate (R) at (2,0);
+    \fill[pattern=north east lines,pattern color=blue!75!black]
+    (L)--(M)--(R)--cycle;
+    \draw[->,thick,gray!80!black] (-2.6,0)--(2.6,0) node[right] {$a$};
+    \draw[->,thick,gray!80!black] (0,-2.5)--(0,0.8) node[above] {$b$};
+    \draw[densely dotted,thick,teal!85!black] (L)--(M)--(R)--(L);
+    \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (L) {};
+    \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (M) {};
+    \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (R) {};
+    \node[above=2pt] at (L) {$-2$};
+    \node[above=2pt] at (R) {$2$};
+    \node[below right=2pt] at (M) {$-2$};
+    \node[above right=2pt,fill=white,inner sep=1pt] at (0,0) {$O$};
+  \end{tikzpicture}
+  \caption{点$(a,b)$の範囲．斜線部の内部のみを含み，点線の境界と白丸は含まない．}
+  \label{fig:1}
+\end{figure}
+
+\paragraph{(2)}
+
+\cref{eq:3}で$(a,b)$を動かした時に\cref{eq:1}の動く領域を考える．
+$x$を固定して
+\begin{align}
+  f(x,a,b) = x^2+ax+b
+\end{align}
+について考える．$a,b$が軸対称だから，$C$の軌跡も$y$軸対称になる．
+よって以下$x \ge 0$でのみ考える．
+
+\cref{eq:3}より$a$を固定して$b$を動かすと
+\begin{align}
+  \begin{dcases}
+    x^2+(x+1)a-2 < f(x,a,b) < x^2+ax & (0 \le a < 2) \\
+    x^2+(x-1)a-2 < f(x,a,b) < x^2+ax & (-2 < a \le 0)
+  \end{dcases} \label{eq:4}
+\end{align}
+である．このもとで$-2<a<2$を動かす．$z=f(x,a,b)$として$(a,z)$のとりうる範囲を$az$平面上に図示すると，\cref{fig:az_plane}のように3頂点$(-2,x^2-2x)$，$(0,x^2-2)$，$(2,x^2+2x)$を持つ三角形の内部となる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{subcaptionblock}{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.95cm,y=0.95cm,>=stealth,every node/.style={font=\small}]
+      % x = 0.5 の例（0 <= x <= 1 の代表）
+      \pgfmathsetmacro{\xv}{0.5}
+      \pgfmathsetmacro{\za}{\xv*\xv - 2*\xv}
+      \pgfmathsetmacro{\zc}{\xv*\xv - 2}
+      \pgfmathsetmacro{\zb}{\xv*\xv + 2*\xv}
+      \coordinate (A) at (-2,\za);
+      \coordinate (C) at (0,\zc);
+      \coordinate (B) at (2,\zb);
+      \fill[pattern=north east lines,pattern color=blue!75!black]
+      (A)--(C)--(B)--cycle;
+      \draw[->,thick,gray!80!black] (-2.55,0)--(2.55,0) node[right] {$a$};
+      \draw[->,thick,gray!80!black] (0,-2.35)--(0,2.1) node[above] {$z$};
+      \draw[densely dotted,line width=1.2pt,blue!85!black] (A)--(B);
+      \draw[densely dotted,line width=1.2pt,teal!85!black] (C)--(B);
+      \draw[densely dotted,line width=1.2pt,orange!90!black] (A)--(C);
+      \draw[densely dotted,thick,gray!70!black] (A)--(-2,0) (B)--(2,0) (B)--(0,\zb);
+      \node[circle,fill=white,draw=blue!85!black,thick,inner sep=1.4pt] at (A) {};
+      \node[circle,fill=white,draw=red!85!black,thick,inner sep=1.5pt] at (C) {};
+      \node[circle,fill=white,draw=red!85!black,thick,inner sep=1.5pt] at (B) {};
+      \node[above=2pt,font=\footnotesize] at (-2,0) {$-2$};
+      \node[below=2pt,font=\footnotesize] at (2,0) {$2$};
+      \node[below right=1pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (0,0) {$O$};
+      \node[left=2pt,font=\footnotesize,text=red!85!black] at (0,\zb) {$x^2+2x$};
+      \node[below right=1pt,font=\footnotesize,text=red!85!black] at (C) {$x^2-2$};
+      \node[font=\scriptsize,text=blue!85!black] (lblAB) at (-1.25,0.78) {$z=x^2+ax$};
+      \draw[->,thin,blue!85!black] (lblAB.south) -- (-0.85,-0.15);
+      \node[below right=1pt,font=\scriptsize,text=teal!85!black]
+      at (1.05,-0.55) {$z=x^2+(x+1)a-2$};
+      \node[below left=1pt,font=\scriptsize,text=orange!90!black]
+      at (-0.75,-1.35) {$z=x^2+(x-1)a-2$};
+    \end{tikzpicture}
+    \caption{$0 \le x \le 1$のとき}
+  \end{subcaptionblock}
+  \hfill
+  \begin{subcaptionblock}{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.95cm,y=0.54cm,>=stealth,every node/.style={font=\small}]
+      % x = 1.6 の例（x > 1 の代表）
+      \pgfmathsetmacro{\xv}{1.6}
+      \pgfmathsetmacro{\za}{\xv*\xv - 2*\xv}
+      \pgfmathsetmacro{\zc}{\xv*\xv - 2}
+      \pgfmathsetmacro{\zb}{\xv*\xv + 2*\xv}
+      \coordinate (A) at (-2,\za);
+      \coordinate (C) at (0,\zc);
+      \coordinate (B) at (2,\zb);
+      \fill[pattern=north east lines,pattern color=blue!75!black]
+      (A)--(C)--(B)--cycle;
+      \draw[->,thick,gray!80!black] (-2.55,0)--(2.55,0) node[right] {$a$};
+      \draw[->,thick,gray!80!black] (0,-1.55)--(0,6.7) node[above] {$z$};
+      \draw[densely dotted,line width=1.2pt,blue!85!black] (A)--(B);
+      \draw[densely dotted,line width=1.2pt,teal!85!black] (C)--(B);
+      \draw[densely dotted,line width=1.2pt,orange!90!black] (A)--(C);
+      \draw[densely dotted,thick,gray!70!black] (A)--(-2,0) (B)--(2,0) (B)--(0,\zb) (A)--(0,\za);
+      \node[circle,fill=white,draw=red!85!black,thick,inner sep=1.5pt] at (A) {};
+      \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (C) {};
+      \node[circle,fill=white,draw=red!85!black,thick,inner sep=1.5pt] at (B) {};
+      \node[above=2pt,font=\footnotesize] at (-2,0) {$-2$};
+      \node[below=2pt,font=\footnotesize] at (2,0) {$2$};
+      \node[below left=1pt,font=\footnotesize] at (0,0) {$O$};
+      \node[left=2pt,font=\footnotesize,text=red!85!black] at (0,\zb) {$x^2+2x$};
+      \node[right=3pt,yshift=2pt,font=\footnotesize,text=teal!85!black] at (C) {$x^2-2$};
+      \node[right=2pt,font=\footnotesize,text=red!85!black] at (0,\za) {$x^2-2x$};
+      \node[above left=1pt,font=\scriptsize,text=blue!85!black,fill=white,inner sep=0.8pt]
+      at (-0.35,2.9) {$z=x^2+ax$};
+      \node[right=2pt,font=\scriptsize,text=teal!85!black,fill=white,inner sep=2pt]
+      at (1.05,2.65) {$z=x^2+(x+1)a-2$};
+      \node[below=2pt,font=\scriptsize,text=orange!90!black]
+      at (-1.65,-1.05) {$z=x^2+(x-1)a-2$};
+    \end{tikzpicture}
+    \caption{$x > 1$のとき}
+  \end{subcaptionblock}
+  \caption{$x \ge 0$を固定したときの$az$平面における$(a,z)$の範囲（境界は含まない）．赤の白丸が$z$の上限・下限を与える．}
+  \label{fig:az_plane}
+\end{figure}
+
+まず上端については$x \ge 0$より
+\begin{align}
+  x^2-2x \le x^2+ax \le x^2+2x \label{eq:5}
+\end{align}
+であり，下端については$-2<a\le 0$における傾き$x-1$の符号に注意して
+\begin{align}
+  \begin{dcases}
+    x^2-2 \le x^2+(x+1)a-2 < x^2+2(x+1)-2 = x^2+2x & (0 \le a < 2) \\
+    x^2-2 \le x^2+(x-1)a-2 \le x^2-2x & (-2 < a \le 0,\; 0 \le x \le 1) \\
+    x^2-2x < x^2+(x-1)a-2 \le x^2-2 & (-2 < a \le 0,\; x > 1)
+  \end{dcases}\label{eq:6}
+\end{align}
+である．
+
+よって\cref{eq:4,eq:5,eq:6}および\cref{fig:az_plane}より$x$を固定した時の$f(x,a,b)$のとりうる範囲は
+\begin{align}
+  & \min\{x^2-2, x^2-2x\} < f(x,a,b) < x^2+2x  \\
+  \therefore
+  &
+  \begin{dcases}
+    x^2-2 < f(x,a,b) < x^2+2x & (0\le x \le 1) \\
+    x^2-2x < f(x,a,b) < x^2+2x & (1 \le x)
+  \end{dcases}
+\end{align}
+である．$x<0$の領域も考えて
+\begin{align}
+  \begin{dcases}
+    x^2+2x < f(x,a,b) < x^2-2x & (x \le -1) \\
+    x^2-2 < f(x,a,b) < x^2-2x & (-1 \le x \le 0) \\
+    x^2-2 < f(x,a,b) < x^2+2x & (0\le x \le 1) \\
+    x^2-2x < f(x,a,b) < x^2+2x & (1 \le x)
+  \end{dcases}
+\end{align}
+を得る．これを図示すると下図斜線部（境界は含まず）である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.2cm,y=0.72cm,>=stealth,every node/.style={font=\small}]
+    % 上端 y = 5.0 で水平に揃えて切り取り，境界曲線のみ少し上まで描く
+    \pgfmathsetmacro{\ymax}{5.0}
+    \pgfmathsetmacro{\xin}{sqrt(\ymax+1)-1}
+    \pgfmathsetmacro{\xout}{sqrt(\ymax+1)+1}
+    \pgfmathsetmacro{\ymaxext}{5.3}
+    \pgfmathsetmacro{\xinext}{sqrt(\ymaxext+1)-1}
+    \pgfmathsetmacro{\xoutext}{sqrt(\ymaxext+1)+1}
+    \fill[pattern=north east lines,pattern color=blue!75!black]
+    (-\xout,\ymax)
+    --plot[domain=-\xout:-1,samples=80] ({\x},{\x*\x+2*\x})
+    --plot[domain=-1:1,samples=80] ({\x},{\x*\x-2})
+    --plot[domain=1:\xout,samples=80] ({\x},{\x*\x-2*\x})
+    --(\xin,\ymax)
+    --plot[domain=\xin:0,samples=80] ({\x},{\x*\x+2*\x})
+    --plot[domain=0:-\xin,samples=80] ({\x},{\x*\x-2*\x})
+    --cycle;
+    \draw[->,thick,gray!80!black] (-4.0,0)--(4.0,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-2.6)--(0,6.0) node[above] {$y$};
+    % 境界（含まないため点線）
+    \draw[densely dotted,line width=1.25pt,blue!85!black]
+    plot[domain=-\xinext:0,samples=80] ({\x},{\x*\x-2*\x});
+    \draw[densely dotted,line width=1.25pt,blue!85!black]
+    plot[domain=0:\xinext,samples=80] ({\x},{\x*\x+2*\x});
+    \draw[densely dotted,line width=1.25pt,teal!85!black]
+    plot[domain=-1:1,samples=80] ({\x},{\x*\x-2});
+    \draw[densely dotted,line width=1.25pt,orange!90!black]
+    plot[domain=-\xoutext:-1,samples=80] ({\x},{\x*\x+2*\x});
+    \draw[densely dotted,line width=1.25pt,orange!90!black]
+    plot[domain=1:\xoutext,samples=80] ({\x},{\x*\x-2*\x});
+    % 折れ点からの垂線
+    \draw[densely dotted,thick,gray!70!black]
+    (-1,-1)--(-1,0) (1,-1)--(1,0) (-1,-1)--(1,-1);
+    % 特徴点（境界を含まないため白丸）
+    \node[circle,fill=white,draw=blue!85!black,thick,inner sep=1.4pt] at (0,0) {};
+    \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (-1,-1) {};
+    \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (1,-1) {};
+    \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (0,-2) {};
+    \node[circle,fill=white,draw=orange!90!black,thick,inner sep=1.4pt] at (-2,0) {};
+    \node[circle,fill=white,draw=orange!90!black,thick,inner sep=1.4pt] at (2,0) {};
+    % 座標軸の目盛り・原点
+    \node[below left=2pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (0,0) {$O$};
+    \node[above=2pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (-1,0) {$-1$};
+    \node[above=2pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (1,0) {$1$};
+    \node[below left=2pt,font=\footnotesize] at (-2,0) {$-2$};
+    \node[below right=2pt,font=\footnotesize] at (2,0) {$2$};
+    \node[below left=2pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (0,-1) {$-1$};
+    \node[below left=2pt,font=\footnotesize] at (0,-2) {$-2$};
+    % 境界曲線のラベル
+    \node[above=2pt,font=\footnotesize,text=blue!85!black] at (-\xinext,\ymaxext) {$y=x^2-2x$};
+    \node[above=2pt,font=\footnotesize,text=blue!85!black] at (\xinext,\ymaxext) {$y=x^2+2x$};
+    \node[below left=2pt,font=\footnotesize,text=orange!90!black] at (-2.75,2.06) {$y=x^2+2x$};
+    \node[below right=2pt,font=\footnotesize,text=orange!90!black] at (2.75,2.06) {$y=x^2-2x$};
+    \node[below right=2pt,font=\footnotesize,text=teal!85!black] at (0.55,-1.7) {$y=x^2-2$};
+  \end{tikzpicture}
+  \caption{放物線$C$の通過領域．斜線部の内部のみを含み，点線の境界と白丸は含まない．}
+  \label{fig:2}
+\end{figure}
+
+{\bf [別解]}
+
+\paragraph{(2)}
+
+逆手流でも解けるのでやってみよう．
+点$(X,Y)$を$C$が通る条件は，$(a,b)$についての方程式
+\begin{align}
+  Y = X^2+aX+b
+  \quad\therefore
+  b = -Xa + (Y-X^2) \label{eq:7}
+\end{align}
+を満たす実数の組$(a,b)$が(1)の領域（3頂点$A(-2,0)$，$B(0,-2)$，$D(2,0)$を持つ三角形の内部，境界は含まない）に存在することである．すなわち，$ab$平面上で傾き$-X$，切片$k=Y-X^2$の直線
+\begin{align}
+  \ell : b = -Xa + k \label{eq:8}
+\end{align}
+が三角形$\triangle ABD$の内部と共有点を持つための条件を求めればよい．
+
+直線$\ell$が3頂点$A(-2,0)$，$B(0,-2)$，$D(2,0)$を通るときの切片$k=Xa+b$の値はそれぞれ
+\begin{align}
+  k_A = -2X, \quad k_B = -2, \quad k_D = 2X \label{eq:9}
+\end{align}
+である．$X$を固定して$\ell$を平行移動する時$\ell$が$\triangle ABD$の内部と共有点を持つ必要十分条件は，$k$が3頂点での値$k_A, k_B, k_D$の最小値と最大値の間にあることである．
+
+\begin{figure}[htb]
+  \centering
+  \begin{subcaptionblock}{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.92,>=stealth,every node/.style={font=\small}]
+      % 0 < X < 1 の例（X = 0.5）
+      \coordinate (A) at (-2,0);
+      \coordinate (B) at (0,-2);
+      \coordinate (D) at (2,0);
+      \fill[pattern=north east lines,pattern color=blue!75!black]
+      (A)--(B)--(D)--cycle;
+      \draw[->,thick,gray!80!black] (-2.6,0)--(2.6,0) node[right] {$a$};
+      \draw[->,thick,gray!80!black] (0,-3.2)--(0,2.2) node[above] {$b$};
+      \draw[densely dotted,thick,teal!85!black] (A)--(B)--(D)--(A);
+      % 上限・下限の直線（傾き -0.5）
+      \draw[densely dotted,line width=1.1pt,blue!85!black] (-2.3,2.15)--(2.4,-0.2);
+      \draw[densely dotted,line width=1.1pt,orange!90!black] (-2.3,-0.85)--(2.1,-3.05);
+      % 内部を通る直線 \ell（k = -0.6）
+      \draw[line width=1.2pt,red!85!black] (-1.6,0.2)--(2.3,-1.75);
+      \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (A) {};
+      \node[circle,fill=white,draw=orange!90!black,thick,inner sep=1.5pt] at (B) {};
+      \node[circle,fill=white,draw=blue!85!black,thick,inner sep=1.5pt] at (D) {};
+      \node[circle,fill=blue!85!black,inner sep=1.2pt] at (0,1) {};
+      \node[below left=1pt,font=\footnotesize] at (A) {$A(-2,0)$};
+      \node[above right=1pt,font=\footnotesize] at (D) {$D(2,0)$};
+      \node[below left=1pt,font=\footnotesize] at (B) {$B(0,-2)$};
+      \node[above right=1pt,font=\footnotesize,text=blue!85!black] at (0,1) {$k=2X$};
+      \node[right=5pt,yshift=1pt,font=\footnotesize,text=orange!90!black] at (0,-2) {$k=-2$};
+      \node[above right=1pt,font=\footnotesize,text=red!85!black] at (1.5,-1.35) {$\ell$};
+    \end{tikzpicture}
+    \caption{$0 < X < 1$のとき（例：$X=0.5$）}
+  \end{subcaptionblock}
+  \hfill
+  \begin{subcaptionblock}{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80,>=stealth,every node/.style={font=\small}]
+      % X > 1 の例（X = 1.5）
+      \coordinate (A) at (-2,0);
+      \coordinate (B) at (0,-2);
+      \coordinate (D) at (2,0);
+      \fill[pattern=north east lines,pattern color=blue!75!black]
+      (A)--(B)--(D)--cycle;
+      \draw[->,thick,gray!80!black] (-2.6,0)--(2.6,0) node[right] {$a$};
+      \draw[->,thick,gray!80!black] (0,-3.6)--(0,3.6) node[above] {$b$};
+      \draw[densely dotted,thick,teal!85!black] (A)--(B)--(D)--(A);
+      % 上限・下限の直線（傾き -1.5）
+      \draw[densely dotted,line width=1.1pt,blue!85!black] (-0.3,3.45)--(2.4,-0.6);
+      \draw[densely dotted,line width=1.1pt,orange!90!black] (-2.4,0.6)--(0.35,-3.525);
+      % 内部を通る直線 \ell（k = -0.6）
+      \draw[line width=1.2pt,red!85!black] (-2.0,2.4)--(1.6,-3.0);
+      \node[circle,fill=white,draw=orange!90!black,thick,inner sep=1.5pt] at (A) {};
+      \node[circle,fill=white,draw=teal!85!black,thick,inner sep=1.4pt] at (B) {};
+      \node[circle,fill=white,draw=blue!85!black,thick,inner sep=1.5pt] at (D) {};
+      \node[circle,fill=blue!85!black,inner sep=1.2pt] at (0,3) {};
+      \node[circle,fill=orange!90!black,inner sep=1.2pt] at (0,-3) {};
+      \node[below left=1pt,font=\footnotesize] at (A) {$A(-2,0)$};
+      \node[above right=1pt,font=\footnotesize] at (D) {$D(2,0)$};
+      \node[below right=1pt,fill=white,inner sep=0.8pt,font=\footnotesize] at (B) {$B$};
+      \node[left=2pt,font=\footnotesize,text=blue!85!black] at (0,3) {$k=2X$};
+      \node[left=2pt,font=\footnotesize,text=orange!90!black] at (0,-3) {$k=-2X$};
+      \node[right=1pt,font=\footnotesize,text=red!85!black] at (-1.5,1.65) {$\ell$};
+    \end{tikzpicture}
+    \caption{$X > 1$のとき}
+  \end{subcaptionblock}
+  \caption{$ab$平面上の直線$\ell : b=-Xa+k$が開三角形$\triangle ABD$の内部と共有点を持つための切片$k$の範囲．}
+  \label{fig:inv_method}
+\end{figure}
+
+したがって求める条件は
+\begin{align}
+  \min\{-2X, -2, 2X\} < Y - X^2 < \max\{-2X, -2, 2X\} \label{eq:10}
+\end{align}
+となる．ここで$\max\{-2X, -2, 2X\} = 2|X|$，$\min\{-2X, -2, 2X\} = -2\max\{|X|, 1\}$であるから，$(X,Y)$を$(x,y)$に書き直して
+\begin{align}
+  x^2 - 2\max\{|x|, 1\} < y < x^2 + 2|x| \label{eq:11}
+\end{align}
+を得る．これは先の結果と一致し，求める領域は\cref{fig:2}の斜線部（境界は含まない）である．
+
+\end{document}
