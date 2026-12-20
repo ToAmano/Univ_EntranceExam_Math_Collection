@@ -1199,6 +1199,57 @@ def convert_text_qed(text):
     return ''.join(out)
 
 
+_PROSE_LINEBREAK_RE = re.compile(r'[ \t]*(?<!\\)\\\\(?:\s*\[[^\]]*\])?[ \t]*')
+_HTML_TAG_RE = re.compile(r'</?(?:figure|figcaption|img|div|span|p|br|hr|a|u|em|strong|blockquote|ul|ol|li|table|thead|tbody|tr|th|td|mark|code|pre)\b(?:"[^"]*"|\'[^\']*\'|[^>"\'])*>')
+_BLOCK_BOUNDARY_AFTER_LB_RE = re.compile(
+    r'^(?:[ \t]*\r?\n|[ \t]*(?:#{1,6}\s|[-*+]\s|\d+\.\s|\$\$|<(?:/?(?:div|figure|figcaption|blockquote|table|ul|ol|p)|hr\b)))'
+)
+
+
+def convert_text_linebreaks(text):
+    """数式と HTML タグの外（地の文）にある LaTeX の強制改行 \\\\ を HTML 改行 <br /> に変換する。
+    空行・見出し・リスト項目・数式ブロック等の境界直前の不要な \\\\ は単に除去する。"""
+    math_spans = _math_spans(text)
+    tag_spans = [
+        (m.start(), m.end())
+        for m in _HTML_TAG_RE.finditer(text)
+        if not any(a <= m.start() < b for a, b in math_spans)
+    ]
+    protected = math_spans + tag_spans
+    out, last = [], 0
+    n = len(text)
+    for m in _PROSE_LINEBREAK_RE.finditer(text):
+        # Skip if the backslashes themselves lie inside math or an HTML tag.
+        slash_pos = text.find('\\\\', m.start(), m.end())
+        if any(a <= slash_pos < b for a, b in protected):
+            continue
+        out.append(text[last:m.start()])
+        line_start = text.rfind('\n', 0, m.start()) + 1
+        is_standalone_line = (line_start == 0 or text[line_start - 1] == '\n') and m.start() == line_start
+        end = m.end()
+        if end < n and text[end] == '\r':
+            end += 1
+        if end < n and text[end] == '\n':
+            next_part = text[end + 1:]
+            if is_standalone_line:
+                # Standalone `\\` line: remove the whole line including its newline.
+                last = end + 1
+            elif next_part == '' or _BLOCK_BOUNDARY_AFTER_LB_RE.match(next_part):
+                # Trailing `\\` right before a blank line, EOF, list item, heading, or block.
+                last = m.end()
+            else:
+                out.append('<br />')
+                last = m.end()
+        else:
+            if end == n:
+                last = end
+            else:
+                out.append('<br />')
+                last = m.end()
+    out.append(text[last:])
+    return ''.join(out)
+
+
 _QED_TRAILING_PATTERN = re.compile(
     r'\s*(?:\$(?:\\square|\\blacksquare|\\qed|\\qedsymbol)\$|\\(?:square|blacksquare|qed|qedsymbol)|[□■])\s*$',
     re.DOTALL
@@ -1998,6 +2049,9 @@ def convert_tex_clean(tex_path, output_md_path, frontmatter, public_img_dir_rel,
     # indentation, and stop if another delimiter appears first; otherwise a
     # later top-level block can absorb the remainder of the list as TeX.
     md_content = _MATH_BLOCK_RE.sub(clean_math_block_dollars, md_content)
+
+    # 本文（数式・図表の外）の強制改行 \\ を <br /> に変換（またはブロック境界直前なら除去）
+    md_content = convert_text_linebreaks(md_content)
 
     # 連続する空行を縮小
     md_content = re.sub(r'\n{3,}', '\n\n', md_content).strip()

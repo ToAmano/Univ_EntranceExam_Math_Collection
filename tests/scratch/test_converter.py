@@ -249,6 +249,32 @@ class TestConverter(unittest.TestCase):
         self.assertIn('2.  第二', rendered)
         self.assertNotIn('labeled-list', rendered)
 
+    def test_prose_linebreaks_become_br_while_math_backslashes_stay(self):
+        latex = (
+            '3頂点であるとする。\\\\\n'
+            r'$\displaystyle\frac{DR}{AQ}$の最大値を求めよ。' '\n\n'
+            '\\begin{itemize}\n'
+            '  \\item 条件1\\\\\n'
+            '  \\item 条件2\\\\\n'
+            '\\end{itemize}\n\n'
+            '\\begin{align}\n'
+            '  a &= 1 \\\\\n'
+            '  b &= 2\n'
+            '\\end{align}\n'
+        )
+        processed = self.convert(latex)
+        self.assertIn('3頂点であるとする。<br />\n', processed)
+        self.assertNotIn('とする。\\\\', processed)
+        self.assertNotIn('条件1\\\\', processed)
+        self.assertNotIn('条件2\\\\', processed)
+        self.assertIn('a &= 1 \\\\', processed)
+
+    def test_prose_linebreaks_with_inequalities_do_not_trigger_html_tag_mask(self):
+        latex = '$0 < x$ の範囲で次を示せ．\\\\\n$y > 0$ である．'
+        processed = self.convert(latex)
+        self.assertIn('次を示せ．<br />\n$y > 0$', processed)
+        self.assertNotIn('\\\\', processed)
+
     def test_theorem_and_proof_converted_to_cards(self):
         latex = r'''
         \begin{theorem}
