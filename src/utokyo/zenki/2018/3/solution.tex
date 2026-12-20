@@ -1,0 +1,510 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=3.1cm,y=3.1cm,>=stealth,every node/.style={font=\small}]
+    % k=1, P=(3/5,9/25), Q=(2/5,0), R=P+Q=(1,9/25) の例．
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1,0);
+    \coordinate (P) at (0.6,0.36);
+    \coordinate (Q) at (0.4,0);
+    \coordinate (R) at (1,0.36);
+    \draw[->,thick,gray!80!black] (-1.2,0)--(1.4,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.1)--(0,1.2) node[above] {$y$};
+    \draw[line width=1.2pt,gray!70!black]
+    plot[domain=-1:1,samples=100] (\x,{(\x)*(\x)});
+    \draw[densely dotted,thick,gray!70!black] (P)--(R)--(Q);
+    \draw[->,line width=1.3pt,blue!85!black] (O)--(P);
+    \draw[->,line width=1.3pt,teal!85!black] (O)--(Q);
+    \draw[->,line width=1.3pt,red!85!black] (O)--(R);
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (O) {};
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (A) {};
+    \node[circle,fill=blue!85!black,inner sep=1.4pt] at (P) {};
+    \node[circle,fill=teal!85!black,inner sep=1.4pt] at (Q) {};
+    \node[circle,fill=red!85!black,inner sep=1.4pt] at (R) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[below=2pt] at (A) {$A$};
+    \node[above left=2pt] at (P) {$P$};
+    \node[below=2pt] at (Q) {$Q$};
+    \node[above right=2pt] at (R) {$R$};
+    \node[above left=2pt] at (-1,1) {$C\colon y=x^2$};
+  \end{tikzpicture}
+  \caption{点$P,Q,R$の位置関係}
+\end{figure}
+
+題意より$P=(t,t^2)$，$Q=(s,0)$（$-1\leqq t\leqq1$，$0\leqq s\leqq1$）とおける．
+すると題意の点$R$の座標は
+\begin{align}
+  R(X,Y)=\left(\dfrac{t}{k}+ks,\dfrac{t^2}{k}\right) \label{eq:1}
+\end{align}
+である．$t,s$を動かした時の点$R$の軌跡を求める．
+まず$Y$座標について
+\begin{align}
+  Y = \dfrac{t^2}{k}
+  \quad\therefore
+  t^2 = kY
+\end{align}
+を得る．題意より$k>0$だからこれを$t$について解くと
+\begin{align}
+  t= \pm \sqrt{kY} \quad (0 \le \sqrt{kY} \le 1)
+\end{align}
+となる．$k>0$より
+\begin{align}
+  0 \le Y \le \dfrac{1}{k} \label{eq:2}
+\end{align}
+である．
+
+\cref{eq:1}に代入して$X$座標について
+\begin{align}
+  X
+  &= \dfrac{t}{k}+ks \\
+  &=
+  \begin{dcases}
+    \dfrac{\sqrt{kY}}{k}+ks &  (0 \le t \le 1) \\
+    \dfrac{-\sqrt{kY}}{k}+ks &  (-1 \le t \le 0)
+  \end{dcases}
+\end{align}
+を得る．次に$0\le s \le 1$の範囲で$s$を動かすと
+\begin{align}
+  &
+  \begin{dcases}
+    \dfrac{\sqrt{kY}}{k} \le X \le \dfrac{\sqrt{kY}}{k}+k  \\
+    \dfrac{-\sqrt{kY}}{k} \le X \le \dfrac{-\sqrt{kY}}{k}+k
+  \end{dcases} \\
+  \therefore
+  &
+  \begin{dcases}
+    C_1: \sqrt{kY}  \le kX \le \sqrt{kY}+k^2  \\
+    C_2: -\sqrt{kY} \le kX \le -\sqrt{kY}+k^2
+  \end{dcases} \label{eq:3}
+\end{align}
+である．$Y$を固定するとこれは以下のように$2$本の長さ$k$の線分を表す．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+    % k=1 の代表例で位置を決め，表示は一般の k,Y の式にする．
+    \begin{scope}[x=2.2cm,y=4.5cm]
+      \pgfmathsetmacro{\level}{1/9}
+      \draw[->,thick,gray!80!black] (-0.65,0)--(1.6,0) node[right] {$X$};
+      \draw[->,thick,gray!80!black] (0,-0.08)--(0,0.7) node[above] {$Y$};
+      \draw[densely dotted,thick,gray!70!black] (-0.5,0.25)--(1.48,0.25);
+      \draw[densely dotted,thick,gray!70!black] (-0.5,\level)--(1.48,\level);
+      \foreach \p in {-1/3,1/3,2/3,4/3}
+      \draw[densely dotted,thick,gray!70!black] (\p,\level)--(\p,0);
+      \draw[line width=2.2pt,teal!85!black] (-1/3,\level)--(2/3,\level);
+      \draw[line width=2.2pt,blue!85!black] (1/3,\level)--(4/3,\level);
+      \draw[line width=2.2pt,red!85!black] (1/3,\level)--(2/3,\level);
+      \foreach \p in {-1/3,1/3,2/3,4/3}
+      \node[circle,fill=gray!80!black,inner sep=1.2pt] at (\p,\level) {};
+      \node[above=2pt,teal!85!black] at (-0.18,\level) {$C_2$};
+      \node[above=2pt,blue!85!black] at (1.04,\level) {$C_1$};
+      \node[below=2pt,font=\scriptsize] at (-1/3,0) {$-\frac{\sqrt{kY}}{k}$};
+      \node[below=24pt,font=\scriptsize] at (1/3,0) {$\frac{\sqrt{kY}}{k}$};
+      \node[below=2pt,font=\scriptsize] at (2/3,0) {$k-\frac{\sqrt{kY}}{k}$};
+      \node[below=24pt,font=\scriptsize] at (4/3,0) {$k+\frac{\sqrt{kY}}{k}$};
+      \node[left=2pt] at (0,0.25) {$\frac{k^3}{4}$};
+      \node[above] at (1,0.7) {$0<Y<\frac{k^3}{4}$};
+    \end{scope}
+    \begin{scope}[xshift=8cm]
+      \begin{scope}[x=2.2cm,y=4.5cm]
+        \pgfmathsetmacro{\level}{4/9}
+        \draw[->,thick,gray!80!black] (-0.9,0)--(1.95,0) node[right] {$X$};
+        \draw[->,thick,gray!80!black] (0,-0.08)--(0,0.7) node[above] {$Y$};
+        \draw[densely dotted,thick,gray!70!black] (-0.8,0.25)--(1.82,0.25);
+        \draw[densely dotted,thick,gray!70!black] (-0.8,\level)--(1.82,\level);
+        \foreach \p in {-2/3,1/3,2/3,5/3}
+        \draw[densely dotted,thick,gray!70!black] (\p,\level)--(\p,0);
+        \draw[line width=2.2pt,teal!85!black] (-2/3,\level)--(1/3,\level);
+        \draw[line width=2.2pt,blue!85!black] (2/3,\level)--(5/3,\level);
+        \foreach \p in {-2/3,1/3,2/3,5/3}
+        \node[circle,fill=gray!80!black,inner sep=1.2pt] at (\p,\level) {};
+        \node[above=2pt,teal!85!black] at (-0.22,\level) {$C_2$};
+        \node[above=2pt,blue!85!black] at (1.15,\level) {$C_1$};
+        \node[below=2pt,font=\scriptsize] at (-2/3,0) {$-\frac{\sqrt{kY}}{k}$};
+        \node[below=2pt,font=\scriptsize] at (1/3,0) {$k-\frac{\sqrt{kY}}{k}$};
+        \node[below=24pt,font=\scriptsize] at (2/3,0) {$\frac{\sqrt{kY}}{k}$};
+        \node[below=24pt,font=\scriptsize] at (5/3,0) {$k+\frac{\sqrt{kY}}{k}$};
+        \node[left=2pt] at (0,0.25) {$\frac{k^3}{4}$};
+        \node[above] at (1,0.7) {$\frac{k^3}{4}<Y\leqq\frac{1}{k}$};
+      \end{scope}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{$0<k<\sqrt{2}$での\cref{eq:3}の横断面の模式図．左は重なり，右は離れる．赤線は$C_1$と$C_2$の共通部分}
+\end{figure}
+
+ここで常に$C_2$の左端は$C_1$の右端よりも左側にあり，
+$C_2$の右端と$C_1$の左端については
+\begin{align}
+  & -\sqrt{kY}+k^2 \le \sqrt{kY} \\
+  \iff
+  & k^2 \le 2\sqrt{kY} \\
+  \iff
+  & k^4 \le 4kY (\because\text{\cref{eq:2}}) \\
+  \iff
+  & \dfrac{k^3}{4} \le Y (\because k>0)
+\end{align}
+の時に両者が分離する．
+
+\cref{eq:2}よりこのような事象が起こるのは$k>0$に注意して
+\begin{align}
+  \dfrac{k^3}{4} \le \dfrac{1}{k}
+  \iff
+  k^4 \le 4
+  \iff
+  0 \le k \le \sqrt{2}
+\end{align}
+の時である．すなわち$k$の値に応じて\cref{eq:3}の表す図形は以下のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+    \begin{scope}
+      \begin{scope}[x=1.6cm,y=3.3cm]
+        % k=9/10 は 0<k<sqrt(2) の代表例．表示する座標と式は一般の k で記す．
+        \pgfmathsetmacro{\kval}{0.9}
+        \pgfmathsetmacro{\topY}{1/\kval}
+        \pgfmathsetmacro{\xL}{-1/\kval}
+        \pgfmathsetmacro{\xIL}{\kval-1/\kval}
+        \pgfmathsetmacro{\xM}{\kval/2}
+        \pgfmathsetmacro{\yM}{\kval*\kval*\kval/4}
+        \pgfmathsetmacro{\xIR}{1/\kval}
+        \pgfmathsetmacro{\xR}{\kval+1/\kval}
+        \coordinate (O) at (0,0);
+        \coordinate (L) at (\xL,\topY);
+        \coordinate (IL) at (\xIL,\topY);
+        \coordinate (M) at (\xM,\yM);
+        \coordinate (IR) at (\xIR,\topY);
+        \coordinate (R) at (\xR,\topY);
+        \coordinate (K) at (\kval,0);
+        \path[pattern=north east lines,pattern color=gray!70!black]
+        (O)--plot[domain=0:\xL,samples=50] (\x,{\kval*(\x)*(\x)})
+        --(IL)--plot[domain=\xIL:\xM,samples=50] (\x,{\kval*(\x-\kval)*(\x-\kval)})
+        --plot[domain=\xM:\xIR,samples=50] (\x,{\kval*(\x)*(\x)})
+        --(R)--plot[domain=\xR:\kval,samples=50] (\x,{\kval*(\x-\kval)*(\x-\kval)})
+        --cycle;
+        \draw[->,thick,gray!80!black] (-1.4,0)--(2.25,0) node[right] {$X$};
+        \draw[->,thick,gray!80!black] (0,-0.08)--(0,1.32) node[above] {$Y$};
+        \foreach \p/\q in {L/\xL,IL/\xIL,M/\xM,IR/\xIR,R/\xR}
+        \draw[densely dotted,thick,gray!70!black] (\p)--(\q,0);
+        \draw[densely dotted,thick,gray!70!black] (0,\yM)--(M);
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\xL:0,samples=60] (\x,{\kval*(\x)*(\x)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\xIL:\xM,samples=60] (\x,{\kval*(\x-\kval)*(\x-\kval)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\xM:\xIR,samples=60] (\x,{\kval*(\x)*(\x)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\kval:\xR,samples=60] (\x,{\kval*(\x-\kval)*(\x-\kval)});
+        \draw[line width=1.2pt,blue!85!black] (L)--(IL) (IR)--(R);
+        \foreach \p in {L,IL,M,IR,R}
+        \node[circle,fill=blue!85!black,inner sep=1.3pt] at (\p) {};
+        \node[below=2pt] at (\xL,0) {$-\frac{1}{k}$};
+        \node[below=2pt] at (\xIL,0) {$k-\frac{1}{k}$};
+        \node[below=17pt] at (\xM,0) {$\frac{k}{2}$};
+        \node[below=2pt] at (\xIR,0) {$\frac{1}{k}$};
+        \node[below=17pt] at (K) {$k$};
+        \node[below=2pt] at (\xR,0) {$k+\frac{1}{k}$};
+        \node[left=2pt] at (0,\yM) {$\frac{k^3}{4}$};
+        \node[above=2pt] at (-0.65,\topY) {$Y=\frac{1}{k}$};
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (-1.35,0.52) {$Y=kX^2$};
+        \draw[->,thin,blue!85!black] (-1.16,0.49)--(-0.89,0.71);
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (2.21,0.52) {$Y=k(X-k)^2$};
+        \draw[->,thin,blue!85!black] (2.02,0.49)--(1.79,0.71);
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (-0.13,0.98) {$Y=k(X-k)^2$};
+        \draw[->,thin,blue!85!black] (-0.05,0.91)--(0.08,0.60);
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (1.12,0.98) {$Y=kX^2$};
+        \draw[->,thin,blue!85!black] (1.05,0.91)--(0.83,0.62);
+        \node[above] at (1.15,1.36) {$0<k\leqq\sqrt{2}$};
+      \end{scope}
+    \end{scope}
+    \begin{scope}[xshift=7.5cm]
+      \begin{scope}[x=1.6cm,y=7.33cm]
+        % k=2 は k>sqrt(2) の代表例．表示する座標と式は一般の k で記す．
+        \pgfmathsetmacro{\kval}{2}
+        \pgfmathsetmacro{\topY}{1/\kval}
+        \pgfmathsetmacro{\xL}{-1/\kval}
+        \pgfmathsetmacro{\xR}{\kval+1/\kval}
+        \coordinate (O2) at (0,0);
+        \coordinate (L2) at (\xL,\topY);
+        \coordinate (R2) at (\xR,\topY);
+        \coordinate (K2) at (\kval,0);
+        \path[pattern=north east lines,pattern color=gray!70!black]
+        (O2)--plot[domain=0:\xL,samples=50] (\x,{\kval*(\x)*(\x)})
+        --(R2)--plot[domain=\xR:\kval,samples=50] (\x,{\kval*(\x-\kval)*(\x-\kval)})
+        --cycle;
+        \draw[->,thick,gray!80!black] (-0.8,0)--(2.8,0) node[right] {$X$};
+        \draw[->,thick,gray!80!black] (0,-0.05)--(0,0.66) node[above] {$Y$};
+        \draw[densely dotted,thick,gray!70!black] (L2)--(\xL,0);
+        \draw[densely dotted,thick,gray!70!black] (R2)--(\xR,0);
+        \draw[line width=1.2pt,teal!85!black]
+        plot[domain=\xL:0,samples=60] (\x,{\kval*(\x)*(\x)});
+        \draw[line width=1.2pt,teal!85!black]
+        plot[domain=\kval:\xR,samples=60] (\x,{\kval*(\x-\kval)*(\x-\kval)});
+        \draw[line width=1.2pt,teal!85!black] (L2)--(R2);
+        \foreach \p in {L2,R2}
+        \node[circle,fill=teal!85!black,inner sep=1.3pt] at (\p) {};
+        \node[below=2pt] at (\xL,0) {$-\frac{1}{k}$};
+        \node[below=2pt] at (K2) {$k$};
+        \node[below=2pt] at (\xR,0) {$k+\frac{1}{k}$};
+        \node[above=2pt] at (1.65,\topY) {$Y=\frac{1}{k}$};
+        \node[fill=white,inner sep=1pt,text=teal!85!black] at (0.37,0.31) {$Y=kX^2$};
+        \draw[->,thin,teal!85!black] (0.10,0.25)--(-0.32,0.20);
+        \node[fill=white,inner sep=1pt,text=teal!85!black] at (1.65,0.31) {$Y=k(X-k)^2$};
+        \draw[->,thin,teal!85!black] (2.08,0.25)--(2.32,0.20);
+        \node[above] at (1.25,0.68) {$\sqrt{2}\leqq k$};
+      \end{scope}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{$0<k\leqq\sqrt{2}$と$\sqrt{2}\leqq k$における点$R(X,Y)$の可動領域の模式図．$k=\sqrt{2}$では両図の境界が一致する}
+\end{figure}
+
+領域が重なる場合は全体の長さは
+\begin{align}
+  L(Y) = \sqrt{Y/k}+k + \sqrt{Y/k} = 22\sqrt{\dfrac{Y}{k}}+k \quad \left(0 \le Y \le \dfrac{k^3}{4}\right)
+\end{align}
+で，重ならない場合は
+\begin{align}
+  L(Y) = 2k \quad \left(\dfrac{k^3}{4} \le Y\right)
+\end{align}
+である．したがってこれを$Y$について積分すれば求める領域の面積$S(k)$が
+\begin{align}
+  S(k) = \int_{0}^{1/k}L(Y)dY
+\end{align}
+で求まる．
+
+\subparagraph{$1^{\circ}$ $0 \le k \le \sqrt{2}$の時}
+
+この時は区間内に$k^3/4$を含むから
+\begin{align}
+  S(k)
+  & = \int_{0}^{k^3/4}L(Y)dY + \int_{Y^3/4}^{1/k}L(Y)dY \\
+  & = \int_{0}^{k^3/4}\left(2\sqrt{Y/k}+k\right)dY
+  + \int_{k^3/4}^{1/k}2kdY \\
+  & = \left[\dfrac{4}{3\sqrt{k}}Y^{3/2}+kY\right]_{0}^{k^3/4}
+  + \left[2kY\right]_{k^3/4}^{1/k} \\
+  & = \left[\dfrac{4}{3\sqrt{k}}\dfrac{k^{9/2}}{4^{3/2}}+\dfrac{k^{4}}{4}\right]
+  + 2k(1/k-k^{3}/4) \\
+  & = \dfrac{4}{3}\dfrac{k^4}{8}+\dfrac{1}{4}k^{4} + 2 - \dfrac{1}{2}k^4 \\
+  & = \dfrac{k^4}{6}+\dfrac{1}{4}k^{4} + 2 - \dfrac{1}{2}k^4 \\
+  & = 2 -\dfrac{1k^4}{12} \label{eq:4}
+\end{align}
+となる．
+
+\subparagraph{$2^{\circ}$ $\sqrt{2} \le k$の時}
+
+この時は常に領域は重なりあうから
+\begin{align}
+  S(k)
+  & = \int_{0}^{1/k}L(Y)dY \\
+  & = \int_{0}^{1/k}\left(2\sqrt{\dfrac{Y}{k}}+k\right)dY \\
+  & = \left[\dfrac{4}{3\sqrt{k}}Y^{3/2} +kY \right]_{0}^{1/k} \\
+  & = \dfrac{4}{3\sqrt{k}k^{3/2}} + 1 \\
+  & = 1+ \dfrac{4}{3k^2} \label{eq:5}
+\end{align}
+となる．
+\casesend
+
+\cref{eq:4,eq:5}をまとめて
+\begin{align}
+  S(k)
+  &=
+  \begin{dcases}
+    2 -\dfrac{1k^4}{12} & (0 \le k \le \sqrt{2}) \\
+    1+ \dfrac{4}{3k^2}  & (\sqrt{2} \le k)
+  \end{dcases}
+\end{align}
+であり，極限値は
+\begin{align}
+  \lim_{k\to+0}S(k)=2,\quad\lim_{k\to\infty}S(k)=1
+\end{align}
+である．
+
+{\bf [別解]}
+
+グラフを$Y=f(X)$の形にして王道に図示しに行く手もあるが，計算量は多くなる．
+\cref{eq:3}以下，\cref{eq:2}に注意して$Y$の平方根を外す．
+
+まず第1式は$Y$について整理すると
+\begin{align}
+  k(X-k) \le \sqrt{kY}  \le kX
+\end{align}
+だから，$X-k$の正負に応じて
+\begin{align}
+  &
+  \begin{dcases}
+    0 \le k(X-k) \le \sqrt{kY} \le kX & (k \le X) \\
+    k(X-k) \le 0 \le \sqrt{kY} \le kX & (0 \le X \le k)
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    k^2(X-k)^2 \le kY \le (kX)^2 & (k \le X) \\
+    0 \le kY \le (kX)^2 & (0 \le X \le k)
+  \end{dcases} \\
+  \therefore
+  &
+  \begin{dcases}
+    k(X-k)^2 \le Y \le kX^2 & (k \le X) \\
+    0 \le Y \le kX^2 & (0 \le X \le k)
+  \end{dcases} \label{eq:6}
+\end{align}
+となる．ただし$k>0$を用いた．
+
+次に\cref{eq:3}の第2式は$\sqrt{kY}$について整理すると
+\begin{align}
+  -kX \le \sqrt{kY} \le k^2-kX
+\end{align}
+となる．これが成り立つにはまず$k-X\ge 0$が必要で，
+そのもとで$X$の正負で場合分けして考えると（$k>0$に注意して）
+\begin{align}
+  &
+  \begin{dcases}
+    0 \le \sqrt{kY} \le k^2-kX & (0 \le X \le k) \\
+    0 \le -kX \le \sqrt{kY} \le k^2-kX & (X \le 0)
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    kY \le (k^2-kX)^2 & (0 \le X \le k) \\
+    (kX)^2 \le kY \le (k^2-kX)^2 & (X \le 0)
+  \end{dcases} \\
+  \therefore
+  &
+  \begin{dcases}
+    Y \le k(k-X)^2 & (0 \le X \le k) \\
+    kX^2 \le Y \le k(k-X)^2 & (X \le 0)
+  \end{dcases} \label{eq:7}
+\end{align}
+である．
+
+\cref{eq:6,eq:7}をまとめて
+\begin{align}
+  &
+  \begin{dcases}
+    k(X-k)^2 \le Y \le kX^2 & (k \le X) \\
+    0 \le Y \le kX^2 & (0 \le X \le k) \\
+    0 \le Y \le k(k-X)^2 & (0 \le X \le k) \\
+    kX^2 \le Y \le k(k-X)^2 & (X \le 0)
+  \end{dcases}\quad \left(0 \le Y \le \dfrac{1}{k}\right)
+\end{align}
+となる．まず$0 \le X \le k$の時は$X=k/2$を堺に$kX^2,k(k-X)^2$の大小が入れ替わるので
+\begin{align}
+  \begin{dcases}
+    kX^2 \le Y \le k(k-X)^2 & (X \le 0) \\
+    0 \le Y \le kX^2 & (0 \le X \le k/2) \\
+    0 \le Y \le k(k-X)^2 & (k/2 \le X \le k) \\
+    k(X-k)^2 \le Y \le kX^2 & (k \le X)
+  \end{dcases} \quad \left(0 \le Y \le \dfrac{1}{k}\right)
+\end{align}
+である．これを図示すると$k$と$\sqrt{2}$の大小に応じて下図のようになる．
+これで[解答]に合流する．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+    \begin{scope}
+      \begin{scope}[x=1.6cm,y=3.3cm]
+        % k=9/10 は 0<k<sqrt(2) の代表例．表示する座標と式は一般の k で記す．
+        \pgfmathsetmacro{\kval}{0.9}
+        \pgfmathsetmacro{\topY}{1/\kval}
+        \pgfmathsetmacro{\xL}{-1/\kval}
+        \pgfmathsetmacro{\xIL}{\kval-1/\kval}
+        \pgfmathsetmacro{\xM}{\kval/2}
+        \pgfmathsetmacro{\yM}{\kval*\kval*\kval/4}
+        \pgfmathsetmacro{\xIR}{1/\kval}
+        \pgfmathsetmacro{\xR}{\kval+1/\kval}
+        \coordinate (O) at (0,0);
+        \coordinate (L) at (\xL,\topY);
+        \coordinate (IL) at (\xIL,\topY);
+        \coordinate (M) at (\xM,\yM);
+        \coordinate (IR) at (\xIR,\topY);
+        \coordinate (R) at (\xR,\topY);
+        \coordinate (K) at (\kval,0);
+        \path[pattern=north east lines,pattern color=gray!70!black]
+        (O)--plot[domain=0:\xL,samples=50] (\x,{\kval*(\x)*(\x)})
+        --(IL)--plot[domain=\xIL:\xM,samples=50] (\x,{\kval*(\x-\kval)*(\x-\kval)})
+        --plot[domain=\xM:\xIR,samples=50] (\x,{\kval*(\x)*(\x)})
+        --(R)--plot[domain=\xR:\kval,samples=50] (\x,{\kval*(\x-\kval)*(\x-\kval)})
+        --cycle;
+        \draw[->,thick,gray!80!black] (-1.4,0)--(2.25,0) node[right] {$X$};
+        \draw[->,thick,gray!80!black] (0,-0.08)--(0,1.32) node[above] {$Y$};
+        \foreach \p/\q in {L/\xL,IL/\xIL,M/\xM,IR/\xIR,R/\xR}
+        \draw[densely dotted,thick,gray!70!black] (\p)--(\q,0);
+        \draw[densely dotted,thick,gray!70!black] (0,\yM)--(M);
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\xL:0,samples=60] (\x,{\kval*(\x)*(\x)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\xIL:\xM,samples=60] (\x,{\kval*(\x-\kval)*(\x-\kval)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\xM:\xIR,samples=60] (\x,{\kval*(\x)*(\x)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=\kval:\xR,samples=60] (\x,{\kval*(\x-\kval)*(\x-\kval)});
+        \draw[line width=1.2pt,blue!85!black] (L)--(IL) (IR)--(R);
+        \foreach \p in {L,IL,M,IR,R}
+        \node[circle,fill=blue!85!black,inner sep=1.3pt] at (\p) {};
+        \node[below=2pt] at (\xL,0) {$-\frac{1}{k}$};
+        \node[below=2pt] at (\xIL,0) {$k-\frac{1}{k}$};
+        \node[below=17pt] at (\xM,0) {$\frac{k}{2}$};
+        \node[below=2pt] at (\xIR,0) {$\frac{1}{k}$};
+        \node[below=17pt] at (K) {$k$};
+        \node[below=2pt] at (\xR,0) {$k+\frac{1}{k}$};
+        \node[left=2pt] at (0,\yM) {$\frac{k^3}{4}$};
+        \node[above=2pt] at (-0.65,\topY) {$Y=\frac{1}{k}$};
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (-1.35,0.52) {$Y=kX^2$};
+        \draw[->,thin,blue!85!black] (-1.16,0.49)--(-0.89,0.71);
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (2.21,0.52) {$Y=k(X-k)^2$};
+        \draw[->,thin,blue!85!black] (2.02,0.49)--(1.79,0.71);
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (-0.13,0.98) {$Y=k(X-k)^2$};
+        \draw[->,thin,blue!85!black] (-0.05,0.91)--(0.08,0.60);
+        \node[fill=white,inner sep=1pt,text=blue!85!black,font=\scriptsize] at (1.12,0.98) {$Y=kX^2$};
+        \draw[->,thin,blue!85!black] (1.05,0.91)--(0.83,0.62);
+        \node[above] at (1.15,1.36) {$0<k\leqq\sqrt{2}$};
+      \end{scope}
+    \end{scope}
+    \begin{scope}[xshift=7.5cm]
+      \begin{scope}[x=1.6cm,y=7.33cm]
+        % k=2 は k>sqrt(2) の代表例．表示する座標と式は一般の k で記す．
+        \pgfmathsetmacro{\kval}{2}
+        \pgfmathsetmacro{\topY}{1/\kval}
+        \pgfmathsetmacro{\xL}{-1/\kval}
+        \pgfmathsetmacro{\xR}{\kval+1/\kval}
+        \coordinate (O2) at (0,0);
+        \coordinate (L2) at (\xL,\topY);
+        \coordinate (R2) at (\xR,\topY);
+        \coordinate (K2) at (\kval,0);
+        \path[pattern=north east lines,pattern color=gray!70!black]
+        (O2)--plot[domain=0:\xL,samples=50] (\x,{\kval*(\x)*(\x)})
+        --(R2)--plot[domain=\xR:\kval,samples=50] (\x,{\kval*(\x-\kval)*(\x-\kval)})
+        --cycle;
+        \draw[->,thick,gray!80!black] (-0.8,0)--(2.8,0) node[right] {$X$};
+        \draw[->,thick,gray!80!black] (0,-0.05)--(0,0.66) node[above] {$Y$};
+        \draw[densely dotted,thick,gray!70!black] (L2)--(\xL,0);
+        \draw[densely dotted,thick,gray!70!black] (R2)--(\xR,0);
+        \draw[line width=1.2pt,teal!85!black]
+        plot[domain=\xL:0,samples=60] (\x,{\kval*(\x)*(\x)});
+        \draw[line width=1.2pt,teal!85!black]
+        plot[domain=\kval:\xR,samples=60] (\x,{\kval*(\x-\kval)*(\x-\kval)});
+        \draw[line width=1.2pt,teal!85!black] (L2)--(R2);
+        \foreach \p in {L2,R2}
+        \node[circle,fill=teal!85!black,inner sep=1.3pt] at (\p) {};
+        \node[below=2pt] at (\xL,0) {$-\frac{1}{k}$};
+        \node[below=2pt] at (K2) {$k$};
+        \node[below=2pt] at (\xR,0) {$k+\frac{1}{k}$};
+        \node[above=2pt] at (1.65,\topY) {$Y=\frac{1}{k}$};
+        \node[fill=white,inner sep=1pt,text=teal!85!black] at (0.37,0.31) {$Y=kX^2$};
+        \draw[->,thin,teal!85!black] (0.10,0.25)--(-0.32,0.20);
+        \node[fill=white,inner sep=1pt,text=teal!85!black] at (1.65,0.31) {$Y=k(X-k)^2$};
+        \draw[->,thin,teal!85!black] (2.08,0.25)--(2.32,0.20);
+        \node[above] at (1.25,0.68) {$\sqrt{2}\leqq k$};
+      \end{scope}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{$0<k\leqq\sqrt{2}$と$\sqrt{2}\leqq k$における点$R(X,Y)$の可動領域の模式図．$k=\sqrt{2}$では両図の境界が一致する}
+\end{figure}
+
+\end{document}
