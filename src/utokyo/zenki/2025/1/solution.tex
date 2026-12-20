@@ -1,0 +1,192 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=4.2cm,y=4.2cm,>=stealth,every node/.style={font=\small}]
+    % 左は t=1/3 の内分点．右は 0<=t<=1 の軌跡と線分 AD に囲まれる部分．
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (0,1);
+    \coordinate (C) at (1,1);
+    \coordinate (D) at (1,0);
+    \coordinate (P) at (0,1/3);
+    \coordinate (Q) at (1/3,1);
+    \coordinate (R) at (1,2/3);
+    \coordinate (S) at (1/9,5/9);
+    \coordinate (T) at (5/9,8/9);
+    \coordinate (U) at (7/27,2/3);
+    \draw[->,thick,gray!80!black] (A)--(1.15,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (A)--(0,1.15) node[above] {$y$};
+    \draw[thick,gray!80!black] (B)--(C)--(D);
+    \draw[blue!85!black,line width=1.2pt] (P)--(Q)--(R);
+    \draw[orange!90!black,line width=1.2pt] (S)--(T);
+    \draw[densely dotted,thick,gray!70!black] (U)--(7/27,0) (U)--(0,2/3);
+    \foreach \p in {A,B,C,D,P,Q,R,S,T}
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (\p) {};
+    \node[circle,fill=red!85!black,inner sep=1.7pt] at (U) {};
+    \node[below left=2pt] at (A) {$A$};
+    \node[above left=2pt] at (B) {$B$};
+    \node[above right=2pt] at (C) {$C$};
+    \node[below right=2pt] at (D) {$D$};
+    \node[left=2pt] at (P) {$P_t$};
+    \node[above=2pt] at (Q) {$Q_t$};
+    \node[right=2pt] at (R) {$R_t$};
+    \node[above left=2pt,fill=white,inner sep=0.8pt] at (S) {$S_t$};
+    \node[above right=2pt] at (T) {$T_t$};
+    \node[below right=2pt,red!85!black,fill=white,inner sep=0.8pt] at (U) {$U_t$};
+  \end{tikzpicture}
+  \caption{四角形ABCDの様子．}
+\end{figure}
+
+\paragraph{(1)}
+
+内分点を順に求めると
+\begin{align}
+  P_t&=(0,t),&Q_t&=(t,1),&R_t&=(1,1-t),\notag\\
+  S_t&=(t^2,2t-t^2),&T_t&=(2t-t^2,1-t^2)
+\end{align}
+である．よって$S_tT_t$の内分点を考えて
+\begin{align}
+  U_t=(3t^2-2t^3,\ 3t-3t^2) \label{eq:1}
+\end{align}
+である．$t=0,1$でも指定された$U_0,U_1$と一致するからこれで良い．
+
+\paragraph{(2)}
+
+\cref{eq:1}から$U_t(x(t),y(t))$とおくと
+\begin{align}
+  \begin{dcases}
+    x(t) = 3t^2-2t^3 \\
+    y(t) = 3t-3t^2 = 3t(1-t)
+  \end{dcases} \label{eq:2}
+\end{align}
+である．微分すると
+\begin{align}
+  \begin{dcases}
+    x'(t) = 6t-6t^2 = 6t(1-t) \ge 0\\
+    y'(t) = 3-6t = 3(1-2t)
+  \end{dcases} \label{eq:3}
+\end{align}
+より，増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$x(t)$と$y(t)$の増減表（$0\leqq t\leqq1$）}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{c|ccccc}
+    \hline
+    $t$     & $0$ & $\cdots$ & $\dfrac{1}{2}$ & $\cdots$ & $1$ \\ \hline
+    $x'(t)$ & $0$ & $+$ & $\dfrac{3}{2}$ & $+$ & $0$ \\ \hline
+    $x(t)$  & $0$ & $\nearrow$ & $\dfrac{1}{2}$ & $\nearrow$ & $1$ \\ \hline
+    $y'(t)$ & $3$ & $+$ & $0$ & $-$ & $-3$ \\ \hline
+    $y(t)$  & $0$ & $\nearrow$ & 極大 $\dfrac{3}{4}$ & $\searrow$ & $0$ \\ \hline
+  \end{tabular}
+\end{table}
+
+したがって$U_t$の$0 \le t \le 1$での軌跡は以下のようになり，
+斜線部の面積$S$を求めれば良い．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=4.2cm,y=4.2cm,>=stealth,every node/.style={font=\small}]
+    \coordinate (A') at (0,0);
+    \coordinate (D') at (1,0);
+    \coordinate (M) at (1/2,3/4);
+    \fill[pattern=north east lines,pattern color=blue!65!black]
+    (A') -- plot[domain=0:1,variable=\t,samples=80]
+    ({3*\t*\t-2*\t*\t*\t},{3*\t-3*\t*\t}) -- cycle;
+    \draw[->,thick,gray!80!black] (0,0)--(1.15,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,0)--(0,1.05) node[above] {$y$};
+    \draw[blue!85!black,line width=1.3pt,domain=0:1,variable=\t,samples=80]
+    plot ({3*\t*\t-2*\t*\t*\t},{3*\t-3*\t*\t});
+    \draw[densely dotted,thick,gray!70!black] (M)--(1/2,0) (M)--(0,3/4);
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (A') {};
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (D') {};
+    \node[circle,fill=red!85!black,inner sep=1.7pt] at (M) {};
+    \node[below left=2pt] at (A') {$A=U_0$};
+    \node[below right=2pt] at (D') {$D=U_1$};
+    \node[above right=2pt,red!85!black,fill=white,inner sep=0.8pt] at (M) {$U_{1/2}$};
+    \node[below=2pt,fill=white,inner sep=0.8pt] at (1/2,0) {$\frac{1}{2}$};
+    \node[left=2pt,fill=white,inner sep=0.8pt] at (0,3/4) {$\frac{3}{4}$};
+  \end{tikzpicture}
+  \caption{点$U_t$の軌跡の様子．斜線部が線分$AD$との間の面積を表す}
+\end{figure}
+
+この面積は
+\begin{align}
+  S
+  &= \int_0^1 y(t)dx(t) \\
+  &=\int_0^1y(t)x'(t)\,dt \\
+  &=18\int_0^1t^2(1-t)^2\,dt\\
+  &=18\dfrac{2!2!}{(2+2+1)!} \\
+  &=\dfrac{3}{5}
+\end{align}
+である．
+
+\paragraph{(3)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=5cm,y=5cm,>=stealth,every node/.style={font=\small}]
+    % a=2/5 の例．U_a=(44/125,18/25)．
+    \coordinate (A) at (0,0);
+    \coordinate (D) at (1,0);
+    \coordinate (Ua) at (44/125,18/25);
+    \draw[->,thick,gray!80!black] (0,0)--(1.15,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,0)--(0,1.02) node[above] {$y$};
+    \draw[blue!85!black,line width=1.2pt,domain=0:1,variable=\t,samples=90]
+    plot ({3*\t*\t-2*\t*\t*\t},{3*\t-3*\t*\t});
+    \draw[red!85!black,line width=1.7pt,domain=0:0.4,variable=\t,samples=60]
+    plot ({3*\t*\t-2*\t*\t*\t},{3*\t-3*\t*\t});
+    \draw[densely dotted,thick,gray!70!black] (Ua)--(44/125,0) (Ua)--(0,18/25);
+    \node[circle,fill=blue!85!black,inner sep=1.3pt] at (D) {};
+    \node[circle,fill=red!85!black,inner sep=1.7pt] at (A) {};
+    \node[circle,fill=red!85!black,inner sep=1.7pt] at (Ua) {};
+    \node[below left=2pt] at (A) {$A=U_0$};
+    \node[below right=2pt] at (D) {$D=U_1$};
+    \node[above left=2pt,red!85!black,fill=white,inner sep=0.8pt] at (Ua) {$U_a$};
+    \node[below=2pt,fill=white,inner sep=0.8pt] at (44/125,0) {$\frac{44}{125}$};
+    \node[left=2pt,fill=white,inner sep=0.8pt] at (0,18/25) {$\frac{18}{25}$};
+  \end{tikzpicture}
+  \caption{$0\leqq t\leqq a$で点$U_t$が描く曲線（赤）．$a=\dfrac{2}{5}$の例}
+\end{figure}
+
+求める曲線の長さ$L$は\cref{eq:3}より
+\begin{align}
+  L
+  &=\int_{0}^{a}\sqrt{x'(t)^2+y'(t)^2} dt \\
+  &=\int_{0}^{a}\sqrt{36t^2(1-t)^2+9(1-2t)^2} dt \\
+  &=3\int_{0}^{a}\sqrt{4t^2(1-t)^2+(1-2t)^2} dt \\
+  &=3\int_{0}^{a}\sqrt{4t^2(1-t)^2+(1-2t)^2} dt \\
+  &=3\int_{0}^{a}\sqrt{4t^4-8t^3+8t^2-4t+1} dt \\
+  &=3\int_{0}^{a}\sqrt{(2t^2-2t+1)^2} dt \\
+  &=3\int_{0}^{a}(2t^2-2t+1) dt
+\end{align}
+である．ただし$0\le t\le1$では
+\begin{align}
+  2t^2-2t+1 = 2\left(t-\dfrac{1}{2}\right)^2+\dfrac{1}{2} > 0
+\end{align}
+であることを用いて平方根を外した．
+積分を実行して
+\begin{align}
+  L
+  &= 3\left[\dfrac{2}{3}t^3-t^2+t\right]_{0}^{a} \\
+  &= 3\left[\dfrac{2}{3}a^3-a^2+a\right] \\
+  &= 2a^3-3a^2+3a
+\end{align}
+となる．
+
+{\bf [解説]}
+
+(2)の積分にはベータ関数の積分公式
+\begin{align}
+  \int_{a}^{b}(x-a)^{m}(b-x)^{n}dx = \dfrac{m!n!}{(m+n+1)!}(b-a)^{m+n+1}
+\end{align}
+を用いている．答案で露骨に使うのは避けた方が良いものの，受験生であれば覚えておきたい．
+
+\end{document}
