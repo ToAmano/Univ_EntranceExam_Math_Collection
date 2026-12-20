@@ -1,0 +1,130 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+与えられた関数
+\begin{align}
+  f(n) = n(n^2+10n+20) = n\left[(n+5)^2-5\right] \label{eq:1}
+\end{align}
+について考える．
+$f(n)$が素数になる場合を考える．
+$n$が整数の時$f(n)$が素数になるのは$n = \pm 1$または$n^2+10n+20= \pm 1$の時である．
+
+\subparagraph{$1^{\circ}$ $n=1$の時}
+
+\cref{eq:1}より$f(1)=31$でこれは素数である．
+
+\subparagraph{$2^{\circ}$ $n=-1$の時}
+
+\cref{eq:1}より$f(-1)=-11$でこれは素数ではない．
+
+\subparagraph{$3^{\circ}$ $n^2+10n+20=1$の時}
+
+この時は
+\begin{align}
+  & n^2+10n+19=0 \\
+  & (n+5)^2=6
+\end{align}
+である．これを満たす整数$n$は存在しないので不適である．
+
+\subparagraph{$4^{\circ}$ $n^2+10n+20=-1$の時}
+
+この時は
+\begin{align}
+  & n^2+10n+21=0 \\
+  & (n+5)^2=4 \\
+  & n+5=\pm 2 \\
+  & n=-3,-7
+\end{align}
+である．これを\cref{eq:1}に代入すると$f(-3)=3,f(-7)=7$でこれらは素数である．
+\casesend
+
+以上から求める$n$と$f(n)$の組は
+\begin{align}
+  f(1)=31, f(-3)=3, f(-7)=7
+\end{align}
+である．
+
+\paragraph{(2)}
+
+% TODO: y=x^2+ax+bのグラフ
+
+与えられた関数は
+\begin{align}
+  g(n) = n(n^2+an+b) \label{eq:2}
+\end{align}
+である．これが素数となる場合について考える．
+$a,b$が整数だから，(1)と同様にこれが素数となるには$n=\pm 1$または
+\begin{align}
+  h(x) = x^2 + ax + b \label{eq:3}
+\end{align}
+に対して$h(n)=\pm 1$となることが必要である．したがって最大でも$n$の個数は$4$つである．題意を背理法で示す．
+これらが$4$つとも異なる$n$でかつ素数$g(n)$を与えると仮定すると，
+\begin{align}
+  \begin{dcases}
+    g(1) = 1+a+b = h(1)\\
+    g(-1) = -(1-a+b) = - h(-1)\\
+    g(n_1) = \pm n_1, h(n_1) = \pm 1, n_1 \neq \pm 1 \\
+    g(n_2) = \pm n_2, h(n_2) = \pm 1, n_2 \neq \pm 1
+  \end{dcases} \label{eq:4}
+\end{align}
+が全て素数となる．以下$h(n_1),h(n_2)$の符号について場合分けして考える．
+
+\subparagraph{$1^{circ}$ $h(n_1),h(n_2)$が異符号の時}
+
+対称性から$h(n_1)=1,h(n_2)=-1$の時を考えれば十分である．
+この時二つの差をとると
+\begin{align}
+  2 = h(n_1)-h(n_2) = (n_1^2-n_2^2)+a(n_1-n_2) = (n_1+n_2+a)(n_1-n_2)
+\end{align}
+となる．したがって$(n_1+n_2+a,n_1-n_2)=(\pm1,\pm2), (\pm2,\pm1)$である．
+ただし複合同順である．
+
+この時\cref{eq:4}から$g(n_1)=n_1,g(n_2)=-n_2$が素数だから$n_1,n_2\neq \pm1$と合わせて$n_1>1,n_2<-1$となる．したがって$n_1-n_2=\pm1,\pm2$となることはなく不適である．
+
+\subparagraph{$2^{circ}$ $h(n_1)=h(n_2)=1$の時}
+
+この時は$h(x)-1=0$の解が$x=n_1,n_2$だから因数定理より
+\begin{align}
+  h(x)-1 = x^2+ax+(b-1) = (x-n_1)(x-n_2)
+\end{align}
+である．よって
+\begin{align}
+  a = -(n_1+n_2), b-1 = n_1n_2 \label{eq:5}
+\end{align}
+となる．
+この時$g(n_1)=n_1,g(n_2)=n_2$が素数だから，$n_1,n_2>1$である．
+ところが\cref{eq:4}において
+\begin{align}
+  g(-1) = a-(b+1) = -(n_1+n_2)-(n_1n_2+1) < 0
+\end{align}
+となり，$g(-1)$が素数であることに矛盾する．
+
+\subparagraph{$3^{circ}$ $h(n_1)=h(n_2)=-1$の時}
+
+この時は$h(x)+1=0$の解が$x=n_1,n_2$だから因数定理より
+\begin{align}
+  h(x)+1 = x^2+ax+(b+1) = (x-n_1)(x-n_2)
+\end{align}
+である．よって
+\begin{align}
+  a = -(n_1+n_2), b+1 = n_1n_2 \label{eq:6}
+\end{align}
+となる．
+この時$g(n_1)=-n_1,g(n_2)=-n_2$が素数だから，$n_1,n_2<-1$である．
+よって\cref{eq:4}において
+\begin{align}
+  g(-1) = a-(1+b) = -(n_1+n_2)-n_1n_2 = -(n_1+1)(n_2+1)+1 < 0
+\end{align}
+となり，$g(-1)$が素数であることに矛盾する．
+\casesend
+
+以上よりいずれの場合も矛盾するから，背理法により$g(n)$が素数になる$n$は$3$つ以下である．\qed
+
+\end{document}
