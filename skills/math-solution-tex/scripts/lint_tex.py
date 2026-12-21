@@ -1740,19 +1740,21 @@ def _find_tikz_point_circle_edits(text):
 SPACING_CMD_RE = re.compile(
     r'\\(?:medskip|bigskip|smallskip|hfill|vfill|noindent|newline)(?![A-Za-z])'
     r'|\\(?:vspace|hspace)\*?\s*\{[^{}]*\}'
-    r'|\\q?quad(?![A-Za-z])')
+    r'|\\q?quad(?![A-Za-z])'
+    r'|(?<!\\)\\\\(?:\s*\[[^\]]*\])?')
 SPACING_PROTECT_RE = re.compile(
-    r'\\begin\{(align\*?|equation\*?|gather\*?|multline\*?|cases|dcases|split|array|tabular|'
-    r'pmatrix|bmatrix|matrix|numcases|subnumcases|figure|table|tikzpicture|minipage|subcaptionblock)\}'
+    r'\\begin\{(align\*?|equation\*?|gather\*?|multline\*?|eqnarray\*?|cases|dcases|split|array|tabular|'
+    r'pmatrix|bmatrix|vmatrix|Vmatrix|Bmatrix|smallmatrix|aligned|gathered|matrix|numcases|subnumcases|'
+    r'figure|table|tikzpicture|minipage|subcaptionblock)\}'
     r'.*?\\end\{\1\}'
-    r'|\$\$.*?\$\$|(?<!\\)\$(?:\\\$|[^$])+?(?<!\\)\$|\\\[.*?\\\]|\\\(.*?\\\)'
+    r'|\$\$.*?\$\$|(?<!\\)(?:\\\\)*\$(?:\\\$|[^$])+?(?<!\\)(?:\\\\)*\$|\\\[.*?\\\]|\\\(.*?\\\)'
     r'|\\underline\{(?:[^{}]|\{[^{}]*\})*\}',  # 空欄の下線 \underline{\hspace{..}} は可
     re.S)
 
 
 def check_spacing_commands(text):
     """本文で余白・改行のためのコマンド（\\medskip・\\bigskip・\\smallskip・\\vspace・\\hspace・
-    \\hfill・\\noindent・\\newline、数式の外の \\quad・\\qquad）を使わない。
+    \\hfill・\\noindent・\\newline・\\\\、数式の外の \\quad・\\qquad）を使わない。
     見出しの前後などの余白は文書側で一律に付ける。数式・図・表・TikZ の中と、
     空欄の下線（\\underline{\\hspace{..}}）は対象外。"""
     start = text.find('\\begin{document}')

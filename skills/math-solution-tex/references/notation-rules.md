@@ -160,8 +160,8 @@
 
 ### N11.1 本文で余白・改行の命令を使わない
 - 本文では、余白や改行のためだけの命令を使わない。見出しの前後などの余白は、文書の側で一律に付ける。
-  - 使わない：`\medskip`、`\bigskip`、`\smallskip`、`\vspace{...}`、`\hspace{...}`、`\hfill`、`\vfill`、`\noindent`、`\newline`、数式の外の `\quad`・`\qquad`
-- 数式・図・表・TikZ の中（式と注記の間の `\quad`、図を並べる `\hfill` など）と、空欄の下線 `\underline{\hspace{...}}` は対象外。
+  - 使わない：`\medskip`、`\bigskip`、`\smallskip`、`\vspace{...}`、`\hspace{...}`、`\hfill`、`\vfill`、`\noindent`、`\newline`、`\\`、数式の外の `\quad`・`\qquad`
+- 数式・図・表・TikZ の中（式と注記の間の `\quad`、数式・表の行区切り `\\`、図を並べる `\hfill` など）と、空欄の下線 `\underline{\hspace{...}}` は対象外。
 - lint：`check_spacing_commands`。
 
 ---
