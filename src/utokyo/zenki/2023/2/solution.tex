@@ -1,0 +1,200 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=0.9cm, y=1cm, >=stealth,
+      every node/.style={font=\scriptsize},
+      blackball/.style={circle, fill=black, text=white, minimum size=6mm, inner sep=0pt},
+    whiteball/.style={circle, draw=black, thick, fill=white, minimum size=6mm, inner sep=0pt}]
+    \foreach \i in {0,...,8} {
+      \pgfmathtruncatemacro{\slotnum}{\i+1}
+      \draw[red!85!black, line width=1.2pt] (\i,-0.2) -- (\i,0.2);
+      \node[above=3pt] at (\i,0.2) {$\slotnum$};
+    }
+    \node[blackball] at (0.5,0) {黒};
+    \node[whiteball] at (1.5,0) {白};
+    \node[whiteball] at (2.5,0) {白};
+    \node[blackball] at (3.5,0) {黒};
+    \node[whiteball] at (4.5,0) {白};
+    \node[whiteball] at (5.5,0) {白};
+    \node[blackball] at (6.5,0) {黒};
+    \node[whiteball] at (7.5,0) {白};
+  \end{tikzpicture}
+  \caption{赤玉以外の8個と，赤玉を入れる9箇所の隙間（赤線）}
+\end{figure}
+
+どの赤玉も隣あわないのは，赤玉以外の8個を並べたときの9個の隙間から，赤玉を置く4箇所を選ぶ場合である．場合の数はまず白と黒を並べる場合の数${}_{8}C_{3}$と赤玉の場所を選ぶ場合の数${}_9C_4$をかけて
+\begin{align}
+  a = {}_{8}C_{3}{}_9C_4 = \dfrac{8!}{3!5!}\dfrac{9!}{4!5!} = 7056 \label{eq:1}
+\end{align}
+を得る．
+
+全体の場合の数が$12$個の置き場所のうち赤玉をおく$5$箇所と黒玉をおく$3$箇所を選べば良いから${}_{12}C_4{}_{9}C_{3}$通りである．したがって求める確率は
+\begin{align}
+  p=\dfrac{{}_{9}C_{3}{}_9C_4}{{}_{12}C_4{}_{9}C_{3}}=\dfrac{14}{55}
+\end{align}
+である．
+
+\paragraph{(2)}
+
+求める確率は条件つき確率の定義および余事象より$P$を場合の数として
+\begin{align}
+  q
+  &= \dfrac{P(\text{赤玉も黒玉も隣あわない})}{P(\text{赤玉が隣あわない})} \\
+  &= \dfrac{P(\text{赤玉も隣あわない})-P(\text{赤玉は隣あわないが黒玉は隣あう})}{P(\text{赤玉が隣あわない})} \label{eq:2}
+\end{align}
+である．$P(\text{赤玉が隣あわない})$は\cref{eq:1}で求めたので，$P(\text{赤玉は隣あわないが黒玉は隣あう})$を求めれば良い．
+
+黒玉が隣あうケースは，黒玉が2つ隣あうケース(場合の数$S_2$)と3つ隣あうケース(場合の数$S_3$)がある．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=0.53cm, y=1cm,
+      redball/.style={circle, fill=red!85!black, text=white,
+      minimum size=5mm, inner sep=0pt, font=\scriptsize},
+      blackball/.style={circle, fill=black, text=white,
+      minimum size=5mm, inner sep=0pt, font=\scriptsize},
+      whiteball/.style={circle, draw=black, thick, fill=white,
+    minimum size=5mm, inner sep=0pt, font=\scriptsize}]
+    \begin{scope}
+      \foreach \i/\sty/\ball in {
+        0/redball/赤, 1/whiteball/白, 2/blackball/黒, 3/blackball/黒,
+        4/redball/赤, 5/whiteball/白, 6/redball/赤, 7/whiteball/白,
+        8/blackball/黒, 9/redball/赤, 10/whiteball/白, 11/whiteball/白
+      } {
+        \node[\sty] at (\i,0) {\ball};
+      }
+      \draw[teal!85!black, line width=1pt, rounded corners=2pt]
+      (1.52,-0.35) rectangle (3.48,0.35);
+      \node[font=\small] at (5.5,0.8) {$S_2$：黒玉2個が連続};
+    \end{scope}
+    \begin{scope}[xshift=7.2cm]
+      \foreach \i/\sty/\ball in {
+        0/redball/赤, 1/whiteball/白, 2/blackball/黒, 3/blackball/黒,
+        4/blackball/黒, 5/redball/赤, 6/whiteball/白, 7/redball/赤,
+        8/whiteball/白, 9/redball/赤, 10/whiteball/白, 11/whiteball/白
+      } {
+        \node[\sty] at (\i,0) {\ball};
+      }
+      \draw[teal!85!black, line width=1pt, rounded corners=2pt]
+      (1.52,-0.35) rectangle (4.48,0.35);
+      \node[font=\small] at (5.5,0.8) {$S_3$：黒玉3個が連続};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{黒玉が2個または3個続く並びの例（囲みは連続する黒玉）}
+\end{figure}
+
+\subparagraph{$1^{\circ}$ 黒玉が3つ隣あうケース}
+
+この場合は黒玉3つを1つの塊とみなして，白玉5個，赤玉4個と合わせて10個の玉を並べることを考えれば良い．赤玉が隣あわないようにするには(1)と同様に先に白と黒を並べて隙間の$7$箇所から赤玉をおく場所を考えて
+\begin{align}
+  S_3 = {}_{6}C_{1}{}_{7}C_{4} = 6\dfrac{7!}{3!4!} = 210 \label{eq:3}
+\end{align}
+通りである．
+
+\subparagraph{$1^{\circ}$ 黒玉が2つ隣あうケース}
+
+この場合は黒玉2つを1つの塊とみなして，白玉5個，赤玉4個と合わせて11個の玉を並べることを考えれば良い．赤玉が隣あわないようにするには(1)と同様に先に白と黒を並べて隙間の$8$箇所から赤玉をおく場所を考えて
+\begin{align}
+  {}_{7}C_{1}{}_{6}C_{1}{}_{8}C_{4} = 7\cdot6\dfrac{8!}{4!4!} = 2940
+\end{align}
+通りである．しかしこの中には「(黒黒)黒」または「黒(黒黒)」という組み合わせが含まれており，それぞれ$S_3$通りあるから，$S_2$は
+\begin{align}
+  S_3 = 2940-2S_2 = 2520
+\end{align}
+通りである．
+\casesend
+
+以上より，
+\begin{align}
+  P(\text{赤玉は隣あわないが黒玉は隣あう}) = S_2+S_3 = 210+2520 = 2730
+\end{align}
+であるから\cref{eq:2}に\cref{eq:1}と合わせて代入して求める確率$q$は
+\begin{align}
+  q = 1-\dfrac{2730}{7056} = 1-\dfrac{65}{168} = \dfrac{103}{168}
+\end{align}
+である．
+
+{\bf [別解]}
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm,
+      gap/.style={draw=teal!85!black, rounded corners=2pt,
+      minimum height=7mm, inner sep=2pt, font=\scriptsize},
+      whiteball/.style={circle, draw=black, thick, fill=white,
+    minimum size=6mm, inner sep=0pt, font=\scriptsize}]
+    \node[gap, minimum width=12mm] at (0.6,0) {\textcolor{red!85!black}{赤}黒};
+    \node[whiteball] at (1.6,0) {白};
+    \node[gap, minimum width=6mm] at (2.2,0) {$\varnothing$};
+    \node[whiteball] at (2.9,0) {白};
+    \node[gap, minimum width=14mm] at (3.95,0)
+    {\textcolor{red!85!black}{赤}黒\textcolor{red!85!black}{赤}};
+    \node[whiteball] at (5.0,0) {白};
+    \node[gap, minimum width=6mm] at (5.6,0) {$\varnothing$};
+    \node[whiteball] at (6.25,0) {白};
+    \node[gap, minimum width=7mm] at (6.85,0) {黒};
+    \node[whiteball] at (7.55,0) {白};
+    \node[gap, minimum width=7mm] at (8.2,0) {\textcolor{red!85!black}{赤}};
+  \end{tikzpicture}
+  \caption{白玉の両端と間の6箇所に赤玉と黒玉を交互に入れた例（枠内が各隙間）}
+\end{figure}
+
+別解として母関数を使う方法も紹介しよう．
+まず白玉 $5$ 個を一列に並べ，その両端と間の $6$ 箇所の隙間に赤玉 $4$ 個と黒玉 $3$ 個を入れることを考える．
+
+赤玉・黒玉ともに同色が隣り合わない条件は，各隙間に入る玉の列が赤と黒の交互列（空列 $\varnothing$ も含む）であることと同値である．
+赤玉 $1$ 個を形式変数 $s$，黒玉 $1$ 個を形式変数 $t$ に対応させると，$1$ つの隙間に入りうるすべての交互列は，次の $3$ つの独立な選択の組み合わせで漏れなく重複なく表される．
+\begin{enumerate}
+  \item \textbf{左端の黒玉}：置かない（$1$）か，置く（$t$）$\implies (1+t)$
+  \item \textbf{中央の「赤黒」ペア}：$k$ 回（$k=0,1,2,\dots$）繰り返す $\implies \displaystyle\sum_{k=0}^{\infty} (st)^k = \dfrac{1}{1-st}$
+  \item \textbf{右端の赤玉}：置かない（$1$）か，置く（$s$）$\implies (1+s)$
+\end{enumerate}
+したがって，$1$ つの隙間に対する母関数は
+\begin{align}
+  (1+t) \cdot \dfrac{1}{1-st} \cdot (1+s) = \dfrac{(1+s)(1+t)}{1-st}
+\end{align}
+である．隙間は $6$ 箇所あるので，赤玉 $4$ 個と黒玉 $3$ 個を入れる方法の数は，この $6$ 乗の展開における $s^4 t^3$ の係数に等しい．
+
+ここで，負の二項定理（重複組合せ）により
+\begin{align}
+  (1-st)^{-6} = \sum_{j=0}^{\infty} {}_{6}\mathrm{H}_{j} (st)^j = \sum_{j=0}^{\infty} {}_{5+j}\mathrm{C}_{5}\, s^j t^j
+\end{align}
+と展開できる（$j$ は $6$ 箇所の隙間にある「赤黒」ペアの総数）．
+これを用いると，残りの赤玉 $4-j$ 個を $(1+s)^6$ から，残りの黒玉 $3-j$ 個を $(1+t)^6$ から選ぶことになる（黒玉は $3$ 個ゆえ $0 \le j \le 3$）．級数$F(s,t)$の$s^4t^3$の係数を$[s^4t^3]F(s,t)$と表すことにすると求める場合の数は
+\begin{align}
+  [s^4 t^3] \left( \dfrac{(1+s)(1+t)}{1-st} \right)^6
+  &= [s^4 t^3]\, (1+s)^6 (1+t)^6 (1-st)^{-6} \\
+  &= \sum_{j=0}^{3} \underbrace{{}_{5+j}\mathrm{C}_{5}}_{\text{ペア } j \text{ 個の配置}}
+  \cdot \underbrace{{}_{6}\mathrm{C}_{4-j}}_{\text{残りの赤の配置}}
+  \cdot \underbrace{{}_{6}\mathrm{C}_{3-j}}_{\text{残りの黒の配置}} \\
+  &= {}_{5}\mathrm{C}_{5}\,{}_{6}\mathrm{C}_{4}\,{}_{6}\mathrm{C}_{3}
+  + {}_{6}\mathrm{C}_{5}\,{}_{6}\mathrm{C}_{3}\,{}_{6}\mathrm{C}_{2}
+  + {}_{7}\mathrm{C}_{5}\,{}_{6}\mathrm{C}_{2}\,{}_{6}\mathrm{C}_{1}
+  + {}_{8}\mathrm{C}_{5}\,{}_{6}\mathrm{C}_{1}\,{}_{6}\mathrm{C}_{0} \\
+  &= 300 + 1800 + 1890 + 336 \\
+  &= 4326
+\end{align}
+通りとなる．
+
+一方，赤玉だけが隣り合わない並べ方は，黒玉 $3$ 個と白玉 $5$ 個を並べた後，その両端と間の $9$ 箇所の隙間から赤玉 $4$ 個を入れる場所を選んで
+\begin{align}
+  {}_{8}\mathrm{C}_{3}\,{}_{9}\mathrm{C}_{4} = 56 \times 126 = 7056
+\end{align}
+通りである．以上より，求める条件付き確率 $q$ は
+\begin{align}
+  q = \dfrac{4326}{7056} = \dfrac{103}{168}
+\end{align}
+である．
+
+\end{document}
