@@ -1,0 +1,302 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.5cm, y=1.5cm, >=stealth,
+    every node/.style={font=\small}]
+    % 配置を示すため a=1.3 として描く．
+    \pgfmathsetmacro{\aval}{1.3}
+    \pgfmathsetmacro{\asq}{\aval*\aval}
+    \pgfmathsetmacro{\xmax}{sqrt(3)}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (3,0);
+    \coordinate (B) at (3,3);
+    \coordinate (P) at (\aval,\asq);
+    \fill[pattern=north east lines, pattern color=gray!60!black]
+    (O) rectangle (B);
+    \draw[thick, gray!80!black] (O) rectangle (B);
+    \draw[->, thick, gray!80!black] (-0.25,0) -- (3.45,0) node[right] {$x$};
+    \draw[->, thick, gray!80!black] (0,-0.25) -- (0,3.45) node[above] {$y$};
+    \draw[densely dotted, thick, gray!70!black] (P) -- (\aval,0);
+    \draw[densely dotted, thick, gray!70!black] (P) -- (0,\asq);
+    \draw[line width=1.3pt, blue!85!black, domain=0:\xmax, samples=100]
+    plot (\x,{\x*\x});
+    \node[circle, fill, inner sep=1.2pt] at (O) {};
+    \node[circle, fill, inner sep=1.2pt] at (A) {};
+    \node[circle, fill, inner sep=1.2pt] at (B) {};
+    \node[circle, fill=red!85!black, inner sep=1.4pt] at (P) {};
+    \node[below left=3pt, fill=white, inner sep=1pt] at (O) {$O$};
+    \node[below=3pt, fill=white, inner sep=1pt] at (A) {$A(3,0)$};
+    \node[above right=3pt, fill=white, inner sep=1pt] at (B) {$B(3,3)$};
+    \node[above right=3pt, fill=white, inner sep=1pt] at (P) {$P(a,a^2)$};
+    \node[below=3pt, fill=white, inner sep=1pt] at (\aval,0) {$a$};
+    \node[left=3pt, fill=white, inner sep=1pt] at (0,\asq) {$a^2$};
+    \node[fill=white, inner sep=2pt] at (2.4,2.5) {$D$};
+    \node[blue!85!black, fill=white, inner sep=2pt] at (2.1,1.15) {$y=x^2$};
+  \end{tikzpicture}
+  \caption{点$P$と領域$D$の配置}
+\end{figure}
+
+\paragraph{(1)}
+
+$P=(a,a^2)$が$D$に属する条件は$0\leqq a\leqq\sqrt{3}$である．さらに$O$から十分離れる条件は$a\geqq1$または$a^2\geqq1$であり，$A,B$からの条件はこの範囲で自動的に成り立つ．よって求める条件は
+\begin{align}
+  1\leqq a\leqq\sqrt{3}
+\end{align}
+である．
+
+\paragraph{(2)}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=1.4cm, y=1.4cm, >=stealth,
+    every node/.style={font=\small}]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (3,0);
+    \coordinate (B) at (3,3);
+    \fill[pattern=north east lines, pattern color=blue!60!black]
+    (0,1) rectangle (1,3);
+    \fill[pattern=north east lines, pattern color=blue!60!black]
+    (1,0) rectangle (2,3);
+    \fill[pattern=north east lines, pattern color=blue!60!black]
+    (2,1) rectangle (3,2);
+    \draw[thick, gray!80!black] (O) rectangle (B);
+    \draw[densely dotted, thick, gray!70!black]
+    (0,1)--(1,1)--(1,0) (2,0)--(2,1)--(3,1)
+    (2,3)--(2,2)--(3,2);
+    \draw[->, thick, gray!80!black] (-0.2,0)--(3.35,0) node[right] {$x$};
+    \draw[->, thick, gray!80!black] (0,-0.2)--(0,3.35) node[above] {$y$};
+    \node[circle, fill, inner sep=1.2pt] at (O) {};
+    \node[circle, fill, inner sep=1.2pt] at (A) {};
+    \node[circle, fill, inner sep=1.2pt] at (B) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[below=2pt] at (A) {$A$};
+    \node[above right=2pt] at (B) {$B$};
+    \node at (0.5,0.5) {$L_O$};
+    \node at (2.5,0.5) {$L_A$};
+    \node at (2.5,2.5) {$L_B$};
+    \node[below=2pt, fill=white, inner sep=1pt] at (1,0) {$1$};
+    \node[below=2pt, fill=white, inner sep=1pt] at (2,0) {$2$};
+    \node[left=2pt, fill=white, inner sep=1pt] at (0,1) {$1$};
+    \node[left=2pt, fill=white, inner sep=1pt] at (0,2) {$2$};
+  \end{tikzpicture}
+  \caption{$D$から$O,A,B$の周囲を除いた領域（斜線部）}
+\end{figure}
+
+点$T$から十分離れていない点の集合は，$T$を中心とする一辺2の正方形$L_T$（辺は含まず）である．$D$から$O,A,B$に対応する$3$つの正方形$L_O,L_A,L_B$を除くと上図のようになる．ここから$P$に対応する正方形$L_P$を除く．$L_O,L_A,L_B$との重なりを考えて以下の3つの場合に分けて考える．
+\begin{itemize}
+  \item $1 \le a \le \sqrt{2}$の時: $L_P$は$L_O,L_A,L_B$と重なる．
+  \item $\sqrt{2} \le a \le \sqrt{3}$の時: $L_P$は$L_B$とのみ重なる．
+\end{itemize}
+これを図示すると下図のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.35cm, y=1.35cm, >=stealth,
+    every node/.style={font=\small}]
+    \begin{scope}
+      % 左：a=1.3（1<a<\sqrt{2}）で位置関係を示す．
+      \pgfmathsetmacro{\aval}{1.3}
+      \pgfmathsetmacro{\alo}{\aval-1}
+      \pgfmathsetmacro{\ahi}{\aval+1}
+      \pgfmathsetmacro{\asq}{\aval*\aval}
+      \pgfmathsetmacro{\blo}{\asq-1}
+      \pgfmathsetmacro{\bhi}{\asq+1}
+      \pgfmathsetmacro{\xmax}{sqrt(3)}
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (3,0);
+      \coordinate (B) at (3,3);
+      \coordinate (P) at (\aval,\asq);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (0,1) rectangle (\alo,3);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (\alo,\bhi) rectangle (1,3);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (1,0) rectangle (2,\blo);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (1,\bhi) rectangle (2,3);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (\ahi,1) rectangle (3,2);
+      \draw[thick, gray!80!black] (O) rectangle (B);
+      \draw[densely dotted, thick, gray!70!black]
+      (0,1)--(1,1)--(1,0) (2,0)--(2,1)--(3,1)
+      (2,3)--(2,2)--(3,2);
+      \draw[densely dotted, thick, teal!85!black]
+      (\alo,\blo) rectangle (\ahi,\bhi);
+      \draw[densely dotted, line width=1.1pt, orange!90!black,
+      domain=0:\xmax, samples=100] plot (\x,{\x*\x});
+      \draw[->, thick, gray!80!black] (-0.2,0)--(3.35,0) node[right] {$x$};
+      \draw[->, thick, gray!80!black] (0,-0.2)--(0,3.35) node[above] {$y$};
+      \node[circle, fill=red!85!black, inner sep=1.4pt] at (P) {};
+      \node[above right=2pt, fill=white, inner sep=1pt] at (P) {$P$};
+      \node[below left=2pt] at (O) {$O$};
+      \node[below=2pt] at (A) {$A$};
+      \node[above right=2pt] at (B) {$B$};
+      \node[below=2pt, fill=white, inner sep=1pt] at (1,0) {$1$};
+      \node[below=2pt, fill=white, inner sep=1pt] at (2,0) {$2$};
+      \node[left=2pt, fill=white, inner sep=1pt] at (0,1) {$1$};
+      \node[left=2pt, fill=white, inner sep=1pt] at (0,2) {$2$};
+      \draw[<->, thin, gray!70!black] (0,3.22)--(\alo,3.22);
+      \node[font=\scriptsize, below=2pt, fill=white, inner sep=0.5pt]
+      at ({\alo/2},3.22) {$a-1$};
+      \draw[<->, thin, gray!70!black] (\ahi,2.35)--(3,2.35);
+      \node[font=\scriptsize, above=1pt, fill=white, inner sep=0.5pt]
+      at ({(\ahi+3)/2},2.35) {$2-a$};
+      \draw[<->, thin, gray!70!black] (-0.45,0)--(-0.45,\blo);
+      \node[font=\scriptsize, left=3pt] at (-0.45,{\blo/2}) {$a^2-1$};
+      \draw[<->, thin, gray!70!black] (-0.45,1)--(-0.45,\bhi);
+      \node[font=\scriptsize, left=3pt] at (-0.45,{(1+\bhi)/2}) {$a^2$};
+      \draw[<->, thin, gray!70!black] (-0.45,\bhi)--(-0.45,3);
+      \node[font=\scriptsize, left=3pt] at (-0.45,{(\bhi+3)/2}) {$2-a^2$};
+      \node[font=\small] at (1.5,3.75) {$1\leqq a\leqq\sqrt{2}$};
+    \end{scope}
+    \begin{scope}[xshift=6.6cm]
+      % 右：a=1.6（\sqrt{2}<a<\sqrt{3}）で位置関係を示す．
+      \pgfmathsetmacro{\aval}{1.6}
+      \pgfmathsetmacro{\alo}{\aval-1}
+      \pgfmathsetmacro{\ahi}{\aval+1}
+      \pgfmathsetmacro{\asq}{\aval*\aval}
+      \pgfmathsetmacro{\blo}{\asq-1}
+      \pgfmathsetmacro{\bhi}{\asq+1}
+      \pgfmathsetmacro{\xmax}{sqrt(3)}
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (3,0);
+      \coordinate (B) at (3,3);
+      \coordinate (P) at (\aval,\asq);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (0,1) rectangle (\alo,3);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (\alo,1) rectangle (1,\blo);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (1,0) rectangle (2,\blo);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (2,1) rectangle (\ahi,\blo);
+      \fill[pattern=north east lines, pattern color=blue!60!black]
+      (\ahi,1) rectangle (3,2);
+      \draw[thick, gray!80!black] (O) rectangle (B);
+      \draw[densely dotted, thick, gray!70!black]
+      (0,1)--(1,1)--(1,0) (2,0)--(2,1)--(3,1)
+      (2,3)--(2,2)--(3,2);
+      \begin{scope}
+        \clip (O) rectangle (B);
+        \draw[densely dotted, thick, teal!85!black]
+        (\alo,\blo) rectangle (\ahi,\bhi);
+      \end{scope}
+      \draw[densely dotted, line width=1.1pt, orange!90!black,
+      domain=0:\xmax, samples=100] plot (\x,{\x*\x});
+      \draw[->, thick, gray!80!black] (-0.2,0)--(3.35,0) node[right] {$x$};
+      \draw[->, thick, gray!80!black] (0,-0.2)--(0,3.35) node[above] {$y$};
+      \node[circle, fill=red!85!black, inner sep=1.4pt] at (P) {};
+      \node[above right=2pt, fill=white, inner sep=1pt] at (P) {$P$};
+      \node[below left=2pt] at (O) {$O$};
+      \node[below=2pt] at (A) {$A$};
+      \node[above right=2pt] at (B) {$B$};
+      \node[below=2pt, fill=white, inner sep=1pt] at (1,0) {$1$};
+      \node[below=2pt, fill=white, inner sep=1pt] at (2,0) {$2$};
+      \node[left=2pt, fill=white, inner sep=1pt] at (0,1) {$1$};
+      \node[left=2pt, fill=white, inner sep=1pt] at (0,2) {$2$};
+      \draw[<->, thin, gray!70!black] (0,3.22)--(\alo,3.22);
+      \node[font=\scriptsize, below=2pt, fill=white, inner sep=0.5pt]
+      at ({\alo/2},3.22) {$a-1$};
+      \draw[<->, thin, gray!70!black] (\ahi,2.35)--(3,2.35);
+      \node[font=\scriptsize, above=1pt, fill=white, inner sep=0.5pt]
+      at ({(\ahi+3)/2},2.35) {$2-a$};
+      \draw[<->, thin, gray!70!black] (-0.45,1)--(-0.45,\blo);
+      \node[font=\scriptsize, left=3pt] at (-0.45,{(1+\blo)/2}) {$a^2-2$};
+      \draw[<->, thin, gray!70!black] (-0.45,\blo)--(-0.45,3);
+      \node[font=\scriptsize, left=3pt] at (-0.45,{(\blo+3)/2}) {$4-a^2$};
+      \draw[<->, thin, gray!70!black] (3.4,\blo)--(3.4,2);
+      \node[font=\scriptsize, right=3pt] at (3.4,{(\blo+2)/2}) {$3-a^2$};
+      \node[font=\small] at (1.5,3.75) {$\sqrt{2}\leqq a\leqq\sqrt{3}$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{点$Q$の動ける領域（斜線部）．青緑の点線は点$P$の周囲で除外される正方形の境界，橙の点線は放物線$y=x^2$}
+\end{figure}
+
+それぞれのケースでの面積は縦の帯ごとに分けて面積を求める．
+$1\leqq a\leqq\sqrt{2}$では
+\begin{align}
+  f(a)
+  &=(a^2-1)+(a-1)a^2+(2-a)+2(3-a^2-1)\\
+  &=a^3-2a^2-a+5
+\end{align}
+であり，$\sqrt{2}\leqq a\leqq\sqrt{3}$では
+\begin{align}
+  f(a)&=1+3(a^2-2)+(a-1)(4-a^2)+(2-a)(3-a^2)\\
+  &=2a^2+a-3
+\end{align}
+である．これらをまとめて
+\begin{align}
+  f(a)=
+  \begin{dcases}
+    a^3-2a^2-a+5&(1\leqq a\leqq\sqrt{2}),\\
+    2a^2+a-3&(\sqrt{2}\leqq a\leqq\sqrt{3})
+  \end{dcases} \label{eq:1}
+\end{align}
+である．
+
+\paragraph{(3)}
+
+\cref{eq:1}の微分を計算すると
+\begin{align}
+  f'(a)=
+  \begin{dcases}
+    3a^2-4a-1 < 0 & (1\leqq a < \sqrt{2}),\\
+    4a+1  & (\sqrt{2} < a \le \sqrt{3})
+  \end{dcases} \label{eq:2}
+\end{align}
+だから，増減表および$f(a)$のグラフの概形は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$f(a)$の増減表}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{c|ccccc}
+    \hline
+    $a$ & $1$ & $\cdots$ & $\sqrt{2}$ & $\cdots$ & $\sqrt{3}$ \\ \hline
+    $f'(a)$ & & $-$ & & $+$ & \\ \hline
+    $f(a)$ & $3$ & $\searrow$ & $1+\sqrt{2}$ & $\nearrow$ & $3+\sqrt{3}$ \\ \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=7.2cm, y=0.9cm, >=stealth,
+    every node/.style={font=\small}]
+    \pgfmathsetmacro{\acrit}{sqrt(2)-1}
+    \pgfmathsetmacro{\aend}{sqrt(3)-1}
+    \coordinate (L) at (0,3);
+    \coordinate (M) at (\acrit,{1+sqrt(2)});
+    \coordinate (R) at (\aend,{3+sqrt(3)});
+    \draw[->, thick, gray!80!black] (-0.04,0)--(0.84,0) node[right] {$a$};
+    \draw[->, thick, gray!80!black] (0,-0.15)--(0,5.25) node[above] {$f(a)$};
+    \draw[densely dotted, thick, gray!70!black] (M)--(\acrit,0);
+    \draw[densely dotted, thick, gray!70!black] (M)--(0,{1+sqrt(2)});
+    \draw[densely dotted, thick, gray!70!black] (R)--(\aend,0);
+    \draw[densely dotted, thick, gray!70!black] (R)--(0,{3+sqrt(3)});
+    \draw[line width=1.3pt, blue!85!black, domain=0:\acrit, samples=80]
+    plot (\x,{(\x+1)*(\x+1)*(\x+1)-2*(\x+1)*(\x+1)-(\x+1)+5});
+    \draw[line width=1.3pt, blue!85!black, domain=\acrit:\aend, samples=80]
+    plot (\x,{2*(\x+1)*(\x+1)+(\x+1)-3});
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (L) {};
+    \node[circle, fill=red!85!black, inner sep=1.5pt] at (M) {};
+    \node[circle, fill=blue!85!black, inner sep=1.2pt] at (R) {};
+    \node[below left=2pt] at (0,0) {$1$};
+    \node[below=2pt] at (\acrit,0) {$\sqrt{2}$};
+    \node[below=2pt] at (\aend,0) {$\sqrt{3}$};
+    \node[left=2pt, fill=white, inner sep=1pt] at (0,3) {$3$};
+    \node[left=2pt, fill=white, inner sep=1pt] at (0,{1+sqrt(2)}) {$1+\sqrt{2}$};
+    \node[left=2pt, fill=white, inner sep=1pt] at (0,{3+sqrt(3)}) {$3+\sqrt{3}$};
+  \end{tikzpicture}
+  \caption{$y=f(a)$のグラフ（$1\leqq a\leqq\sqrt{3}$）}
+\end{figure}
+
+したがって$f(a)$は$a=\sqrt{2}$の時に最小になる．
+
+\end{document}
