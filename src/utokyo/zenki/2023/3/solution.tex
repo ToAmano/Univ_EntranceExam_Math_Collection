@@ -1,0 +1,294 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=3cm,y=3cm,>=stealth,every node/.style={font=\small}]
+    % a=4/3 の例．
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (0,4/3);
+    \draw[->,thick,gray!80!black] (-1.28,0) -- (1.42,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.18) -- (0,2.55) node[above] {$y$};
+    \draw[line width=1.3pt,blue!85!black]
+    plot[domain=-1.14:1.25,samples=100,variable=\x] (\x,{\x*\x});
+    \draw[line width=1.3pt,teal!85!black] (A) circle[radius=1];
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (O) {};
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (A) {};
+    \node[below right=2pt,fill=white,inner sep=1pt] at (O) {$O$};
+    \node[above left=2pt,fill=white,inner sep=1pt] at (A) {$(0,a)$};
+    \node[above right=2pt,teal!85!black,fill=white,inner sep=1pt]
+    at (-0.8,1.93) {$C$};
+    \node[above left=2pt,blue!85!black,fill=white,inner sep=1pt]
+    at (-1.1,1.21) {$y=x^2$};
+  \end{tikzpicture}
+  \caption{円$C$と放物線$y=x^2$の様子．}
+\end{figure}
+
+\paragraph{(1)}
+
+$C$の方程式は
+\begin{align}
+  C: x^2+(y-a)^2 = 1 \label{eq:1}
+\end{align}
+である．$C$が$y>x^2$に含まれる場合を考える．
+まず$a>0$であることが必要で，その元で$C$の下半分が条件を満たせば良い．
+これは
+\begin{align}
+  y = a - \sqrt{1-x^2} \quad (-1 \le x \le 1)
+\end{align}
+と書けるから条件は
+\begin{align}
+  x^2 < a - \sqrt{1-x^2} \quad (-1 \le x \le 1)
+\end{align}
+である．$t=\sqrt{1-x^2}$とおくと
+\begin{align}
+  & 1-t^2 < a-t \quad (0 \le t \le 1) \\
+  \therefore
+  & -t^2+t+1 < a \quad (0 \le t \le 1)
+\end{align}
+である．
+これを図示すると下図のようになるから，
+求める条件は
+\begin{align}
+  a>\dfrac{5}{4}
+\end{align}
+である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=5cm,y=3cm,every node/.style={font=\small}]
+    % 水平線は条件を満たす例として a=7/5 に置く．
+    \coordinate (V) at (1/2,5/4);
+    \draw[->,thick,gray!80!black] (-.08,0)--(1.23,0) node[right] {$t$};
+    \draw[->,thick,gray!80!black] (0,-.08)--(0,1.57) node[above] {$s$};
+    \draw[densely dotted,thick,gray!70!black] (V)--(1/2,0);
+    \draw[densely dotted,thick,gray!70!black] (V)--(0,5/4);
+    \draw[blue!85!black,line width=1.3pt]
+    plot[domain=0:1,samples=80,variable=\t] (\t,{-(\t)*(\t)+\t+1});
+    \draw[red!85!black,line width=1.3pt] (0,7/5)--(1,7/5);
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (V) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (0,1) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (1,1) {};
+    \node[below=2pt] at (1/2,0) {$\frac{1}{2}$};
+    \node[below=2pt] at (1,0) {$1$};
+    \node[left=2pt] at (0,1) {$1$};
+    \node[left=2pt] at (0,5/4) {$\frac{5}{4}$};
+    \node[left=2pt,red!85!black] at (0,7/5) {$a$};
+    \node[blue!85!black,below right=3pt,fill=white,inner sep=1pt] at (.62,1.22)
+    {$s=-t^2+t+1$};
+    \node[red!85!black,above right=2pt] at (.77,7/5) {$s=a$};
+  \end{tikzpicture}
+  \caption{$0\le t\le1$ における $s=-t^2+t+1$ と，$a>5/4$ のときの直線 $s=a$}
+\end{figure}
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=3cm,y=3cm,>=stealth,every node/.style={font=\small}]
+    % a=4/3，t=4/5 の例．P=(3/5,8/15)，接線は y=3x/4+1/12．
+    \pgfmathsetmacro{\xL}{(9-sqrt(129))/24}
+    \pgfmathsetmacro{\xR}{(9+sqrt(129))/24}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (0,4/3);
+    \coordinate (P) at (3/5,8/15);
+    \coordinate (Ileft) at (\xL,{\xL*\xL});
+    \coordinate (Iright) at (\xR,{\xR*\xR});
+    \draw[->,thick,gray!80!black] (-1.28,0) -- (1.42,0) node[right] {$x$};
+    \draw[->,thick,gray!80!black] (0,-0.18) -- (0,2.55) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (P) -- (3/5,0);
+    \draw[densely dotted,thick,gray!70!black] (P) -- (0,8/15);
+    \draw[line width=1.3pt,blue!85!black]
+    plot[domain=-1.14:1.25,samples=100,variable=\x] (\x,{\x*\x});
+    \draw[line width=1.3pt,teal!85!black] (A) circle[radius=1];
+    \draw[line width=1.7pt,red!85!black] (0,1/3)
+    arc[start angle=-90,end angle=0,radius=1];
+    \draw[thick,orange!90!black] (-0.27,{3*(-0.27)/4+1/12})
+    -- (1.22,{3*1.22/4+1/12});
+    \draw[line width=2pt,orange!90!black] (Ileft) -- (Iright);
+    \draw[thick,gray!70!black] (A) -- (P);
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (O) {};
+    \node[circle,fill=gray!80!black,inner sep=1.3pt] at (A) {};
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (P) {};
+    \node[circle,fill=orange!90!black,inner sep=1.3pt] at (Ileft) {};
+    \node[circle,fill=orange!90!black,inner sep=1.3pt] at (Iright) {};
+    \node[circle,fill=red!85!black,inner sep=1.3pt] at (0,1/3) {};
+    \node[circle,draw=red!85!black,thick,fill=white,inner sep=1.4pt] at (1,4/3) {};
+    \node[below right=2pt,fill=white,inner sep=1pt] at (O) {$O$};
+    \node[above left=2pt,fill=white,inner sep=1pt] at (A) {$(0,a)$};
+    \node[above left=2pt,red!85!black,fill=white,inner sep=1pt] at (P) {$P$};
+    % \node[below=2pt,fill=white,inner sep=1pt] at (3/5,0) {$\frac{3}{5}$};
+    % \node[left=2pt,fill=white,inner sep=1pt] at (0,8/15) {$\frac{8}{15}$};
+    \node[below=2pt,orange!90!black,fill=white,inner sep=1pt]
+    at ({(\xL+\xR)/2},{3*(\xL+\xR)/8+1/12}) {$L_P$};
+    \node[above right=2pt,red!85!black,fill=white,inner sep=1pt]
+    at (0.9,{4/3-sqrt(1-0.9*0.9)}) {$S$};
+    \node[above right=2pt,teal!85!black,fill=white,inner sep=1pt]
+    at (-0.8,1.93) {$C$};
+    \node[above left=2pt,blue!85!black,fill=white,inner sep=1pt]
+    at (-1.1,1.21) {$y=x^2$};
+  \end{tikzpicture}
+  \caption{円$C$，放物線，接線が切り取る線分．赤い円弧は$S$}
+\end{figure}
+
+$P(\sin\theta,a-\cos\theta) \ (0 \le \theta < \dfrac{\pi}{2})$とおける．
+$P$における$C$の接線の方程式は
+\begin{align}
+  (\sin\theta)x - \cos\theta(y-a) = 1
+\end{align}
+である．これと放物線$y=x^2$の交点の$x$座標は連立した
+\begin{align}
+  & (\sin\theta)x - \cos\theta(x^2-a) = 1 \\
+  \therefore
+  & (\cos\theta)x^2 - (\sin\theta)x - a\cos\theta+1 = 0
+  \label{eq:2}
+\end{align}
+の解
+\begin{align}
+  x = \dfrac{\sin\theta\pm\sqrt{\sin^2\theta+4\cos\theta(a\cos\theta-1)}}{2\cos\theta}
+\end{align}
+
+である．したがってこの2つの解の差$d$とすると
+\begin{align}
+  d = \dfrac{\sqrt{\sin^2\theta+4\cos\theta(a\cos\theta-1)}}{\cos\theta}
+\end{align}
+である．
+接線の傾きは$\dfrac{\sin\theta}{\cos\theta}=\tan\theta$だから長さは
+\begin{align}
+  L_p = \dfrac{d}{\cos\theta}
+\end{align}
+であり，二乗して
+\begin{align}
+  L_P^2
+  &= \dfrac{d^2}{\cos^2\theta} \\
+  &=\dfrac{1}{\cos^2\theta}\dfrac{\sin^2\theta+4\cos\theta(a\cos\theta-1)}{\cos^2\theta} \\
+  &=\dfrac{\sin^2\theta+4\cos\theta(a\cos\theta-1)}{\cos^4\theta}  \\
+  &=\dfrac{1-\cos^2\theta+4\cos\theta(a\cos\theta-1)}{\cos^4\theta}
+\end{align}
+である．これを
+\begin{align}
+  g(c)
+  &= \dfrac{(4a-1)c^2-4c+1}{c^4} \\
+  &= \dfrac{4a-1}{c^2}-\dfrac{4}{c^3}+\dfrac{1}{c^4}
+\end{align}
+とすれば$L_P^2=g(\cos\theta)$である．
+よってこれが二つの$c$で同じ値を持つような$a$の範囲を求めれば良い．
+そこでこの微分を計算すると
+\begin{align}
+  g'(c)
+  & = \dfrac{-2(4a-1)}{c^3}+\dfrac{12}{c^4}-\dfrac{4}{c^5} \\
+  & = \dfrac{2\left[-(4a-1)c^2+6c-2\right]}{c^5}
+\end{align}
+である．
+(1)より$a>\dfrac{5}{4}$のもとで分子は二次式である．
+これを$h(c)$とおく：
+\begin{align}
+  h(c) = -(4a-1)c^2+6c-2
+\end{align}
+と，$h(c)=0$の判別式$D$として
+\begin{align}
+  D/4
+  = 9-2(4a-1)
+  = 11-8a
+\end{align}
+だから$a$の値に応じて増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \renewcommand{\arraystretch}{1.4}
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \begin{tabular}{c|ccc}
+      \hline
+      $D\le0$ & & & \\ \hline
+      $c$ & $(0)$ & $\cdots$ & $1$ \\ \hline
+      $g'(c)$ & & $\le0$ & $-$ \\ \hline
+      $g(c)$ & $(+\infty)$ & $\searrow$ & $4a-4$ \\ \hline
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.68\textwidth}
+    \centering
+    \begin{tabular}{c|ccccccc}
+      \hline
+      $D>0$ & & & & & & & \\ \hline
+      $c$ & $(0)$ & $\cdots$ & $c_-$ & $\cdots$ & $c_+$ & $\cdots$ & $1$ \\ \hline
+      $g'(c)$ & & $-$ & $0$ & $+$ & $0$ & $-$ & $-$ \\ \hline
+      $g(c)$ & $(+\infty)$ & $\searrow$ & $g(c_-)$ & $\nearrow$ & $g(c_+)$ & $\searrow$ & $4a-4$ \\ \hline
+    \end{tabular}
+  \end{minipage}
+  \caption{$g(c)$ の増減表．$D\le0$ は $a\ge11/8$，$D>0$ は $5/4<a<11/8$．$c_\pm=\dfrac{3\pm\sqrt{11-8a}}{4a-1}$．左端の括弧は $c\to0+$ の極限を表す．$D=0$ では $c=2/3$ でのみ $g'(c)=0$}
+\end{table}
+
+対応する$g(c)$のグラフは以下のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{subcaptionblock}{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.8cm,y=1.1cm,every node/.style={font=\small}]
+      % 形を示すため a=7/5 とする．
+      \pgfmathsetmacro{\a}{7/5}
+      \draw[->,thick,gray!80!black] (-.04,0)--(1.17,0) node[right] {$c$};
+      \draw[->,thick,gray!80!black] (0,-.08)--(0,3.35) node[above] {$g(c)$};
+      \draw[densely dotted,thick,gray!70!black]
+      (1,0)--(1,{4*\a-4}) (0,{4*\a-4})--(1,{4*\a-4});
+      \draw[red!85!black,line width=1.1pt] (0,12/5)--(1.06,12/5);
+      \draw[blue!85!black,line width=1.3pt,<-]
+      plot[domain=.46:1,samples=160,variable=\x]
+      (\x,{((4*\a-1)*\x*\x-4*\x+1)/(\x*\x*\x*\x)});
+      \node[circle,fill=blue!85!black,inner sep=1.2pt] at (1,{4*\a-4}) {};
+      \node[below=2pt] at (1,0) {$1$};
+      \node[right=2pt,blue!85!black] at (1,{4*\a-4}) {$4a-4$};
+      \node[above=2pt,red!85!black,fill=white,inner sep=1pt] at (.18,12/5) {$y=L^2$};
+    \end{tikzpicture}
+    \caption{$D\le0$：単調減少}
+  \end{subcaptionblock}
+  \hfill
+  \begin{subcaptionblock}{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.8cm,y=1.1cm,every node/.style={font=\small}]
+      % 形を示すため a=13/10 とする．
+      \pgfmathsetmacro{\a}{13/10}
+      \pgfmathsetmacro{\cm}{(3-sqrt(11-8*\a))/(4*\a-1)}
+      \pgfmathsetmacro{\cp}{(3+sqrt(11-8*\a))/(4*\a-1)}
+      \pgfmathsetmacro{\gm}{((4*\a-1)*\cm*\cm-4*\cm+1)/(\cm*\cm*\cm*\cm)}
+      \pgfmathsetmacro{\gp}{((4*\a-1)*\cp*\cp-4*\cp+1)/(\cp*\cp*\cp*\cp)}
+      \draw[->,thick,gray!80!black] (-.04,0)--(1.17,0) node[right] {$c$};
+      \draw[->,thick,gray!80!black] (0,-.08)--(0,3.35) node[above] {$g(c)$};
+      \draw[densely dotted,thick,gray!70!black]
+      (\cm,0)--(\cm,\gm) (\cp,0)--(\cp,\gp) (1,0)--(1,{4*\a-4})
+      (0,\gm)--(\cm,\gm)
+      (0,{4*\a-4})--(1,{4*\a-4});
+      \draw[red!85!black,line width=1.1pt] (0,11/10)--(1.06,11/10);
+      \draw[blue!85!black,line width=1.3pt,<-]
+      plot[domain=.4:1,samples=160,variable=\x]
+      (\x,{((4*\a-1)*\x*\x-4*\x+1)/(\x*\x*\x*\x)});
+      \node[circle,fill=blue!85!black,inner sep=1.2pt] at (\cm,\gm) {};
+      \node[circle,fill=blue!85!black,inner sep=1.2pt] at (\cp,\gp) {};
+      \node[circle,fill=blue!85!black,inner sep=1.2pt] at (1,{4*\a-4}) {};
+      \node[below=2pt] at (\cm,0) {$c_-$};
+      \node[below left=2pt] at (\cp,0) {$c_+$};
+      \node[below right=2pt] at (1,0) {$1$};
+      \node[above right=3pt,blue!85!black,fill=white,inner sep=1pt]
+      at (1,{4*\a-4}) {$4a-4$};
+      \node[above=2pt,red!85!black,fill=white,inner sep=1pt] at (.18,11/10) {$y=L^2$};
+    \end{tikzpicture}
+    \caption{$D>0$：極小と極大を持つ}
+  \end{subcaptionblock}
+  \caption{$g(c)$ と水平線 $y=L^2$ の例．$0<c\le1$ で，左端は $c\to0+$ に従い $+\infty$ へ伸びる}
+\end{figure}
+
+したがって$L_P^2=g(\cos\theta)$が$P=Q,R$に対して同じ値を持つ条件は
+\begin{align}
+  \dfrac{5}{4}<a<\dfrac{11}{8}
+\end{align}
+である．
+
+\end{document}
