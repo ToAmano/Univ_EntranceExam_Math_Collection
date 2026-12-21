@@ -338,6 +338,31 @@ class TestConverter(unittest.TestCase):
         self.assertNotIn(r'$\nearrow$', md)
         self.assertNotIn('CARROWCELLPLACEHOLDER', md)
 
+    def test_two_tabulars_in_one_table_are_both_converted(self):
+        latex = r'''
+        \begin{table}[htb]
+          \centering
+          \begin{minipage}{0.4\textwidth}
+            \begin{tabular}{c|c}
+              $c$ & $D\le0$ \\
+              $g'(c)$ & $-$ \\
+            \end{tabular}
+          \end{minipage}
+          \begin{minipage}{0.5\textwidth}
+            \begin{tabular}{c|c}
+              $c$ & $D>0$ \\
+              $g'(c)$ & $+$ \\
+            \end{tabular}
+          \end{minipage}
+          \caption{増減表}
+        \end{table}
+        '''
+        md = self.convert(latex)
+        self.assertIn('class="table-panels"', md)
+        self.assertIn('$D\\le0$', md)
+        self.assertIn('$D>0$', md)
+        self.assertEqual(2, md.count("$g'(c)$"))
+
     def test_inline_tikz_in_align_converted_to_mathjax_placeholders(self):
         latex = r'''
         \begin{figure}[htb]

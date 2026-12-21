@@ -1593,10 +1593,16 @@ def convert_tex_clean(tex_path, output_md_path, frontmatter, public_img_dir_rel,
             tab_map[label_id] = tab_count
 
             tbl_str = str(tbl)
-            tabular_html = ""
-            m_tab = re.search(r'\\begin\{tabular\}.*?\\end\{tabular\}', tbl_str, re.DOTALL)
-            if m_tab:
-                tabular_html = convert_tabular_block(m_tab.group(0))
+            tabular_blocks = re.findall(r'\\begin\{tabular\}.*?\\end\{tabular\}', tbl_str, re.DOTALL)
+            converted_tables = [convert_tabular_block(block) for block in tabular_blocks]
+            if len(converted_tables) > 1:
+                tabular_html = (
+                    '\n\n<div class="table-panels">\n\n'
+                    + '\n\n'.join(converted_tables)
+                    + '\n\n</div>\n\n'
+                )
+            else:
+                tabular_html = converted_tables[0] if converted_tables else ""
 
             if caption_text:
                 caption_label = f"表 {tab_count}" + (f": {caption_text}" if caption_text else "")
