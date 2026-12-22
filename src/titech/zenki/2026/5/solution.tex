@@ -1,0 +1,131 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+まず与えられた定積分を
+\begin{align}
+  I_n = \int_0^{100}x^ke^{-x}\sin^2(nx)dx \label{eq:1}
+\end{align}
+とおいてこれを評価する．整数$i$に対して積分区間を$\left[\dfrac{i}{n},\dfrac{i+1}{n}\right]$で区切ったものを$A_i$とおく，つまり
+\begin{align}
+  A_i = \int_{i/n}^{(i+1)/n}x^ke^{-x}\sin^2(nx)dx \label{eq:2}
+\end{align}
+とおく．さらに簡単のため$f_{k}(x)=x^ke^{-x}$とおくと
+\begin{align}
+  A_i = \int_{i/n}^{(i+1)/n}f_k(x)\sin^2(nx)dx
+\end{align}
+である．区間内での$f(x)$の最大，最小を与える$x$を$m_i,M_i$とすると，
+$\sin^2(nx) \ge 0$および$f(x) \ge 0$ より
+\begin{align}
+  f(m_i) \int_{i/n}^{(i+1)/n}\sin^2(nx)dx \le A_i \le f(M_i) \int_{i/n}^{(i+1)/n}\sin^2(nx)dx \label{eq:3}
+\end{align}
+を得る．この積分は倍角公式によって
+\begin{align}
+  \int_{i/n}^{(i+1)/n}\sin^2(nx)dx
+  &= \int_{i/n}^{(i+1)/n}\dfrac{1-\cos2nx}{2}dx \\
+  &= \dfrac{1}{2}\left[x-\dfrac{1}{2}\sin 2nx\right]_{i/n}^{(i+1)/n} \\
+  &= \dfrac{1}{2n}
+\end{align}
+と評価できるから\cref{eq:3}に代入して
+\begin{align}
+  \dfrac{1}{2n}f(m_i) \le A_i \le \dfrac{1}{2n}f(M_i) \label{eq:4}
+\end{align}
+である．$i=0,1,\cdots,100n-1$として和を取れば$I_n$になるから
+\begin{align}
+  \sum_{0}^{100n-1}\dfrac{1}{2n}f(m_i) \le I_n  \le \sum_{0}^{100n-1}\dfrac{1}{2n}f(M_i)
+\end{align}
+である．$n\to\infty$の極限を考えると区分求積法により左右の極限は
+\begin{align}
+  B_k = \dfrac{1}{2}\int_{0}^{100}f(x)
+\end{align}
+になり，挟み撃ちの定理より
+\begin{align}
+  \lim_{n\to\infty}I_n = B_k
+\end{align}
+である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=0.55cm,y=0.72cm,>=stealth,every node/.style={font=\small}]
+    % k=4 の例．f_k'(x)=x^{k-1}e^{-x}(k-x) より x=k で最大．
+    \pgfmathsetmacro{\peak}{256*exp(-4)}
+    \draw[->, thick, gray!70!black] (-0.45,0) -- (14.7,0) node[right] {$x$};
+    \draw[->, thick, gray!70!black] (0,-0.3) -- (0,5.5) node[above] {$y$};
+    \draw[thick, blue!85!black, domain=0:14, samples=140]
+    plot (\x,{exp(4*ln(max(\x,0.001))-\x)});
+    \draw[densely dotted, thick, gray!70!black] (4,0) -- (4,\peak);
+    \draw[densely dotted, thick, gray!70!black] (0,\peak) -- (4,\peak);
+    \node[circle, fill=red!85!black, inner sep=1.7pt] at (4,\peak) {};
+    \node[below=2pt] at (4,0) {$k$};
+    \node[left=2pt] at (0,\peak) {$k^ke^{-k}$};
+    \node[above right=2pt, red!85!black] at (4,\peak) {最大値};
+    \node[above right=2pt, blue!85!black] at (8,{pow(8,4)*exp(-8)}) {$y=x^ke^{-x}$};
+  \end{tikzpicture}
+  \caption{$f_k(x)=x^ke^{-x}$の概形}
+  \label{fig:2026_5_fk}
+\end{figure}
+
+従って題意で与えられた不等式は
+\begin{align}
+  B_k > 10 \label{eq:5}
+\end{align}
+に他ならない．以下これを満たす最小の$k$を求める．
+$f_k(x)$の原始関数$F_k(x)$とすると，部分積分を繰り返し用いて
+\begin{align}
+  F_k(x)
+  & = \int e^{-k}x^{k}dx \\
+  & = -e^{-x}\sum_{j=0}^{k}\dfrac{k!}{j!}x^{j} \\
+  & = -e^{-x}G_k(x)
+\end{align}
+となる．ただし$G_k(x)$は$F_k(x)$の多項式部分で
+\begin{align}
+  G_k(x) = \sum_{j=0}^{k}\dfrac{k!}{j!}x^{j}
+\end{align}
+である．これを用いて$B_k$は
+\begin{align}
+  2B_k
+  & = F_k(100)-F_k(0) \\
+  & = -e^{-100}G_k(100) + k!
+\end{align}
+である．ただし$F_k(0)=0$を用いた．上から評価すると$G_k(100)>0$より
+\begin{align}
+  B_k < \dfrac{k!}{2}
+\end{align}
+だから，$k=1,2,3$の時は$B_1<1/2,B_2<1,B_3<3$となって\cref{eq:5}は満たさず不適である．そこで$k=4$の時を考えると
+\begin{align}
+  G_4(100) = 100^4+4\cdot 100^3+12\cdot 100^2+24 \cdot100+ 24 < 100^{5}
+\end{align}
+であり，題意より$e>2$だから
+\begin{align}
+  e^{-100}G_4(100)<2^{-100}100^{5} = \dfrac{100^5}{1024^{10}}<1
+\end{align}
+であり，
+\begin{align}
+  B_k = \dfrac{1}{2}\left[-e^{-100}G_4(100) + 4!\right]
+  > \dfrac{4!-1}{2}=11.5 > 10
+\end{align}
+から\cref{eq:5}を満たす．
+
+以上より求める最小の$k$は$k=4$である．
+
+{\bf 解説}
+
+ガンマ関数（あるいは階乗）の評価の問題である．ガンマ関数は
+\begin{align}
+  \Gamma(z) = \int_{0}^{\infty}x^{z-1}e^{-x}dx
+\end{align}
+で定義される．従って今回の積分は積分区間を無限大にまで大きくすれば$\Gamma(z+1)$を計算していることになる．これは$z$が正の整数の時，階乗に等しく
+\begin{align}
+  \Gamma(z+1) = z!
+\end{align}
+になる．答案では積分を打ち切っていることによる誤差の評価が必要ではあるものの，この本質をわかっていれば$B_k\sim \dfrac{k!}{2}$だから，
+\begin{align}
+  \dfrac{3!}{2} < 10 < \dfrac{4!}{2}
+\end{align}
+より$k=4$が最小だろうとあたりがつけられて答案が書きやすい．
+
+\end{document}
