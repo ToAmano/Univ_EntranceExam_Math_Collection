@@ -106,10 +106,16 @@ const SHORT_UNIVERSITY_NAMES: Record<string, string> = {
 };
 const shortUnivName = SHORT_UNIVERSITY_NAMES[university] || '';
 const univWithShort = shortUnivName ? `${univName}（${shortUnivName}）` : univName;
-const categoryDescription = `${univWithShort} ${catName}の過去問・詳細解答解説アーカイブ。全${countRealQuestions(solutions)}問の過去問、年度別全体サマリを収録。`;
+const isKoukiSearchPilot = category === 'kouki' && (university === 'utokyo' || university === 'ukyoto');
+const categoryTitle = isKoukiSearchPilot
+	? `${shortUnivName}後期理系数学の過去問・解答一覧 | Math Solutions`
+	: `${univName} ${catName} | Math Solutions`;
+const categoryDescription = isKoukiSearchPilot
+	? `${univWithShort}後期理系数学の過去問全${countRealQuestions(solutions)}問を年度別に掲載。問題文と、公開済みの解答・解説や年度別サマリを確認できます。`
+	: `${univWithShort} ${catName}の過去問・詳細解答解説アーカイブ。全${countRealQuestions(solutions)}問の過去問、年度別全体サマリを収録。`;
 ---
 
-<Layout title={`${univName} ${catName} | Math Solutions`} description={categoryDescription}>
+<Layout title={categoryTitle} description={categoryDescription}>
 	<div class="category-page">
 		<nav class="breadcrumb">
 			<a href={`${baseUrl}/`}>トップ</a>
@@ -123,6 +129,9 @@ const categoryDescription = `${univWithShort} ${catName}の過去問・詳細解
 				<span class="cat-badge">{catName}</span>
 			</div>
 			<h1>{univName} <span class="highlight">{catName}</span></h1>
+			{isKoukiSearchPilot && (
+				<p class="category-intro">{univWithShort}後期理系数学の過去問を年度別に掲載しています。問題文と公開済みの解答・解説、年度別サマリへ進めます。</p>
+			)}
 			<p class="count-info">収録問題数: <strong>{countRealQuestions(solutions)}</strong> 件</p>
 		</header>
 
@@ -340,6 +349,11 @@ const categoryDescription = `${univWithShort} ${catName}の過去問・詳細解
 	}
 	.category-header .highlight {
 		color: var(--primary);
+	}
+	.category-intro {
+		color: var(--text-muted);
+		line-height: 1.7;
+		margin: 0 0 0.75rem;
 	}
 	.count-info {
 		color: var(--text-muted);
