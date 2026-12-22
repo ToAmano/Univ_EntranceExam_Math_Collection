@@ -1,0 +1,305 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=stealth, every node/.style={font=\small}]
+    % a = 4, b = 3 の具体例
+    \pgfmathsetmacro{\aval}{4.0}
+    \pgfmathsetmacro{\bval}{3.0}
+    \pgfmathsetmacro{\cx}{\aval/2}
+    \pgfmathsetmacro{\cy}{\bval/2}
+    \pgfmathsetmacro{\px}{3*\aval/4}
+    \pgfmathsetmacro{\py}{\bval/4}
+    \pgfmathsetmacro{\qx}{(\aval*\aval-\bval*\bval)/(4*\aval)}
+    \pgfmathsetmacro{\qy}{\bval/2}
+    \pgfmathsetmacro{\rOne}{\aval/4}
+    \pgfmathsetmacro{\rTwo}{(3*\aval*\aval-\bval*\bval)/(4*\aval)}
+    \pgfmathsetmacro{\mx}{0.5*(\px+\qx)}
+    \pgfmathsetmacro{\my}{0.5*(\py+\qy)}
+    \pgfmathsetmacro{\radPQ}{0.5*sqrt((\px-\qx)*(\px-\qx)+(\py-\qy)*(\py-\qy))}
+    \pgfmathsetmacro{\radQ}{sqrt(\qx*\qx+\qy*\qy)}
+
+    \coordinate (O) at (0, 0);
+    \coordinate (A) at (\aval, 0);
+    \coordinate (B) at (0, \bval);
+    \coordinate (C) at (\cx, \cy);
+    \coordinate (P) at (\px, \py);
+    \coordinate (Q) at (\qx, \qy);
+    \coordinate (R1) at (\rOne, 0);
+    \coordinate (R2) at (\rTwo, 0);
+
+    % 座標軸
+    \draw[->, thick, gray!70!black] (-0.9, 0) -- (4.6, 0) node[right] {$x$};
+    \draw[->, thick, gray!70!black] (0, -0.65) -- (0, 3.6) node[above] {$y$};
+    \node[below left=1pt] at (O) {$O$};
+
+    % 外接円 BCO（点線）と PQ を直径とする円（破線）
+    \draw[densely dotted, thick, gray!70!black] (Q) circle[radius=\radQ];
+    \draw[thick, teal!80!black, dashed] (\mx, \my) circle[radius=\radPQ];
+
+    % 三角形 OAB と線分 OC
+    \draw[line width=1.3pt, blue!85!black] (O) -- (A) -- (B) -- cycle;
+    \draw[thick, blue!85!black, densely dotted] (O) -- (C);
+
+    % 直角三角形 PQR_1 (angle PR_1Q = pi/2, PQR_1 ~ ABO)
+    \draw[line width=1.35pt, red!85!black] (P) -- (Q) -- (R1) -- cycle;
+
+    % R_1 での直角記号
+    \coordinate (uRP) at ($(R1)!0.12!(P)$);
+    \coordinate (uRQ) at ($(R1)!0.12!(Q)$);
+    \coordinate (uRr) at ($(uRP)+(uRQ)-(R1)$);
+    \draw[thick, red!85!black] (uRP) -- (uRr) -- (uRQ);
+
+    % 点
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (A) {};
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (B) {};
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (C) {};
+    \node[circle, fill=red!85!black, inner sep=1.6pt] at (P) {};
+    \node[circle, fill=red!85!black, inner sep=1.6pt] at (Q) {};
+    \node[circle, fill=red!85!black, inner sep=1.6pt] at (R1) {};
+    \node[circle, fill=teal!80!black, inner sep=1.5pt] at (R2) {};
+
+    % ラベル
+    \node[below=2pt, blue!85!black] at (A) {$A(a,0)$};
+    \node[above left=2pt, blue!85!black] at (B) {$B(0,b)$};
+    \node[above right=2pt, blue!85!black] at (C) {$C$};
+    \node[above right=2pt, red!85!black] at (P) {$P$};
+    \node[above=3pt, red!85!black, fill=white, inner sep=0.8pt] at (Q) {$Q$};
+    \node[below=3pt, red!85!black] at (R1) {$R_1\left(\frac{a}{4},0\right)$};
+    \node[below=3pt, teal!80!black] at (R2) {$R_2$};
+    \node[above right=2pt, font=\footnotesize, teal!80!black] at ({\mx+\radPQ*cos(45)}, {\my+\radPQ*sin(45)}) {直径$PQ$の円};
+  \end{tikzpicture}
+  \caption{$\triangle OAB$と点$C,P,Q$，および$PQ$を直径とする円と$x$軸の交点$R_1,R_2$（$a=4,b=3$の例）}
+  \label{fig:2026_3_geom}
+\end{figure}
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=stealth, every node/.style={font=\small}]
+    % a=4, b=3 の例．Q は OB と OC の垂直二等分線の交点．
+    \pgfmathsetmacro{\aval}{4}
+    \pgfmathsetmacro{\bval}{3}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (\aval,0);
+    \coordinate (B) at (0,\bval);
+    \coordinate (C) at ({\aval/2},{\bval/2});
+    \coordinate (P) at ({3*\aval/4},{\bval/4});
+    \coordinate (M) at ({\aval/4},{\bval/4});
+    \coordinate (Q) at ({(\aval*\aval-\bval*\bval)/(4*\aval)},{\bval/2});
+
+    \draw[->, thick, gray!70!black] (-0.45,0) -- (4.55,0) node[right] {$x$};
+    \draw[->, thick, gray!70!black] (0,-0.35) -- (0,3.45) node[above] {$y$};
+    \draw[line width=1.25pt, blue!85!black] (O) -- (A) -- (B) -- cycle;
+    \draw[thick, blue!85!black] (O) -- (C);
+    \draw[densely dashed, thick, teal!80!black]
+    ($(Q)!-0.6!(M)$) -- ($(Q)!2.1!(M)$)
+    node[pos=0.82, above right, font=\footnotesize] {$\ell_{OC}$};
+    \draw[densely dashed, thick, red!80!black] (0,{\bval/2}) -- (2.9,{\bval/2})
+    node[right, font=\footnotesize] {$OB$の垂直二等分線};
+
+    \coordinate (MC) at ($(M)!0.12!(C)$);
+    \coordinate (MQ) at ($(M)!0.12!(Q)$);
+    \coordinate (MR) at ($(MC)+(MQ)-(M)$);
+    \draw[thick, teal!80!black] (MC) -- (MR) -- (MQ);
+
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (O) {};
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (A) {};
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (B) {};
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (C) {};
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (P) {};
+    \node[circle, fill=teal!80!black, inner sep=1.5pt] at (M) {};
+    \node[circle, fill=red!80!black, inner sep=1.6pt] at (Q) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[below=2pt] at (A) {$A(a,0)$};
+    \node[above left=2pt] at (B) {$B(0,b)$};
+    \node[above right=2pt] at (C) {$C$};
+    \node[below right=2pt] at (P) {$P$};
+    \node[below left=2pt] at (M) {$M$};
+    \node[above right=2pt] at (Q) {$Q$};
+  \end{tikzpicture}
+  \caption{$\triangle OAB$と点$C,P,Q$．$M$は$OC$の中点で，$Q$は$OB$と$OC$の垂直二等分線の交点（$a=4,b=3$の例）}
+  \label{fig:2026_3_q_center}
+\end{figure}
+
+$AB$の中点は$C(a/2,b/2)$だから，$AC$の中点$P$は
+\begin{align}
+  P=\left(\dfrac{3a}{4},\dfrac{b}{4}\right)
+\end{align}
+である．
+
+次に$Q(u,v)$について考える．
+まず$Q$は線分$OB$の垂直二等分線上にあるから$v=\dfrac{b}{2}$である．
+同様に$Q$は線分$OC$の垂直二等分線にある．
+線分$OC$は$y=\dfrac{b}{a}x$だから，
+\begin{align}
+  v = \dfrac{-a}{b}\left(u-\dfrac{a}{4}\right)+\dfrac{b}{4}
+\end{align}
+である．$v=\dfrac{b}{2}$を代入して
+\begin{align}
+  u = \dfrac{a^2-b^2}{4a}
+\end{align}
+となる．以上より
+\begin{align}
+  Q=\left(\dfrac{a^2-b^2}{4a},\dfrac{b}{2}\right)
+\end{align}
+である．以上まとめて
+\begin{align}
+  P=\left(\dfrac{3a}{4},\dfrac{b}{4}\right),
+  \quad
+  Q=\left(\dfrac{a^2-b^2}{4a},\dfrac{b}{2}\right) \label{eq:1}
+\end{align}
+である．\qed
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.25, >=stealth, every node/.style={font=\small}]
+    % a=4, b=3 の例．PQ を直径とする円は x 軸と R_1, R_2 で交わる．
+    \pgfmathsetmacro{\aval}{4}
+    \pgfmathsetmacro{\bval}{3}
+    \pgfmathsetmacro{\px}{3*\aval/4}
+    \pgfmathsetmacro{\py}{\bval/4}
+    \pgfmathsetmacro{\qx}{(\aval*\aval-\bval*\bval)/(4*\aval)}
+    \pgfmathsetmacro{\qy}{\bval/2}
+    \pgfmathsetmacro{\mx}{(\px+\qx)/2}
+    \pgfmathsetmacro{\my}{(\py+\qy)/2}
+    \pgfmathsetmacro{\radiusPQ}{sqrt((\px-\qx)^2+(\py-\qy)^2)/2}
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (\px,\py);
+    \coordinate (Q) at (\qx,\qy);
+    \coordinate (S) at (\mx,\my);
+    \coordinate (R1) at ({\aval/4},0);
+    \coordinate (R2) at ({(3*\aval*\aval-\bval*\bval)/(4*\aval)},0);
+
+    \draw[->, thick, gray!70!black] (-0.4,0) -- (3.7,0) node[right] {$x$};
+    \draw[->, thick, gray!70!black] (0,-0.4) -- (0,2.8) node[above] {$y$};
+    \draw[thick, teal!80!black] (S) circle[radius=\radiusPQ];
+    \draw[thick, blue!85!black] (P) -- (Q);
+    \draw[densely dotted, thick, gray!70!black] (P) -- (\px,0);
+    \draw[densely dotted, thick, gray!70!black] (Q) -- (\qx,0);
+    \draw[thick, red!85!black] (P) -- (R1) -- (Q);
+
+    \coordinate (R1P) at ($(R1)!0.12!(P)$);
+    \coordinate (R1Q) at ($(R1)!0.12!(Q)$);
+    \coordinate (R1right) at ($(R1P)+(R1Q)-(R1)$);
+    \draw[thick, red!85!black] (R1P) -- (R1right) -- (R1Q);
+
+    \node[circle, fill=blue!85!black, inner sep=1.6pt] at (P) {};
+    \node[circle, fill=blue!85!black, inner sep=1.6pt] at (Q) {};
+    \node[circle, fill=red!85!black, inner sep=1.7pt] at (R1) {};
+    \node[circle, fill=red!85!black, inner sep=1.7pt] at (R2) {};
+    \node[below left=2pt] at (O) {$O$};
+    \node[above right=2pt] at (P) {$P$};
+    \node[above left=2pt] at (Q) {$Q$};
+    \node[below=3pt] at (R1) {$R_1$};
+    \node[below=3pt] at (R2) {$R_2$};
+    \node[above=2pt, teal!80!black] at ({\mx+0.8*\radiusPQ},{\my+0.6*\radiusPQ}) {$S$};
+  \end{tikzpicture}
+  \caption{$PQ$を直径とする円$S$と$x$軸の交点$R_1,R_2$（$a=4,b=3$の例）}
+  \label{fig:2026_3_circle_intersections}
+\end{figure}
+
+\cref{eq:1}より点$P,Q$は異なるから，$\angle PRQ=\dfrac{\pi}{2}$となるのは円周角の定理より，$R$が線分$PQ$を直径とする円$S$の周上にある時である．
+直線$OA$は$x$軸だから，$R$は円$S$と$x$軸の交点である．
+\cref{eq:1}より円$S$の方程式は
+\begin{align}
+  \left(x-\dfrac{3a}{4}\right)\left(x-\dfrac{a^2-b^2}{4a}\right)
+  +\left(y-\dfrac{b}{4}\right)\left(y-\dfrac{b}{2}\right) = 0
+\end{align}
+だから$y=0$として
+\begin{align}
+  & \left(x-\dfrac{3a}{4}\right)\left(x-\dfrac{a^2-b^2}{4a}\right) + \dfrac{b^2}{8} = 0 \label{eq:2}\\
+  & x^2-\dfrac{4a^2-b^2}{4a}x+\dfrac{3a^2-b^2}{16} = 0 \\
+  & \left(x-\dfrac{a}{4}\right)\left(x-\dfrac{3a^2-b^2}{4a}\right) = 0 \\
+  \therefore
+  & x = \dfrac{a}{4}, \dfrac{3a^2-b^2}{4a}
+\end{align}
+である．よって求める$R$は
+\begin{align}
+  R=\left(\dfrac{a}{4},0\right),\quad
+  R=\left(\dfrac{3a^2-b^2}{4a},0\right) \label{eq:3}
+\end{align}
+
+\paragraph{(3)}
+
+\cref{eq:3}のそれぞれについて$|RP|,|RP|$を考える．
+
+\subparagraph{$1^{\circ}$ $R=\left(\dfrac{a}{4},0\right)$の時}
+
+この時は\cref{eq:1}より
+\begin{align}
+  \begin{dcases}
+    |RP| = \sqrt{\left(\dfrac{a}{2}\right)^2+\left(\dfrac{b}{4}\right)^2} \\
+    |RQ|
+    = \sqrt{\left(\dfrac{b^2}{4a}\right)^2+\left(\dfrac{b}{2}\right)^2}
+    = \dfrac{b}{a}\sqrt{\left(\dfrac{b}{4}\right)^2+\left(\dfrac{a}{2}\right)^2}
+  \end{dcases}
+\end{align}
+だから直角三角形$PQR$の2辺の比は
+\begin{align}
+  \dfrac{|RP|}{|RQ|}=\dfrac{a}{b}
+\end{align}
+である．よって
+\begin{align}
+  \triangle PQR \propto \triangle ABO
+\end{align}
+であり題意を満たす．
+
+\subparagraph{$2^{\circ}$ $R=\left(\dfrac{3a^2-b^2}{4a},0\right)$の時}
+
+この時は\cref{eq:1}より
+\begin{align}
+  \begin{dcases}
+    |RP| = \sqrt{\left(\dfrac{b^2}{4a}\right)^2+\left(\dfrac{b}{4}\right)^2}
+    = \dfrac{b}{4a}\sqrt{b^2+a^2} \\
+    |RQ| = \sqrt{\left(\dfrac{2a^2}{4a}\right)^2+\left(\dfrac{b}{2}\right)^2}
+    = \dfrac{1}{2}\sqrt{a^2+b^2}
+  \end{dcases}
+\end{align}
+だから直角三角形$PQR$の2辺の比は
+\begin{align}
+  \dfrac{|RP|}{|RQ|}=\dfrac{b}{2a}
+\end{align}
+である．$\triangle QPR, \triangle PQR\propto\triangle ABO$となるにはこの比が$\dfrac{b}{a}$または$\dfrac{a}{b}$である．これをとくと
+\begin{align}
+  &\dfrac{b}{2a} = \dfrac{b}{a},
+  \quad
+  \dfrac{b}{2a} = \dfrac{a}{b} \\
+  &\dfrac{1}{2} = 1,
+  \quad
+  b^2=2a^2
+\end{align}
+である．前者は不可能であり，後者の時は$1^{\circ}$の場合に合致する．
+\casesend
+
+以上より，求める点は常に
+\begin{align}
+  \boxed{R=\left(\dfrac{a}{4},0\right)}
+\end{align}
+だけである．\qed
+
+{\bf [別解]}
+
+\paragraph{(2)}
+
+ベクトルを用いても良い．$R=(t,0)$とおくと，$\angle PRQ=\pi/2$は
+\begin{align}
+  \overrightarrow{RP}\cdot\overrightarrow{RQ}=0
+\end{align}
+である．具体的に\cref{eq:1}の座標を代入すると
+\begin{align}
+  \left(\dfrac{3a}{4}-t\right)
+  \left(\dfrac{a^2-b^2}{4a}-t\right)+\dfrac{b^2}{8}=0
+\end{align}
+となる．これは\cref{eq:2}と同じだから後の変形は合流する．
+
+\end{document}
