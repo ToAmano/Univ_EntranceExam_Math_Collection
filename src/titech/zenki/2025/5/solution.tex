@@ -1,0 +1,151 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+与えられた関数とその微分は
+\begin{align}
+  f(t)=\dfrac{1}{t}-\dfrac{1}{t^3},\qquad
+  f'(t)=\dfrac{3-t^2}{t^4} \label{eq:1}
+\end{align}
+である．従って増減表は以下のようになる．
+
+\begin{table}[htb]
+  \centering
+  \caption{$f(t)$の増減表．括弧内は定義域の端での極限を表す．}
+  \label{tab:2025_5_change}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{c|cccccccccc}
+    \hline
+    $t$ & $-\infty$ & $\cdots$ & $-\sqrt{3}$ & $\cdots$ & $0^-$
+    & $0^+$ & $\cdots$ & $\sqrt{3}$ & $\cdots$ & $+\infty$ \\ \hline
+    $f'(t)$ & & $-$ & $0$ & $+$ & & & $+$ & $0$ & $-$ & \\ \hline
+    $f(t)$ & $(0^-)$ & $\searrow$ & $-\dfrac{2}{3\sqrt{3}}$ & $\nearrow$ & $(+\infty)$
+    & $(-\infty)$ & $\nearrow$ & $\dfrac{2}{3\sqrt{3}}$ & $\searrow$ & $(0^+)$ \\ \hline
+  \end{tabular}
+\end{table}
+
+従ってグラフの概形は以下のようになる．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1.05cm,y=2.1cm,>=stealth,every node/.style={font=\small}]
+    \pgfmathsetmacro{\a}{sqrt(3)}
+    \pgfmathsetmacro{\m}{2/(3*sqrt(3))}
+    \begin{scope}
+      \clip (-4.45,-1.48) rectangle (4.45,1.48);
+      \draw[line width=1.35pt,blue!85!black]
+      plot[domain=-4.4:-0.55,samples=160] (\x,{1/\x-1/(\x*\x*\x)});
+      \draw[line width=1.35pt,blue!85!black]
+      plot[domain=0.55:4.4,samples=160] (\x,{1/\x-1/(\x*\x*\x)});
+    \end{scope}
+    \draw[->,thick,gray!80!black] (-4.55,0)--(4.55,0) node[right] {$t$};
+    \draw[->,thick,gray!80!black] (0,-1.55)--(0,1.55) node[above] {$y$};
+    \draw[densely dotted,thick,gray!70!black] (-\a,-\m)--(-\a,0);
+    \draw[densely dotted,thick,gray!70!black] (\a,0)--(\a,\m);
+    \draw[densely dotted,thick,gray!70!black] (-\a,-\m)--(0,-\m);
+    \draw[densely dotted,thick,gray!70!black] (0,\m)--(\a,\m);
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (-\a,-\m) {};
+    \node[circle,fill=red!85!black,inner sep=1.5pt] at (\a,\m) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (-1,0) {};
+    \node[circle,fill=blue!85!black,inner sep=1.2pt] at (1,0) {};
+    \node[below=3pt] at (-1,0) {$-1$};
+    \node[below=3pt] at (1,0) {$1$};
+    \node[above=3pt] at (-\a,0) {$-\sqrt{3}$};
+    \node[below=3pt] at (\a,0) {$\sqrt{3}$};
+    \node[left=2pt,fill=white,inner sep=0.8pt,font=\footnotesize]
+    at (0,\m) {$\frac{2}{3\sqrt{3}}$};
+    \node[right=2pt,fill=white,inner sep=0.8pt,font=\footnotesize]
+    at (0,-\m) {$-\frac{2}{3\sqrt{3}}$};
+    \node[blue!85!black] at (3.40,0.58) {$y=f(t)$};
+  \end{tikzpicture}
+  \caption{$y=f(t)$の概形．$t=0$は垂直漸近線，$y=0$は水平漸近線である．}
+  \label{fig:1}
+\end{figure}
+\qed
+
+\paragraph{(2)}
+
+与えられた条件
+\begin{align}
+  \begin{dcases}
+    x<y<z \\
+    xyz\neq0 \\
+    x^3y^2-x^3=x^2y^3-y^3 \\
+    y^3z^2-y^3=y^2z^3-z^3
+  \end{dcases} \label{eq:2}
+\end{align}
+について考える．第2式より$x,y,z \neq 0$だから第3,4式を$x^3y^3, y^3z^3$で割って
+\begin{align}
+  & \dfrac{x^2-1}{x^3} = \dfrac{y^2-1}{y^3} =\dfrac{z^2-1}{z^3}  \\
+  & f(x) = f(y) = f(z)
+\end{align}
+である．
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=0.72cm,y=1.65cm,>=stealth,every node/.style={font=\small}]
+    % 図の高さは k=\pm1/4 の代表例．交点は f(t)=k の数値解．
+    \begin{scope}
+      \begin{scope}
+        \clip (-4.15,-1.13) rectangle (4.15,1.13);
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=-4.1:-0.55,samples=130] (\x,{1/\x-1/(\x*\x*\x)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=0.55:4.1,samples=130] (\x,{1/\x-1/(\x*\x*\x)});
+      \end{scope}
+      \draw[->,thick,gray!80!black] (-4.25,0)--(4.25,0) node[right] {$t$};
+      \draw[->,thick,gray!80!black] (0,-1.18)--(0,1.18);
+      \draw[line width=1.2pt,red!85!black] (-4.10,0.25)--(4.10,0.25)
+      node[right] {$y=k$};
+      \foreach \root/\name in {-0.903212/x,1.193937/y,3.709275/z}{
+        \draw[densely dotted,thick,gray!70!black] (\root,0)--(\root,0.25);
+        \node[circle,fill=red!85!black,inner sep=1.3pt] at (\root,0.25) {};
+        \node[below=2pt,font=\footnotesize] at (\root,0) {$\name$};
+      }
+      \node[font=\footnotesize] at (0,1.35)
+      {$0<k<\frac{2}{3\sqrt{3}}$};
+    \end{scope}
+    \begin{scope}[xshift=7.0cm]
+      \begin{scope}
+        \clip (-4.15,-1.13) rectangle (4.15,1.13);
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=-4.1:-0.55,samples=130] (\x,{1/\x-1/(\x*\x*\x)});
+        \draw[line width=1.2pt,blue!85!black]
+        plot[domain=0.55:4.1,samples=130] (\x,{1/\x-1/(\x*\x*\x)});
+      \end{scope}
+      \draw[->,thick,gray!80!black] (-4.25,0)--(4.25,0) node[right] {$t$};
+      \draw[->,thick,gray!80!black] (0,-1.18)--(0,1.18);
+      \draw[line width=1.2pt,red!85!black] (-4.10,-0.25)--(4.10,-0.25)
+      node[right] {$y=k$};
+      \foreach \root/\name in {-3.709275/x,-1.193937/y,0.903212/z}{
+        \draw[densely dotted,thick,gray!70!black] (\root,0)--(\root,-0.25);
+        \node[circle,fill=red!85!black,inner sep=1.3pt] at (\root,-0.25) {};
+        \node[above=2pt,font=\footnotesize] at (\root,0) {$\name$};
+      }
+      \node[font=\footnotesize] at (0,1.35)
+      {$-\frac{2}{3\sqrt{3}}<k<0$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{水平線$y=k$と$y=f(t)$の三つの交点．赤点の横座標が$x<y<z$となる．}
+  \label{fig:2025_5_three_roots}
+\end{figure}
+
+(1)のグラフの概形から，この解は$y=k$と$y=f(x)$のグラフの交点として与えられる．
+$x<y<z$よりまずこれらのグラフが3つの交点を持たなければならない．
+よってグラフから
+\begin{align}
+  -\dfrac{2}{3\sqrt{3}} < k < \dfrac{2}{3\sqrt{3}}, \quad k \neq 0
+\end{align}
+である．この範囲でのもっとも小さい解の範囲が$x$の範囲を与えるから
+\begin{align}
+  x < -\sqrt{3} \cup -1 < x < -\dfrac{\sqrt{3}}{2}
+\end{align}
+である．
+
+\end{document}
