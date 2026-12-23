@@ -1,0 +1,114 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\paragraph{(1)}
+
+与えられた漸化式
+\begin{align}
+  \begin{dcases}
+    a_1=a_2=1 \\
+    a_{n+2}=a_{n+1}+a_n \\
+    \tan b_n = \dfrac{1}{a_n}
+  \end{dcases} \label{eq:1}
+\end{align}
+について考える．新しく
+\begin{align}
+  c_n=a_{n+1}a_{n-1}-a_n^2
+\end{align}
+とおくと，\cref{eq:1}より
+\begin{align}
+  c_{n+1}
+  &=a_{n+2}a_n-a_{n+1}^2
+  =a_n^2-a_{n+1}a_{n-1}=-c_n
+\end{align}
+である．初期条件は\cref{eq:1}より$c_2=a_3a_1-a_2^2=1$なので
+\begin{align}
+  a_{n+1}a_{n-1}-a_n^2=(-1)^n
+\end{align}
+である．
+
+\paragraph{(2)}
+
+\cref{eq:1}より$a_n$は自然数で$n \ge 3$に対して$a_n > 1$だから，
+\begin{align}
+  \tan b_n = \dfrac{1}{a_n} < 1
+  \quad\therefore
+  0 <  b_n < \dfrac{\pi}{4} \label{eq:2}
+\end{align}
+である．
+
+従って$\tan$の加法定理より
+\begin{align}
+  \tan(b_{2m+1}+b_{2m+2})
+  &=\dfrac{\tan b_{2m+1}+\tan b_{2m+2}}{1-\tan b_{2m+1}\tan b_{2m+2} }
+\end{align}
+となる．\cref{eq:1}を代入して全て$a_n$で表すと
+\begin{align}
+  \tan(b_{2m+1}+b_{2m+2})
+  &=\dfrac{a_{2m+1}+a_{2m+2}}{a_{2m+1}a_{2m+2}-1} \\
+  &=\dfrac{a_{2m+3}}{a_{2m+1}a_{2m+2}-1} \quad (\because\text{\cref{eq:1}})
+\end{align}
+である．分母に漸化式
+\begin{align}
+  a_{2m+1} = a_{2m+3}-a_{2m+2}
+\end{align}
+を代入して
+\begin{align}
+  \tan(b_{2m+1}+b_{2m+2})
+  &=\dfrac{a_{2m+3}}{a_{2m+2}(a_{2m+3}-a_{2m+2})-1}  \\
+  &=\dfrac{a_{2m+3}}{a_{2m+2}a_{2m+3}-a^2_{2m+2}-1}
+\end{align}
+となる．さらに(1)の結果で$n=2m+2$とすると$n$が偶数だから
+\begin{align}
+  a_{2m+3}a_{2m+1} - a^2_{2m+2} = 1
+\end{align}
+となる．これを分母に代入して
+\begin{align}
+  \tan(b_{2m+1}+b_{2m+2})
+  &=\dfrac{a_{2m+3}}{a_{2m+2}a_{2m+3}-a_{2m+3}a_{2m+1}} \\
+  &=\dfrac{a_{2m+3}}{a_{2m+3}\left(a_{2m+2}-a_{2m+1}\right)} \\
+  &=\dfrac{a_{2m+3}}{a_{2m+3}a_{2m}} \quad (\because\text{\cref{eq:1}}) \\
+  &= \dfrac{1}{a_{2m}}
+\end{align}
+だから，両辺に$a_{2m}$をかけて
+\begin{align}
+  a_{2m}\tan(b_{2m+1}+b_{2m+2}) = 1 \label{eq:3}
+\end{align}
+である．
+
+\paragraph{(3)}
+
+\cref{eq:3}の両辺を$a_{2m}$で割って\cref{eq:1}を用いると
+\begin{align}
+  \tan(b_{2m+1}+b_{2m+2}) = \dfrac{1}{a_{2m}} = \tan b_{2m}
+\end{align}
+である．\cref{eq:2}より両辺とも偏角が$\left(0,\dfrac{\pi}{2}\right)$に納まるから$\tan$を外してよく，
+\begin{align}
+  b_{2m+1}+b_{2m+2} = b_{2m} \quad (m \ge 1)
+\end{align}
+となる．$b_{2m+1}$の和を
+\begin{align}
+  B_{M} = \sum_{m=0}^{M}b_{2m+1}
+\end{align}
+とおくと
+\begin{align}
+  B_{M}
+  = \sum_{m=1}^{M}\left[b_{2m}-b_{2m+2}\right] + b_{1}
+  = -b_{2M+2}+b_{0}+b_{1} \label{eq:4}
+\end{align}
+である．\cref{eq:1}より$\lim_{n\to\infty}a_n\to\infty$だから
+\begin{align}
+  \lim_{n\to\infty} b_n = 0
+\end{align}
+なので\cref{eq:4}に代入する．また\cref{eq:1}より$\tan b_0 = \tan b_1 = 1$つまり$b_0=b_1=\dfrac{\pi}{4}$だから
+\begin{align}
+  \lim_{M\to\infty}B_M = \dfrac{\pi}{2}
+\end{align}
+である．
+
+\end{document}
