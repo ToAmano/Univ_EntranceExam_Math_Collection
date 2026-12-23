@@ -1,0 +1,277 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+    \tikzset{
+      score/.style={draw=blue!85!black, thick, rounded corners=3pt,
+      fill=blue!5, minimum width=2.4cm, minimum height=1.05cm, align=center},
+      oneback/.style={draw=teal!85!black, thick, rounded corners=3pt,
+      fill=teal!5, minimum width=2.4cm, minimum height=1.05cm, align=center},
+      finished/.style={draw=red!85!black, thick, double, rounded corners=3pt,
+    fill=red!5, minimum width=2.4cm, minimum height=1.05cm, align=center}}
+    \node[score] (Sk) at (0,0) {$k$点\\{\footnotesize 直前は表・開始}};
+    \node[oneback] (Tk) at (3.7,-1.7) {$k$点\\{\footnotesize 直前は裏}};
+    \node[score] (Sk1) at (7.4,0) {$k+1$点\\{\footnotesize 直前は表}};
+    \node[finished] (End) at (7.4,-1.7) {$k$点で終了};
+    \draw[->, line width=1.2pt, blue!85!black]
+    (Sk.east) -- (Sk1.west)
+    node[pos=0.45, above=2pt, font=\footnotesize] {表 $p$};
+    \draw[->, line width=1.2pt, teal!85!black]
+    (Sk.south east) -- (Tk.north west)
+    node[pos=0.55, below left=1pt, font=\footnotesize] {裏 $q$};
+    \draw[->, line width=1.2pt, blue!85!black]
+    (Tk.north east) -- (Sk1.south west)
+    node[pos=0.35, above right=1pt, font=\footnotesize,
+    fill=white, inner sep=1pt] {表 $p$};
+    \draw[->, line width=1.2pt, red!85!black]
+    (Tk.east) -- (End.west)
+    node[pos=0.5, below=2pt, font=\footnotesize] {裏 $q$};
+    \node[font=\footnotesize, blue!85!black] at (4.7,0.8)
+    {$1$点加算：$p+qp=p(1+q)$};
+    \node[font=\footnotesize, red!85!black] at (5.5,-2.6)
+    {連続する裏裏で終了：$q^2$};
+  \end{tikzpicture}
+  \caption{直前の結果を区別した状態遷移と，1点加算・終了への経路}
+  \label{fig:2025_3_state}
+\end{figure}
+
+$q=1-p$，$r=p(1+q)=p(2-p)$とおく．
+
+\paragraph{(1)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[every node/.style={font=\small}]
+    \path[use as bounding box] (-1.65,-5.35) rectangle (7.55,1.40);
+    \tikzset{
+      head/.style={draw=blue!85!black, thick, rounded corners=2pt,
+      fill=blue!5, minimum width=0.68cm, minimum height=0.58cm},
+      tail/.style={draw=teal!85!black, thick, rounded corners=2pt,
+      fill=teal!5, minimum width=0.68cm, minimum height=0.58cm},
+      last/.style={draw=red!85!black, thick, rounded corners=2pt,
+    fill=red!5, minimum width=0.68cm, minimum height=0.58cm}}
+    \node[blue!85!black] at (-1.1,0.95) {$1$点};
+    \node[font=\footnotesize] at (6.5,0.95) {各列の確率};
+    \foreach \x/\coin/\style in {0/表/head,1/裏/last,2/裏/last}
+    \node[\style] at (\x,0.25) {\coin};
+    \node at (6.5,0.25) {$pq^2$};
+    \foreach \x/\coin/\style in {0/裏/tail,1/表/head,2/裏/last,3/裏/last}
+    \node[\style] at (\x,-0.60) {\coin};
+    \node at (6.5,-0.60) {$pq^3$};
+    \draw[densely dotted, thick, gray!70!black] (-1.4,-1.13) -- (7.4,-1.13);
+    \node[blue!85!black] at (-1.1,-1.75) {$2$点};
+    \foreach \x/\coin/\style in {0/表/head,1/表/head,2/裏/last,3/裏/last}
+    \node[\style] at (\x,-2.35) {\coin};
+    \node at (6.5,-2.35) {$p^2q^2$};
+    \foreach \x/\coin/\style in {0/表/head,1/裏/tail,2/表/head,3/裏/last,4/裏/last}
+    \node[\style] at (\x,-3.20) {\coin};
+    \node at (6.5,-3.20) {$p^2q^3$};
+    \foreach \x/\coin/\style in {0/裏/tail,1/表/head,2/表/head,3/裏/last,4/裏/last}
+    \node[\style] at (\x,-4.05) {\coin};
+    \node at (6.5,-4.05) {$p^2q^3$};
+    \foreach \x/\coin/\style in {0/裏/tail,1/表/head,2/裏/tail,3/表/head,4/裏/last,5/裏/last}
+    \node[\style] at (\x,-4.90) {\coin};
+    \node at (6.5,-4.90) {$p^2q^4$};
+  \end{tikzpicture}
+  \caption{1点・2点で終了するすべての表裏の並び（赤い裏裏で終了）}
+  \label{fig:2025_3_examples}
+\end{figure}
+
+ゲームが終わる時に$1$点である確率$Q_1$について考える．
+$1$点ということは表が$1$回だけで，他は裏である．
+裏が$2$回連続するとゲームが終了するから，こうなるのは「表裏裏」もしくは「裏表裏裏」のどちらかで，確率は
+\begin{align}
+  Q_1 = p(1-p)^2+p(1-p)^3 = p(1-p)^2(2-p)
+\end{align}
+である．
+
+次にゲームが終わる時に$2$点である確率$Q_2$について考える．
+この時も同様に，裏が$2$回出る前について，表$2$回の2箇所の隙間に裏を入れるか入れないかを考える．$q=1-p$とおくと，裏を入れるか入れないかは$1+q$として表せるから，確率は
+\begin{align}
+  Q_2 = (1+q)p(1+q)pq^2 = p^2(1-p)^2(2-p)^2
+\end{align}
+と表せる．
+
+以上をまとめて
+\begin{align}
+  Q_1=(1-p)^2p(2-p),\qquad Q_2=(1-p)^2p^2(2-p)^2
+\end{align}
+である．
+
+\paragraph{(2)}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+    \tikzset{
+      choice/.style={draw=teal!85!black, thick, rounded corners=2pt,
+      fill=teal!5, minimum width=1.35cm, minimum height=0.85cm, align=center},
+      front/.style={draw=blue!85!black, thick, rounded corners=2pt,
+      fill=blue!5, minimum width=0.75cm, minimum height=0.85cm},
+      stop/.style={draw=red!85!black, thick, rounded corners=2pt,
+    fill=red!5, minimum width=0.75cm, minimum height=0.85cm}}
+    \node[choice] (T1) at (0,0) {裏または\\なし};
+    \node[front] (H1) at (1.65,0) {表};
+    \node (Dots) at (3.05,0) {$\cdots$};
+    \node[choice] (Tn) at (4.45,0) {裏または\\なし};
+    \node[front] (Hn) at (6.10,0) {表};
+    \node[stop] (E1) at (7.55,0) {裏};
+    \node[stop] (E2) at (8.70,0) {裏};
+    \draw[->, thick, gray!80!black] (T1.east) -- (H1.west);
+    \draw[->, thick, gray!80!black] (H1.east) -- (Dots.west);
+    \draw[->, thick, gray!80!black] (Dots.east) -- (Tn.west);
+    \draw[->, thick, gray!80!black] (Tn.east) -- (Hn.west);
+    \draw[->, thick, gray!80!black] (Hn.east) -- (E1.west);
+    \draw[->, thick, gray!80!black] (E1.east) -- (E2.west);
+    \draw[thick, blue!85!black] (-0.75,0.82) -- (-0.75,1.00) --
+    (6.65,1.00) -- (6.65,0.82);
+    \node[above=2pt, blue!85!black] at (2.95,1.00) {この組を$n$回};
+    \node[below=3pt, font=\footnotesize] at (T1.south) {$1+q$};
+    \node[below=3pt, font=\footnotesize] at (H1.south) {$p$};
+    \node[below=3pt, font=\footnotesize] at (Tn.south) {$1+q$};
+    \node[below=3pt, font=\footnotesize] at (Hn.south) {$p$};
+    \node[below=3pt, font=\footnotesize] at (E1.south) {$q$};
+    \node[below=3pt, font=\footnotesize] at (E2.south) {$q$};
+    \node[font=\footnotesize, gray!80!black] at (4.3,-1.20)
+    {$n=0$では最初の組はなく，裏裏だけで終了する};
+  \end{tikzpicture}
+  \caption{$n$点で終了する並び：各表の直前に裏を入れるか選び，最後に裏裏が続く}
+  \label{fig:2025_3_general}
+\end{figure}
+
+一般に$n$点となるのは，$n$個の表の隙間に裏を入れるか入れないかを考えれば良い．
+表に$p$を，裏を入れるか入れないかで$1+q$を割り当てて，最後に裏が$2$回出るので$(1-p)^2$を割り当てる．よって求める確率は
+\begin{align}
+  Q_n & = \underbrace{(1+q)p(1+q)\cdots (1+q)p}_{n\text{回}}(1-p)^2 \\
+  & = (1+q)^np^n(1-p)^2 \\
+  & = (2-p)^np^n(1-p)^2 \label{eq:1}
+\end{align}
+である．
+
+\paragraph{(3)}
+
+与えられた無限和を$n=m$で打ち切った関数
+\begin{align}
+  f_m(x) = \sum_{n=0}^{m}(n+1)x^n = \sum_{n=0}^{m}nx^n + \sum_{n=0}^{m}x^n \label{eq:2}
+\end{align}
+について考える．簡単のため各項を
+\begin{align}
+  A_m = \sum_{n=0}^{m}x^n,
+  \quad
+  B_m = \sum_{n=0}^{m}nx^n \label{eq:3}
+\end{align}
+とおく．$A_m$は公比$x$の等比級数だから
+\begin{align}
+  A_m = \dfrac{1-x^{m+1}}{1-x} \label{eq:4}
+\end{align}
+である．
+
+次に$B_m$は$xB_m$と差分をとると
+\begin{align}
+  B_m - xB_m
+  & = \sum_{n=0}^{m}nx^n - \sum_{n=0}^{m}nx^{n+1} \\
+  & = \sum_{n=0}^{m}nx^n - \sum_{n=1}^{m+1}(n-1)x^{n} \quad (\because n+1 \to n)\\
+  & = \sum_{n=0}^{m}nx^n - \left[\sum_{n=0}^{m}(n-1)x^{n} + 1 + mx^{m+1} \right]\\
+  & = \sum_{n=0}^{m}x^n - 1 - mx^{m+1} \\
+  & = A_m - 1 - mx^{m+1}
+\end{align}
+だから$x\neq1$より
+\begin{align}
+  B_m
+  &= \dfrac{A_m-1-mx^{m+1}}{1-x} \label{eq:5}
+\end{align}
+である．
+
+\cref{eq:4,eq:5}を\cref{eq:2}に代入して
+\begin{align}
+  f_m(x)
+  & = A_m + B_m \\
+  & = A_m + \dfrac{A_m-1-mx^{m+1}}{1-x} \\
+  & =\dfrac{1}{1-x}\left[(2-x)A_m-1-mx^{m+1}\right] \\
+  & =\dfrac{1}{1-x}\left[(2-x)\dfrac{1-x^{m+1}}{1-x}-1-mx^{m+1}\right] \\
+  & =\dfrac{1}{(1-x)^2}\left[(2-x)(1-x^{m+1})-(1+mx^{m+1})(1-x)\right] \\
+  & =\dfrac{1}{(1-x)^2}\left[(m+1)x^{m+2}-(m+2)x^{m+1}+1\right]
+\end{align}
+である．よって$0<x<1$の元で$m\to\infty$とすると
+\begin{align}
+  \lim_{m\to\infty}f_m(x) = \dfrac{1}{(1-x)^2}
+\end{align}
+である．よって題意は示された．
+
+\paragraph{(4)}
+
+与えられた無限和に\cref{eq:1}を代入して
+\begin{align}
+  Q
+  &=  \sum_{n=0}^{\infty}nQ_n \\
+  &= (1-p)^2\sum_{n=0}^{\infty}n(2-p)^np^n
+\end{align}
+である．$0<x<1$より$0<(2-p)p<1$だから$x=(2-p)p$とおくと(2)の結果が使える．
+\cref{eq:3}より
+\begin{align}
+  Q &= (1-p)^2 \lim_{m\to\infty}B_m \label{eq:6}
+\end{align}
+である．\cref{eq:4,eq:5}より
+\begin{align}
+  B_m
+  & = \dfrac{1}{1-x}\left[\dfrac{1-x^{m+1}}{1-x} - 1 - mx^{m+1}\right] \\
+  & \xrightarrow{m\to\infty} \dfrac{1}{(1-x)^2} - \dfrac{1}{1-x} \\
+  & = \dfrac{x}{(1-x)^2}
+\end{align}
+だから\cref{eq:6}に代入して
+\begin{align}
+  Q
+  &= (1-p)^2 \dfrac{(2-p)p}{(1-p(2-p))^2} \\
+  &= (1-p)^2 \dfrac{(2-p)p}{(p-1)^4} \\
+  &= \dfrac{(2-p)p}{(1-p)^2}
+\end{align}
+である．
+
+{\bf [解説]}
+
+(1),(2)は母関数展開のようなことを考えて確率を構成している．
+
+(2)の解が正しそうなことは，$n$に関する和をとって$1$に収束することから確認できる．
+(3)の結果\cref{eq:4}を用いると
+\begin{align}
+  \sum_{n=0}^{\infty}Q_n
+  &= (1-p)^2\sum_{n=0}^{\infty}(2-p)^np^n \\
+  &= \dfrac{(1-p)^2}{1-(2-p)p} \\
+  &= \dfrac{(1-p)^2}{(1-p)^2} \\
+  &= 1
+\end{align}
+より示された．
+
+(3)は，微分と和の交換を考えると以下のように簡単に計算できる．
+\begin{align}
+  g_m(x) = \sum_{n=0}^{m}x^{n+1}
+\end{align}
+に対して
+\begin{align}
+  g'_m(x) = \sum_{n=0}^{m}(n+1)x^{n} \label{eq:7}
+\end{align}
+である．右辺の無限和が求めるものである．
+$g_m(x)$は等比数列の和から
+\begin{align}
+  g_m(x) = \dfrac{x(1-x^{m+1})}{1-x}
+\end{align}
+だから微分すると
+\begin{align}
+  g'_m(x) = \dfrac{\left(x-(m+2)x^{m+1}\right)(1-x)+(x-x^{m+2})}{(1-x)^2} \label{eq:8}
+\end{align}
+となる．\cref{eq:7,eq:8}で$n\to\infty$を考えると
+\begin{align}
+  \dfrac{1}{(1-x)^2} = \sum_{n=0}^{\infty}(n+1)x^{n}
+\end{align}
+を得る．
+
+また，$\lim_{n\to\infty}nx^n=0$は使って良いことになっているが，受験生ならこれは導出できないといけない．導出は二項定理による．詳細は東工大後期2005年1問を参照すること．
+
+\end{document}
