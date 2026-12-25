@@ -1,0 +1,148 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\begin{oframed}
+  \subfile{problem}
+\end{oframed}
+
+{\bf [解答]}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=1.65, >=stealth, every node/.style={font=\small}]
+    \pgfmathsetmacro{\px}{2 - sqrt(2)}
+    \pgfmathsetmacro{\py}{sqrt(2) - 0.5}
+    \pgfmathsetmacro{\slp}{1 + sqrt(2)}
+
+    \coordinate (O) at (0, 0);
+    \coordinate (P) at (\px, \py);
+    \coordinate (T1) at (1, 0.5);
+    \coordinate (Ty) at (0, \py);
+
+    % 座標軸
+    \draw[->, thick, gray!70!black] (-1.35, 0) -- (2.45, 0) node[right] {$x$};
+    \draw[->, thick, gray!70!black] (0, -0.3) -- (0, 2.55) node[above] {$y$};
+    \node[below left=1pt] at (O) {$O$};
+
+    % 放物線 y = x^2 / 2
+    \draw[line width=1.3pt, blue!85!black, domain=-1.25:2.18, samples=80]
+    plot (\x, {0.5*\x*\x});
+    \node[right=2pt, blue!85!black] at (2.0, 2.0) {$y=\frac{1}{2}x^2$};
+
+    % a=1 の形状を使い，円の中心と接点には一般の a によるラベルを付ける
+    \draw[line width=1.25pt, teal!80!black] (P) circle[radius=\px];
+    \node[above right=2pt, teal!80!black] at ({\px + \px*cos(40)}, {\py + \px*sin(40)}) {$S_a$};
+
+    % 中心の軌跡 C: (c(a), d(a))
+    \draw[line width=1.35pt, red!85!black, domain=0:1.92, samples=70, variable=\a]
+    plot ({\a*(\a*\a+1) - \a*\a*sqrt(\a*\a+1)}, {\a*sqrt(\a*\a+1) - 0.5*\a*\a});
+    \node[left=2pt, red!85!black] at (0.95, 2.18) {$C$};
+
+    % 点 P における C の接線（傾き 1+sqrt(2)）
+    \draw[thick, orange!90!black, dashed]
+    ({\px - 0.34}, {\py - 0.34*\slp}) -- ({\px + 0.42}, {\py + 0.42*\slp});
+
+    % 接点への半径（直交補助線）
+    \draw[densely dotted, thick, gray!70!black] (P) -- (T1);
+    \draw[densely dotted, thick, gray!70!black] (P) -- (Ty);
+    % y 軸での直角記号
+    \draw[thick, gray!70!black] (0, {\py+0.11}) -- (0.11, {\py+0.11}) -- (0.11, \py);
+
+    % 点
+    \node[circle, fill=red!85!black, inner sep=1.6pt] at (P) {};
+    \node[circle, fill=blue!85!black, inner sep=1.5pt] at (T1) {};
+    \node[circle, fill=teal!80!black, inner sep=1.4pt] at (Ty) {};
+
+    % ラベル
+    \node[above left=2pt, red!85!black, fill=white, inner sep=0.8pt] at (P) {$P_a$};
+    \node[below right=2pt, blue!85!black] at (T1) {$\left(a,\frac{a^2}{2}\right)$};
+    \node[left=2pt, font=\footnotesize, teal!80!black] at (Ty) {$Y(a)$};
+    \node[above right=2pt, font=\footnotesize, orange!90!black, align=center]
+    at (1.28, 2.35) {傾き\\ $\left.\frac{Y'(a)}{X'(a)}\right|_{a=1}$};
+  \end{tikzpicture}
+  \caption{放物線$y=\dfrac{1}{2}x^2$に接する円$S_a$とその中心$P_a$の軌跡$C$}
+  \label{fig:2024_1_parabola}
+\end{figure}
+
+\paragraph{(1)}
+
+円$C$の中心$P(c,d)$，半径を$r$とすると，円$C$の方程式は
+\begin{align}
+  C: (x-c)^3 + (y-d)^2 = r^2
+\end{align}
+となる．$C$が$y$軸と接することから，$c=r>0, d>0$であり
+\begin{align}
+  C: (x-r)^2 + (y-d)^2 = r^2 \label{eq:1}
+\end{align}
+となる．これが$x=a$で$y=\dfrac{x^2}{2}$で接する条件を考える．
+このような条件は，円$C$が$(a,a^2/2)$を通ること，および$x=a$での接線の傾きが一致することであり
+\begin{align}
+  &
+  \begin{dcases}
+    (a-r)^2 + \left(\dfrac{a^2}{2}-d\right)^2 = r^2 \\
+    -\dfrac{a-r}{a^2/2-d} = a
+  \end{dcases} \\
+  &
+  \begin{dcases}
+    (a-r)^2 + \left(\dfrac{a^2}{2}-d\right)^2 = r^2 \\
+    a-r = -a\left(\dfrac{a^2}{2}-d\right)
+  \end{dcases} \label{eq:2}
+\end{align}
+となる．第2式を代入して
+\begin{align}
+  & (a-r)^2 + \dfrac{1}{a^2}(a-r)^2 = r^2 \\
+  \therefore
+  r & = \dfrac{a\sqrt{1+1/a^2}}{1+\sqrt{1+1/a^2}} \\
+  & = \dfrac{a\sqrt{1+a^2}}{a+\sqrt{1+a^2}} \\
+  & = a\sqrt{1+a^2}\left[\sqrt{1+a^2}-a\right] \\
+  & = a(a^2+1)-a^2\sqrt{1+a^2} \label{eq:3}
+\end{align}
+を得る．\cref{eq:2}の第2式に代入して
+\begin{align}
+  d
+  &= \dfrac{a-r}{a}+\dfrac{a^2}{2} \\
+  &= \dfrac{-a^3+a^2\sqrt{1+a^2}}{a}+\dfrac{a^2}{2} \\
+  &= -a2+a\sqrt{1+a^2}+\dfrac{a^2}{2} \\
+  &= a\sqrt{a^2+1}-\dfrac{a^2}{2} \label{eq:4}
+\end{align}
+である．従って$a=1$として$P(r,d)$の座標は
+\begin{align}
+  P\left(2-\sqrt{2},\sqrt{2}-\dfrac{1}{2}\right)
+\end{align}
+である．
+
+\paragraph{(2)}
+
+曲線$C$上の点$(X(a),Y(a))$は\cref{eq:3,eq:4}より
+\begin{align}
+  \begin{dcases}
+    X(a) = a(a^2+1)-a^2\sqrt{1+a^2} \\
+    Y(a) = a\sqrt{a^2+1}-\dfrac{a^2}{2}
+  \end{dcases}
+\end{align}
+と表せる．よってこの$a=1$での接線の傾きは$X'(1)\neq0$のもとで$\dfrac{Y'(1)}{X'(1)}$である．
+具体的に微分を計算すると
+\begin{align}
+  \begin{dcases}
+    X'(a) = (a^2+1)+2a^2 -2a\sqrt{1+a^2}-\dfrac{a^3}{\sqrt{a^2+1}} \\
+    Y'(a) = \sqrt{1+a^2}+\dfrac{a}{\sqrt{a^2+1}}-a
+  \end{dcases}
+\end{align}
+だから$a=1$として
+\begin{align}
+  \begin{dcases}
+    X'(1) = 4-2\sqrt{2}-\dfrac{1}{\sqrt{2}} = 4-\dfrac{5\sqrt{2}}{2} \\
+    Y'(1) = \sqrt{2}+\sqrt{1}{\sqrt{2}}-1 = -1+\dfrac{3\sqrt{2}}{2}
+  \end{dcases}
+\end{align}
+となる．よって求める傾きは
+\begin{align}
+  \dfrac{Y'(1)}{X'(1)}
+  & = \dfrac{-1+3\sqrt{2}/2}{4-5\sqrt{2}/2}
+  = \dfrac{-2+3\sqrt{2}}{8-5\sqrt{2}} \\
+  & = \dfrac{(-2+3\sqrt{2})(8+5\sqrt{2})}{14}
+  = \dfrac{14+14\sqrt{2}}{14} \\
+  & = 1 + \sqrt{2}
+\end{align}
+である．
+
+\end{document}
